@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SOC-L · Ingeniería de ÑANDÚ-1 · NASA Open MCT</title>
+    <link rel="icon" href="/api/ingenieria/estilo/austral.svg" />
+    <link rel="stylesheet" href="/openmct/openmct.css" />
+    <link rel="stylesheet" href="/openmct/espressoTheme.css" data-theme="espresso" />
+    <link rel="stylesheet" href="/api/ingenieria/estilo/mct.css" />
+    <link rel="stylesheet" href="/api/ingenieria/estilo/mct7.css" />
+    <script defer src="/openmct/openmct.js"></script>
+    <script defer src="/api/ingenieria/mct.js"></script>
+  </head>
+  <body>
+    <template id="socl-toolbar">
+      <img class="socl-signature" src="/api/ingenieria/estilo/socl.svg" alt="SOC-L" />
+      <span class="socl-mission"><span>Ingeniería</span><strong>ÑANDÚ-1</strong></span>
+      <a href="/" class="socl-back" aria-label="Volver al centro de operaciones" title="Volver a SOC-L">
+        <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M16 9H2M8 3 2 9l6 6" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        <span>Consola</span>
+      </a>
+      <a class="socl-back" id="archivo-yamcs" target="_blank" rel="noopener noreferrer" hidden
+        >Yamcs ↗</a
+      >
+    </template>
+    <main id="app">
+      <p id="message" role="status">Cargando telemetría y reloj de misión…</p>
+      <a href="/">Volver a SOC-L</a>
+    </main>
+    <aside id="tiempos" aria-label="Referencias temporales del ciclo" hidden>
+      <button id="leer9" type="button" aria-haspopup="dialog">Comparar muestras</button>
+      <span id="ciclo"></span>
+      <span>Simulación <time id="sim"></time></span>
+      <span>Generación <time id="gen"></time></span>
+      <span>Recepción SIM <time id="rec"></time></span>
+      <span>Registro civil <time id="registro"></time></span>
+      <span>Anfitrión <time id="civil"></time></span>
+      <a id="comparar" href="/#commands">Contrastar intervalo en SOC-L ↗</a>
+    </aside>
+    <dialog id="lecturas9" aria-labelledby="titulo9">
+      <form method="dialog"><button>Cerrar</button></form>
+      <h2 id="titulo9">Lectura por secuencia · ÑANDÚ-1</h2>
+      <p>
+        Value es la lectura del cursor. Min y Max son extremos del intervalo. Los límites del diccionario
+        se muestran por separado. degC equivale a °C.
+      </p>
+      <label
+        >Comparar
+        <select id="grupo9"></select
+      ></label>
+      <label
+        >Muestra histórica
+        <select id="muestra9"></select
+      ></label>
+      <button id="actualiza9" type="button">Actualizar corte</button>
+      <p id="referencia9" aria-live="polite"></p>
+      <div class="table9" tabindex="0" role="region" aria-label="Parámetros de las dos secuencias">
+        <table>
+          <thead>
+            <tr>
+              <th>Canal</th>
+              <th>Selección</th>
+              <th>Calidad</th>
+              <th>Última recepción</th>
+              <th>Calidad</th>
+              <th>Unidad</th>
+              <th>Límites</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p>
+        Fuente común de Meridiano y Open MCT · archivo de recepción del turno. Corte fijo de la ventana
+        reciente sin secuencias en conflicto. Los avisos de límite no sustituyen la evaluación de
+        protecciones. La edad de misión usa el último paso y la generación. La civil usa el registro
+        local y el reloj del anfitrión.
+      </p>
+    </dialog>
+  </body>
+</html>

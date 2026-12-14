@@ -1,0 +1,47 @@
+// Política de Java 17 para el servidor persistente. La política del visor permanece separada.
+grant codeBase "file:${user.dir}/classes/-" {
+    permission java.lang.RuntimePermission "manageProcess";
+};
+grant {
+    permission java.io.FilePermission "${user.dir}", "read";
+    permission java.io.FilePermission "${user.dir}${/}lib${/}-", "read";
+    permission java.io.FilePermission "${user.dir}${/}classes${/}-", "read";
+    permission java.io.FilePermission "${user.dir}${/}etc", "read";
+    permission java.io.FilePermission "${user.dir}${/}etc${/}-", "read";
+    permission java.io.FilePermission "${user.dir}${/}home", "read";
+    permission java.io.FilePermission "${user.dir}${/}home${/}-", "read,write,delete";
+    permission java.io.FilePermission "${user.dir}${/}data", "read,write";
+    permission java.io.FilePermission "${user.dir}${/}data${/}-", "read,write,delete";
+    permission java.io.FilePermission "${user.dir}${/}cache", "read,write";
+    permission java.io.FilePermission "${user.dir}${/}cache${/}-", "read,write,delete";
+    permission java.io.FilePermission "${user.dir}${/}tmp", "read";
+    permission java.io.FilePermission "${user.dir}${/}tmp${/}-", "read,write,delete";
+    permission java.io.FilePermission "${user.dir}${/}entrada", "read,write";
+    permission java.io.FilePermission "${user.dir}${/}entrada${/}-", "read,delete";
+    permission java.io.FilePermission "${user.dir}${/}proceso.lock", "write";
+    permission java.io.FilePermission "${user.dir}${/}listo.tmp", "read,write";
+    permission java.io.FilePermission "${user.dir}${/}listo", "read,write,delete";
+    permission java.io.FilePermission "${user.dir}${/}detener", "read,delete";
+    permission java.io.FilePermission "${java.home}${/}-", "read";
+    permission java.net.SocketPermission "localhost:18090", "listen";
+    permission java.net.SocketPermission "127.0.0.1", "accept";
+    permission java.net.SocketPermission "127.0.0.2", "accept";
+    permission java.util.PropertyPermission "*", "read,write";
+    permission java.lang.RuntimePermission "getenv.*";
+    permission java.lang.RuntimePermission "getClassLoader";
+    permission java.lang.RuntimePermission "setContextClassLoader";
+    permission java.lang.RuntimePermission "setDefaultUncaughtExceptionHandler";
+    permission java.lang.RuntimePermission "accessDeclaredMembers";
+    permission java.lang.RuntimePermission "accessClassInPackage.*";
+    permission java.lang.RuntimePermission "loadLibrary.*";
+    permission java.lang.RuntimePermission "shutdownHooks";
+    permission java.lang.RuntimePermission "modifyThread";
+    permission java.lang.RuntimePermission "modifyThreadGroup";
+    permission java.lang.reflect.ReflectPermission "suppressAccessChecks";
+    permission java.util.logging.LoggingPermission "control";
+    permission javax.management.MBeanServerPermission "*";
+    permission javax.management.MBeanPermission "*", "*";
+    permission java.lang.RuntimePermission "setIO";
+    permission java.lang.RuntimePermission "createClassLoader";
+    permission javax.management.MBeanTrustPermission "register";
+};

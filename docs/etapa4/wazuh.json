@@ -1,0 +1,112 @@
+{
+  "_schema": "socl.evidence.wazuh.v1",
+  "observed_at": "2026-12-13T03:48:43.711064+00:00",
+  "packages": {
+    "wazuh-indexer": "4.14.11-1",
+    "wazuh-manager": "4.14.11-1",
+    "filebeat": "7.10.2-2",
+    "wazuh-dashboard": "4.14.11-1"
+  },
+  "services": {
+    "wazuh-indexer": true,
+    "wazuh-manager": true,
+    "filebeat": true,
+    "wazuh-dashboard": true
+  },
+  "tcp": [
+    "127.0.0.1:1514",
+    "127.0.0.1:18443",
+    "127.0.0.1:55000",
+    "[::ffff:127.0.0.1]:9200",
+    "[::ffff:127.0.0.1]:9300"
+  ],
+  "cluster": "green",
+  "alert_indices": [
+    "wazuh-alerts-4.x-2026.12.13"
+  ],
+  "retention": {
+    "wazuh-alerts-4.x-2026.12.13": "socl-semana"
+  },
+  "dashboard_https_code": 200,
+  "dashboard_roles": [
+    "socl_lector"
+  ],
+  "live_exercise": {
+    "input": {
+      "observed_at": "2026-12-13T03:39:50Z",
+      "event_id": "885f01c6c890e078ef1ce1482ba31d6a/25",
+      "kind": "RECHAZO",
+      "socl_signal": "ROLE_BURST",
+      "reason": "role",
+      "seq": 25
+    },
+    "indexed_match": {
+      "data": {
+        "kind": "RECHAZO",
+        "archive_id": "885f01c6c890e078ef1ce1482ba31d6a",
+        "socl_signal": "ROLE_BURST",
+        "seq": "25"
+      },
+      "rule": {
+        "id": "110712"
+      },
+      "timestamp": "2026-12-13T03:39:56.964+0000"
+    }
+  },
+  "replayed_fixture": {
+    "test_id": "800460eac4674ee28eacbbd40bb9e189",
+    "input_count": 17,
+    "agent": "000",
+    "logtest_rule_ids_in_order": [
+      "110710",
+      "110710",
+      "110710",
+      "110710",
+      "110710",
+      "110712",
+      "110710",
+      "110710",
+      "110710",
+      "110710",
+      "110711",
+      "110713",
+      "110710",
+      "110714",
+      "110715",
+      "110716",
+      "110717"
+    ],
+    "manager_alert_count": 7,
+    "indexed_seq_rule": [
+      [
+        6,
+        "110712"
+      ],
+      [
+        11,
+        "110711"
+      ],
+      [
+        12,
+        "110713"
+      ],
+      [
+        14,
+        "110714"
+      ],
+      [
+        15,
+        "110715"
+      ],
+      [
+        16,
+        "110716"
+      ],
+      [
+        17,
+        "110717"
+      ]
+    ],
+    "non_alerts": 10
+  }
+}

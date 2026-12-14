@@ -1,0 +1,4 @@
+socl:
+  - type: xtce
+    args:
+      file: socl.xml

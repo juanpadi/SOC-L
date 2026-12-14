@@ -1,0 +1,31 @@
+name: Informar un error / Bug report
+description: Reproducí un problema con datos sintéticos. Use synthetic data only.
+title: "[Error] "
+body:
+  - type: markdown
+    attributes:
+      value: Para riesgos de seguridad usá SECURITY.md en privado. Omití secretos, datos de sesión e información personal.
+  - type: input
+    id: version
+    attributes:
+      label: Versión y entorno / Version and environment
+      placeholder: 0.1.0-alpha, Windows 11 x64, Essential, Guiada
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos mínimos / Minimal steps
+      description: Incluí ejercicio, instante de misión y secuencia cuando corresponda.
+    validations:
+      required: true
+  - type: textarea
+    id: comparacion
+    attributes:
+      label: Qué esperabas y qué ocurrió / Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: alcance
+    attributes:
+      label: Frecuencia, impacto y diagnóstico sanitizado / Frequency and sanitized diagnostics

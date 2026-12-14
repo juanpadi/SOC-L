@@ -1,0 +1,2475 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "SOC-L",
+      "version": "0.1.0-alpha"
+    }
+  },
+  "components": [
+    {
+      "type": "application",
+      "name": "cpython-windows-x64-astral",
+      "version": "3.12.16+20261211",
+      "scope": "optional",
+      "bom-ref": "cpython-windows-x64-astral@3.12.16+20261211",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f9dad5bbd14035202bf9598e2032ac15d3036b6ab3e1acaaa13d3f9986168b82"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "scripts/preparar.ps1"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-x86_64-pc-windows-msvc-install_only.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "d3-array",
+      "version": "3.2.4",
+      "scope": "required",
+      "bom-ref": "d3-array@3.2.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "80aa70d0cd17dabddf6d056494ea17926a45a69da8b7850220aace331bad671d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "socl/ui/vendor/d3-array.min.js"
+        },
+        {
+          "name": "socl:embedded",
+          "value": "internmap@2.0.3 (ISC)"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "d3-geo",
+      "version": "3.1.1",
+      "scope": "required",
+      "bom-ref": "d3-geo@3.1.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "23e574f1e8d4716d622bce45356a379b66a277162b145f5f147e4c8daefb73d2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "socl/ui/vendor/d3-geo.min.js"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC AND MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "ecj",
+      "version": "3.38.0",
+      "scope": "optional",
+      "bom-ref": "ecj@3.38.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "97c566b120009c203a2fc8b291f4a9adbc171cf1ccb70f06f6b4e1828c00ce8e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/yamcs/servidor/__init__.py"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "EPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "filebeat",
+      "version": "7.10.2-2",
+      "scope": "optional",
+      "bom-ref": "filebeat@7.10.2-2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dc47340830b37007d18c86c779d480a4bfc86f2da43d4476a0b439d002f9e14b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/wazuh/paquetes.sh"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "ibm-plex-mono",
+      "version": "5.3.2",
+      "scope": "excluded",
+      "bom-ref": "ibm-plex-mono@5.3.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "austral/ui/fonts/plex-mono.woff2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "OFL-1.1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "ibm-plex-sans-prototipo",
+      "version": "5.3.1",
+      "scope": "excluded",
+      "bom-ref": "ibm-plex-sans-prototipo@5.3.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "austral/ui/fonts/plex-sans.woff2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "OFL-1.1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "ibm-plex-sans",
+      "version": "5.3.1",
+      "scope": "required",
+      "bom-ref": "ibm-plex-sans@5.3.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "socl/ui/plex-sans.woff2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "OFL-1.1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "keycloak",
+      "version": "26.8.2",
+      "scope": "optional",
+      "bom-ref": "keycloak@26.8.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "321ffee62ec28fab18fe885d8cd62cc814edce72a35cd062dc81b504c1a406b3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/identidad/__init__.py"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "nodejs-windows-x64",
+      "version": "26.15.0",
+      "scope": "optional",
+      "bom-ref": "nodejs-windows-x64@26.15.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "879421a4c4fc4c77a55c8e12ac1e1dadb3c4d4a52292d89d86a853468ba97f53"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "scripts/preparar.ps1"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-x64.zip"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "bind9-dnsutils",
+      "version": "1:9.18.39-0ubuntu0.24.04.9",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/bind9-dnsutils@1%3A9.18.39-0ubuntu0.24.04.9?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "edb46901460a673ebb73c8d6742a2c0243fee673dff70a53f6ade420ba260f09"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/bind9-dnsutils@1%3A9.18.39-0ubuntu0.24.04.9?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "bind9-host",
+      "version": "1:9.18.39-0ubuntu0.24.04.9",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/bind9-host@1%3A9.18.39-0ubuntu0.24.04.9?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6230d7e1f6d7a5b356fc1dde8afb3e65574a760ffec4c51018dcfad79a1bc98e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/bind9-host@1%3A9.18.39-0ubuntu0.24.04.9?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "bind9-libs",
+      "version": "1:9.18.39-0ubuntu0.24.04.9",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/bind9-libs@1%3A9.18.39-0ubuntu0.24.04.9?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8398995816db0090f7320717b6fade84f4c7ea353a04282fd4b29d1183b5b2b9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/bind9-libs@1%3A9.18.39-0ubuntu0.24.04.9?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "ca-certificates-java",
+      "version": "20240118ubuntu0.24.04.2",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/ca-certificates-java@20240118ubuntu0.24.04.2?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d5b079654ea92b35d7ea5a0fc05bd205f911a90dfa34b6e91e1b74c9278a0ef5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/ca-certificates-java@20240118ubuntu0.24.04.2?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "ca-certificates",
+      "version": "20261130ubuntu0.24.04.1",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/ca-certificates@20261130ubuntu0.24.04.1?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6feae1120bdccd6ed2c8895b965f83868e6d9bbe02ea95a37c1546ac86608364"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/ca-certificates@20261130ubuntu0.24.04.1?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "dnsutils",
+      "version": "1:9.18.39-0ubuntu0.24.04.9",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/dnsutils@1%3A9.18.39-0ubuntu0.24.04.9?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "37e9293f35bdd8b75daf010726ab264b2e9b2f57c4629c647ac71153653f1626"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/dnsutils@1%3A9.18.39-0ubuntu0.24.04.9?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "java-common",
+      "version": "0.75+exp1",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/java-common@0.75%2Bexp1?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9029d787c97f9b9e9bb04e7a4fb92bfc12fbd10b5809aab8694a8735b85bc070"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/java-common@0.75%2Bexp1?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "krb5-locales",
+      "version": "1.20.1-6ubuntu2.12",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/krb5-locales@1.20.1-6ubuntu2.12?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1dd36eba145950f00f64a894875150755b6e1720549f331704818a0d634f776c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/krb5-locales@1.20.1-6ubuntu2.12?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "krb5-user",
+      "version": "1.20.1-6ubuntu2.12",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/krb5-user@1.20.1-6ubuntu2.12?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "60ab4059aa14c7eddd5c5214c55e580c4709cd1bb0bfe6b8efd435625f8ddf7a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/krb5-user@1.20.1-6ubuntu2.12?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "ldap-utils",
+      "version": "2.6.10+dfsg-0ubuntu0.24.04.1",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/ldap-utils@2.6.10%2Bdfsg-0ubuntu0.24.04.1?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3544a55670ffbff4c6915f36bfec473ffd1859964e9d2a74818092472f8b47cc"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/ldap-utils@2.6.10%2Bdfsg-0ubuntu0.24.04.1?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libarchive13t64",
+      "version": "3.7.2-2ubuntu0.9",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libarchive13t64@3.7.2-2ubuntu0.9?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b4e618d2237da9b00b88947113ebad8f93134f07f670a2df59cc5201c6c4307f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libarchive13t64@3.7.2-2ubuntu0.9?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libgpgme11t64",
+      "version": "1.18.0-4.1ubuntu4.1",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libgpgme11t64@1.18.0-4.1ubuntu4.1?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "312e5c7c1fe2cbbd547548a4733093cbc47aed4bba67b886942f9847fe0dd458"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libgpgme11t64@1.18.0-4.1ubuntu4.1?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libgssapi-krb5-2",
+      "version": "1.20.1-6ubuntu2.12",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libgssapi-krb5-2@1.20.1-6ubuntu2.12?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c55fd903e1906f38fc9ccf7ecc4f1f38c72a9a417ae2a4642cdcbfd53b3b7677"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libgssapi-krb5-2@1.20.1-6ubuntu2.12?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libgssrpc4t64",
+      "version": "1.20.1-6ubuntu2.12",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libgssrpc4t64@1.20.1-6ubuntu2.12?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "08a7d6f58f4a31dc5049a37caf394172895224d677611300d781209ecf7d6fdf"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libgssrpc4t64@1.20.1-6ubuntu2.12?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libk5crypto3",
+      "version": "1.20.1-6ubuntu2.12",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libk5crypto3@1.20.1-6ubuntu2.12?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "418e89e180a4869997c1e67c3a60c0288e47ff2c86da64a48acc6a2ae87a1622"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libk5crypto3@1.20.1-6ubuntu2.12?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libkadm5clnt-mit12",
+      "version": "1.20.1-6ubuntu2.12",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libkadm5clnt-mit12@1.20.1-6ubuntu2.12?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ec76e695e365fff8e950966af4a8301f87f7665d9156195c70dd120a4c955ca4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libkadm5clnt-mit12@1.20.1-6ubuntu2.12?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libkadm5srv-mit12",
+      "version": "1.20.1-6ubuntu2.12",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libkadm5srv-mit12@1.20.1-6ubuntu2.12?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d52e74f8d6b9c72cba73962359378b8247769a88673dc81b75230dca0efe2663"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libkadm5srv-mit12@1.20.1-6ubuntu2.12?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libkdb5-10t64",
+      "version": "1.20.1-6ubuntu2.12",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libkdb5-10t64@1.20.1-6ubuntu2.12?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0b6bddf8fb6854d78b05dad98368c87a39b6eaf9d890edfddee0c4f1d67b0766"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libkdb5-10t64@1.20.1-6ubuntu2.12?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libkrb5-3",
+      "version": "1.20.1-6ubuntu2.12",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libkrb5-3@1.20.1-6ubuntu2.12?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "54b88e9bb6a98d6f4792948d6d87a1fdcfbcfef2b98498b59d71208c3cdf2c66"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libkrb5-3@1.20.1-6ubuntu2.12?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libkrb5support0",
+      "version": "1.20.1-6ubuntu2.12",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libkrb5support0@1.20.1-6ubuntu2.12?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f13093e6ef78a4af392ae67106a329783b2703fa51b5b32d25f7ec335fc15f76"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libkrb5support0@1.20.1-6ubuntu2.12?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libldb2",
+      "version": "2:2.8.0+samba4.19.5+dfsg-4ubuntu9.9",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libldb2@2%3A2.8.0%2Bsamba4.19.5%2Bdfsg-4ubuntu9.9?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dd42752229a74e75f4a18f0b181c4728d01150d97de2110621fb9d81cb07b05d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libldb2@2%3A2.8.0%2Bsamba4.19.5%2Bdfsg-4ubuntu9.9?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "liblmdb0",
+      "version": "0.9.31-1build1",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/liblmdb0@0.9.31-1build1?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3439a5b9fd358df1619f7dca2d611195f22a7d7d83a3a968428ac1440f713b4e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/liblmdb0@0.9.31-1build1?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libmaxminddb0",
+      "version": "1.9.1-1build1",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libmaxminddb0@1.9.1-1build1?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7e0251548b110e498d9f695c2212b4241af611aec5f1d99c564e6abc7ec2df0b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libmaxminddb0@1.9.1-1build1?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libncurses6",
+      "version": "6.4+20240113-1ubuntu2.2",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libncurses6@6.4%2B20240113-1ubuntu2.2?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "59e8527dfd14473393960bfb7c69566f1ad9d576423421dcb8b8dcdbb3e7fca1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libncurses6@6.4%2B20240113-1ubuntu2.2?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libnspr4",
+      "version": "2:4.35-1.1build1",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libnspr4@2%3A4.35-1.1build1?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e579e72d091f6c7a13f5a756c31065b15aae5b81840d61b069355aa2283c07b4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libnspr4@2%3A4.35-1.1build1?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libnss3",
+      "version": "2:3.98-1ubuntu0.3",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libnss3@2%3A3.98-1ubuntu0.3?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e11fdf8c09a068d0f0c3fd90ed971253dfed7227cc20d3d487fd615d4771f1bb"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libnss3@2%3A3.98-1ubuntu0.3?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libpcsclite1",
+      "version": "2.0.3-1build1",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libpcsclite1@2.0.3-1build1?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "703bacc9204a7ecc24486ac8c96d15d0b9e2c91c385388e132ad4fd8f56f035a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libpcsclite1@2.0.3-1build1?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libsmbclient0",
+      "version": "2:4.19.5+dfsg-4ubuntu9.9",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libsmbclient0@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c0f8e0fe971fd3151020e3530d5c037960c36dbda34da3771e29c36e214abeff"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libsmbclient0@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libssl3t64",
+      "version": "3.0.13-0ubuntu3.18",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libssl3t64@3.0.13-0ubuntu3.18?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c2c941886904b537c1ce781eb0f6a4ff212c57daa699a1c721863693422049b9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libssl3t64@3.0.13-0ubuntu3.18?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libtalloc2",
+      "version": "2.4.2-1build2",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libtalloc2@2.4.2-1build2?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c9728388084bdccdbcfb3e97358535431855f4ce57992c2a775534dc1bd4935f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libtalloc2@2.4.2-1build2?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libtdb1",
+      "version": "1.4.10-1build1",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libtdb1@1.4.10-1build1?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5b647b74d61b8bfe32f7bc03ffd22bac146a557df0724bd8e361b09f55237860"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libtdb1@1.4.10-1build1?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libtevent0t64",
+      "version": "0.16.1-2build1",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libtevent0t64@0.16.1-2build1?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "42be6d518cb261943109e62065fd17437e13bffdaeb061d1985916456efce97a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libtevent0t64@0.16.1-2build1?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "liburing2",
+      "version": "2.5-1build1",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/liburing2@2.5-1build1?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c2aef62accee92a06263c3ad4ef46132c13e409b54296c44792a20491830a7b0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/liburing2@2.5-1build1?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libuv1t64",
+      "version": "1.48.0-1.1build1",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libuv1t64@1.48.0-1.1build1?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "72a1856b30af1e533494ab90742a2446f4491b15ddebcade6661a6e8d61b4359"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libuv1t64@1.48.0-1.1build1?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "libwbclient0",
+      "version": "2:4.19.5+dfsg-4ubuntu9.9",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/libwbclient0@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "92302f6453d72befb21f5d0753c0e7e1585433d7581117303db1cc9fb6b5ff98"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libwbclient0@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "openjdk-21-jre-headless",
+      "version": "21.0.13.1+2-1~24.04.1",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/openjdk-21-jre-headless@21.0.13.1%2B2-1~24.04.1?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "18d6aabaf7232290322d53afff075e412d93832253dd9fc2c769d5579362e9ba"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/openjdk-21-jre-headless@21.0.13.1%2B2-1~24.04.1?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "openssl",
+      "version": "3.0.13-0ubuntu3.18",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/openssl@3.0.13-0ubuntu3.18?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "613feb6d98ad1d1b11738063dd075c4d1695295f4fe62e6b28ea020bedb534cd"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/openssl@3.0.13-0ubuntu3.18?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "python3-dnspython",
+      "version": "2.6.1-1ubuntu1.1",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/python3-dnspython@2.6.1-1ubuntu1.1?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3d45080895ef383bf22c5f2a844c553ba01f52e67628bd595567bc2035540e30"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/python3-dnspython@2.6.1-1ubuntu1.1?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "python3-ldb",
+      "version": "2:2.8.0+samba4.19.5+dfsg-4ubuntu9.9",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/python3-ldb@2%3A2.8.0%2Bsamba4.19.5%2Bdfsg-4ubuntu9.9?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0b4074c7c186afc2a83362948ee1f6940ec7d0483d3a9ffa3ff365f35885e48f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/python3-ldb@2%3A2.8.0%2Bsamba4.19.5%2Bdfsg-4ubuntu9.9?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "python3-markdown",
+      "version": "3.5.2-1",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/python3-markdown@3.5.2-1?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "abf3e1ef9e7ee1b412ef40e78eec8c5cac3d62731c0870eee1cfae5d49baa0ad"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/python3-markdown@3.5.2-1?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "python3-samba",
+      "version": "2:4.19.5+dfsg-4ubuntu9.9",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/python3-samba@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "42a4b0e248d1b395a6a4d4a18cb330bf152f8cffd58681e0bd72653137764e1c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/python3-samba@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "python3-talloc",
+      "version": "2.4.2-1build2",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/python3-talloc@2.4.2-1build2?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "336d5912c2eeb9f82b4f5bf1915359f8e4801a5c1d38759722347bda1462150c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/python3-talloc@2.4.2-1build2?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "python3-tdb",
+      "version": "1.4.10-1build1",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/python3-tdb@1.4.10-1build1?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b12f39e1c2fdb639586883f3990d9134857457977bf32620b632177783e10b4d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/python3-tdb@1.4.10-1build1?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "samba-ad-dc",
+      "version": "2:4.19.5+dfsg-4ubuntu9.9",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/samba-ad-dc@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "230e989cdd82b2a6e2b268d244bd822de2eb9791b5f815756624db261ec4a75c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/samba-ad-dc@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "samba-ad-provision",
+      "version": "2:4.19.5+dfsg-4ubuntu9.9",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/samba-ad-provision@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "114d6f1cce37394050e262942d6e56b4e41a3deb1a57a7a0392f6b2b9242969f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/samba-ad-provision@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "samba-common-bin",
+      "version": "2:4.19.5+dfsg-4ubuntu9.9",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/samba-common-bin@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6d46fbdc31c744082a95a2802d05bd87c84ee7057321c2b1a84a98bed51d936a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/samba-common-bin@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "samba-common",
+      "version": "2:4.19.5+dfsg-4ubuntu9.9",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/samba-common@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d847be96b98dc7cd165e31ea4ea452c8e6fbcdf70421e51f6c94f527bdda0309"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/samba-common@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "samba-dsdb-modules",
+      "version": "2:4.19.5+dfsg-4ubuntu9.9",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/samba-dsdb-modules@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2585caf2c399191ffc0d5bb252346e2c66ecbf4d1577a2abfd149d7017124074"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/samba-dsdb-modules@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "samba-libs",
+      "version": "2:4.19.5+dfsg-4ubuntu9.9",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/samba-libs@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7f36e3ddfd8bdd5c0e41f07bf43cbc743dcb56a923c09142ee909667fa1faef5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/samba-libs@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "samba-vfs-modules",
+      "version": "2:4.19.5+dfsg-4ubuntu9.9",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/samba-vfs-modules@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "36fc49ff08a2cb86b8421e51ede6a6148c79becd59070bf44570b9a9def5b140"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/samba-vfs-modules@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "samba",
+      "version": "2:4.19.5+dfsg-4ubuntu9.9",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/samba@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "780f2237a538a1bc884ab728ef9686898dda4c312a80e3c3f39769adb1b8c88e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/samba@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "smbclient",
+      "version": "2:4.19.5+dfsg-4ubuntu9.9",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/smbclient@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2479e8d689ed2f3c47380beff7779fd737e8eedac99063bc2138c2e432b98829"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/smbclient@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "tdb-tools",
+      "version": "1.4.10-1build1",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/tdb-tools@1.4.10-1build1?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "28f4c1790387bcbd238f771be3c3667f88e1de8c66100bb269a71ec6abe9a872"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/tdb-tools@1.4.10-1build1?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "winbind",
+      "version": "2:4.19.5+dfsg-4ubuntu9.9",
+      "scope": "optional",
+      "bom-ref": "pkg:deb/ubuntu/winbind@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "78479e20b12fc3df9e1b1fbacaeb89ecb250d2ce831ea43f5e03ba95b040edba"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/directorio/paquetes.json"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/winbind@2%3A4.19.5%2Bdfsg-4ubuntu9.9?distro=noble"
+    },
+    {
+      "type": "library",
+      "name": "@fontsource-variable/inter",
+      "version": "5.3.2",
+      "scope": "required",
+      "bom-ref": "pkg:npm/%40fontsource-variable/inter@5.3.2",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b8266f54c917487c7f6487f1e1a8551451f58b223e2e6daeb4f2395f5d8d5d77e80235819b9d2d0ba37d7259b9bc1ac0974166d2c6b956b9ebd6a606704b3aec"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "package-lock.json"
+        }
+      ],
+      "purl": "pkg:npm/%40fontsource-variable/inter@5.3.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "OFL-1.1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@fontsource/ibm-plex-mono",
+      "version": "5.3.2",
+      "scope": "required",
+      "bom-ref": "pkg:npm/%40fontsource/ibm-plex-mono@5.3.2",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "153892d848a4bf6e4078ca39aac949844015e155b3444404dfb57381709ddde91c70d08669e804849763fab3d3bc023135bb212261751b339c2c5411f5de93ff"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "package-lock.json"
+        }
+      ],
+      "purl": "pkg:npm/%40fontsource/ibm-plex-mono@5.3.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "OFL-1.1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "commander",
+      "version": "2.20.3",
+      "scope": "required",
+      "bom-ref": "pkg:npm/commander@2.20.3",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "1a956498cf2f176bd05248f62ef6660f7e49c5e24e2c2c09f5c524ba0ca4da7ba16efdfe989be92d862dfb4f9448cc44fa88fe7b2fe52449e1670ef9c7f38c71"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "package-lock.json"
+        }
+      ],
+      "purl": "pkg:npm/commander@2.20.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fsevents",
+      "version": "2.3.2",
+      "scope": "optional",
+      "bom-ref": "pkg:npm/fsevents@2.3.2",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c62a8c411e3101e1d3b81f6e5a6f9f1517083a02813223813fe7978b24fb8ec8150aad5b915ca0b74d28012a3007b11db6938769a3e02adf35d8ff5a6fe0c328"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "package-lock.json"
+        }
+      ],
+      "purl": "pkg:npm/fsevents@2.3.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lucide",
+      "version": "1.91.0",
+      "scope": "required",
+      "bom-ref": "pkg:npm/lucide@1.91.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "bdc657f2a1ebde9a668b7dcdabbbadf981adb1a161ab67e332576b3a48297f2b7950053cbffa2a7270967b8cfddb2f5ea436bae838881f0b6dfdb27a39f04dc5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "package-lock.json"
+        }
+      ],
+      "purl": "pkg:npm/lucide@1.91.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "openmct",
+      "version": "4.3.1",
+      "scope": "required",
+      "bom-ref": "pkg:npm/openmct@4.3.1",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "301a419aec661042bf0c58e55f1ac610aca39bfb2e37b988b858c6bb87e79e2501bf994aaabce6d51b951219c27ec2218a0d4db151b848bf5aa6c0095d015670"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "package-lock.json"
+        }
+      ],
+      "purl": "pkg:npm/openmct@4.3.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "playwright-core",
+      "version": "1.66.0",
+      "scope": "excluded",
+      "bom-ref": "pkg:npm/playwright-core@1.66.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "56302d9afa08d04e6835879ab3b978b153726ebd90d1f5baed82d019d5d0818bc6e185760e2bed48345a2a756e26e45886a13a941b3f31babb0741442eea528c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "package-lock.json"
+        }
+      ],
+      "purl": "pkg:npm/playwright-core@1.66.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "playwright",
+      "version": "1.66.0",
+      "scope": "excluded",
+      "bom-ref": "pkg:npm/playwright@1.66.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "186d7d8dfb6679e7d08b5e1efa8befe3140ff99499b9ba95ed931cb33bcfdbbbc4f4a7b6497fd1970993a07beaf885824d99e2747b845a0746de3f2daa0c137e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "package-lock.json"
+        }
+      ],
+      "purl": "pkg:npm/playwright@1.66.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "prettier",
+      "version": "3.10.2",
+      "scope": "excluded",
+      "bom-ref": "pkg:npm/prettier@3.10.2",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "55018814e0b424d60bbdf4f9efe4eb7bdc2f829735363c7425c9d30f0443e8815018f4df3cc821be2d80ee04b06bf2347a62932b82a9048378996607c820cd0d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "package-lock.json"
+        }
+      ],
+      "purl": "pkg:npm/prettier@3.10.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "topojson-client",
+      "version": "3.1.0",
+      "scope": "required",
+      "bom-ref": "pkg:npm/topojson-client@3.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "eb4e6ec52e9b718c465f0f6a8bad97cab57a437c706e776369c866371bbc1d64ed54fc597c424df5f77f4994b5439e129f6cb44ccc8cc458ff70920da861eb2b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "package-lock.json"
+        }
+      ],
+      "purl": "pkg:npm/topojson-client@3.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "world-atlas",
+      "version": "2.0.2",
+      "scope": "required",
+      "bom-ref": "pkg:npm/world-atlas@2.0.2",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2177d5d2ac25297a5c933d458705d5c0a46388884e9d6b6d3ac926e42b7132c8e013f317018447589aa05cea4cf0891c3c1a179f24d4e651477186b90a11b42d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "package-lock.json"
+        }
+      ],
+      "purl": "pkg:npm/world-atlas@2.0.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "argon2-cffi-bindings",
+      "version": "26.2.0",
+      "scope": "required",
+      "bom-ref": "pkg:pypi/argon2-cffi-bindings@26.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d2d4ae065e7cce4b286d3eb7c59128bfd11f8e407863b88629e9d391b864a3df"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/argon2-cffi-bindings@26.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "argon2-cffi",
+      "version": "25.1.0",
+      "scope": "required",
+      "bom-ref": "pkg:pypi/argon2-cffi@25.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fdc8b074db390fccb6eb4a3604ae7231f219aa669a2652e0f20e16ba513d5741"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/argon2-cffi@25.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "blinker",
+      "version": "1.9.0",
+      "scope": "required",
+      "bom-ref": "pkg:pypi/blinker@1.9.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ba0efaa9080b619ff2f3459d1d500c57bddea4a6b424b60a91141db6fd2f08bc"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/blinker@1.9.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT License"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "scope": "required",
+      "bom-ref": "pkg:pypi/certifi@2026.11.20",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/certifi@2026.11.20",
+      "licenses": [
+        {
+          "license": {
+            "name": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cffi",
+      "version": "2.1.1",
+      "scope": "required",
+      "bom-ref": "pkg:pypi/cffi@2.1.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f53e442b08449d42821fa4a4fba000095af9f62742a500f978a9f557ec44339a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT-0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "click",
+      "version": "8.5.1",
+      "scope": "required",
+      "bom-ref": "pkg:pypi/click@8.5.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/click@8.5.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cryptography",
+      "version": "51.0.1",
+      "scope": "required",
+      "bom-ref": "pkg:pypi/cryptography@51.0.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4cff43c6fde29acf0466adca952a9be5832e08fc4486d2e2bc500578b15c4854"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/cryptography@51.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0 OR BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "flask",
+      "version": "3.1.3",
+      "scope": "required",
+      "bom-ref": "pkg:pypi/flask@3.1.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f4bcbefc124291925f1a26446da31a5178f9483862233b23c0c96a20701f670c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/flask@3.1.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "itsdangerous",
+      "version": "2.2.0",
+      "scope": "required",
+      "bom-ref": "pkg:pypi/itsdangerous@2.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c6242fc49e35958c8b15141343aa660db5fc54d4f13a1db01a3f5891b98700ef"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/itsdangerous@2.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD License"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jinja2",
+      "version": "3.1.6",
+      "scope": "required",
+      "bom-ref": "pkg:pypi/jinja2@3.1.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/jinja2@3.1.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD License"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jplephem",
+      "version": "2.24",
+      "scope": "required",
+      "bom-ref": "pkg:pypi/jplephem@2.24",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2de15608a0f13010a71a0a8af8765646d5884402006dac0dd7639d7db13629ac"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/jplephem@2.24",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "scope": "required",
+      "bom-ref": "pkg:pypi/markupsafe@3.0.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "11935df9bf455ed0c04eb87bcd720f02b1fe5e02128a9430f23aed6f93336fc7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/markupsafe@3.0.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "version": "2.4.6",
+      "scope": "required",
+      "bom-ref": "pkg:pypi/numpy@2.4.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d8e8286dd7cea7895157318d1b91cdacac64c479f3cbc8dce548331728484751"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/numpy@2.4.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pycparser",
+      "version": "3.12",
+      "scope": "required",
+      "bom-ref": "pkg:pypi/pycparser@3.12",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/pycparser@3.12",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyjwt",
+      "version": "2.15.1",
+      "scope": "required",
+      "bom-ref": "pkg:pypi/pyjwt@2.15.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/pyjwt@2.15.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sgp4",
+      "version": "2.27",
+      "scope": "required",
+      "bom-ref": "pkg:pypi/sgp4@2.27",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "827c63feb60987ad177c2c80f3a927e721ead2f444d6560cd2a4337ca90d2490"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/sgp4@2.27",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "skyfield-data",
+      "version": "7.0.0",
+      "scope": "required",
+      "bom-ref": "pkg:pypi/skyfield-data@7.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4279f999f7f8c5ef5d8bf1b714f301a0844ae5df3a3f0d23610b20d8789073f5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/skyfield-data@7.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "skyfield",
+      "version": "1.55",
+      "scope": "required",
+      "bom-ref": "pkg:pypi/skyfield@1.55",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9f98964855067460c94aa81a337194136f4a97a62ba8bbbfac1b8556f2b66ad4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/skyfield@1.55",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "waitress",
+      "version": "3.0.2",
+      "scope": "required",
+      "bom-ref": "pkg:pypi/waitress@3.0.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c56d67fd6e87c2ee598b76abdd4e96cfad1f24cacdea5078d382b1f9d7b5ed2e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/waitress@3.0.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "ZPL 2.1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "werkzeug",
+      "version": "3.1.9",
+      "scope": "required",
+      "bom-ref": "pkg:pypi/werkzeug@3.1.9",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6392e50c78460ba618e5b21f08a71f59c99ce99cdc6cf6e3dd7e6ccca8754fab"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/werkzeug@3.1.9",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "temurin-jre17",
+      "version": "17.0.21.1+2",
+      "scope": "optional",
+      "bom-ref": "temurin-jre17@17.0.21.1+2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "739d8f2fd286dc2736d55cc8c9260980baefd275ad48cda242335bb0f08e0795"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/continuidad/java17.py"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-2.0-only WITH Classpath-exception-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "temurin-jre21",
+      "version": "21.0.13.1+2",
+      "scope": "optional",
+      "bom-ref": "temurin-jre21@21.0.13.1+2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/identidad/__init__.py"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-2.0-only WITH Classpath-exception-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "ubuntu-wsl-amd64",
+      "version": "24.04.5",
+      "scope": "optional",
+      "bom-ref": "ubuntu-wsl-amd64@24.04.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bb415d824822c4b878125729af451a5d18fb13d1cf5cbed9a7393ad64ac6039e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/laboratorio/linux.py"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "wazuh-dashboard",
+      "version": "4.14.11-1",
+      "scope": "optional",
+      "bom-ref": "wazuh-dashboard@4.14.11-1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9f70dcdb74ea984d724ac4e7892dcc09084d8eb501ed5cdda8a73d0030fb6853"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/wazuh/paquetes.sh"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "wazuh-filebeat",
+      "version": "0.5",
+      "scope": "optional",
+      "bom-ref": "wazuh-filebeat@0.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7a8c67c47b22f89ab271b7e35f108f18b2215b7aa411cdd23c9994393070d38d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/wazuh/paquetes.sh"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "wazuh-indexer",
+      "version": "4.14.11-1",
+      "scope": "optional",
+      "bom-ref": "wazuh-indexer@4.14.11-1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "da539e3153b7b0a7b847ada90ec963eeda7932ebbd92ebfcdeb1bdedb69fdd25"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/wazuh/paquetes.sh"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "wazuh-manager",
+      "version": "4.14.11-1",
+      "scope": "optional",
+      "bom-ref": "wazuh-manager@4.14.11-1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "73608547eb1b7d5c5c0bf9effb014b5757fbfefdea60554f3000d6a5e7bfb167"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/wazuh/paquetes.sh"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "wazuh-template",
+      "version": "4.14.11",
+      "scope": "optional",
+      "bom-ref": "wazuh-template@4.14.11",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b2d182f49cc68957849e77fd2d79528fd2273ebaec1106c9661c9e320577a089"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/wazuh/paquetes.sh"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "yamcs-packet-viewer",
+      "version": "5.14.2",
+      "scope": "optional",
+      "bom-ref": "yamcs-packet-viewer@5.14.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b7e251ba496c1b247ced906ff24636b1a168814f83df02ac463cdf499f52ec2d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/yamcs/ensayo.py"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "AGPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "yamcs",
+      "version": "5.14.2",
+      "scope": "optional",
+      "bom-ref": "yamcs@5.14.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4c4dcead50cef685aa1c4c2830f912cf3fbab0c6cf7bd57c603e2e57edb471f0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/yamcs/servidor/__init__.py"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "AGPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "zabbix-agent-windows-archive",
+      "version": "7.0.32",
+      "scope": "optional",
+      "bom-ref": "zabbix-agent-windows-archive@7.0.32",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ad12c94cd2498ab17d704e22408f42513c25dbcb2813b6f8124c1c921dc448d3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/zabbix/contraste.py"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "AGPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "zabbix-release",
+      "version": "7.0-4+ubuntu24.04",
+      "scope": "optional",
+      "bom-ref": "zabbix-release@7.0-4+ubuntu24.04",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2ace651d475a94c1cda5215037fdce5a21f7438384176fff7f3ca8433b8ea561"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/zabbix/paquetes.sh"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "zabbix-sender-windows",
+      "version": "7.0.32",
+      "scope": "optional",
+      "bom-ref": "zabbix-sender-windows@7.0.32",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "61fbbe42ef9f25fa4b1f42d4dbd7cd715f0deca36512c295d217e7dfb932d756"
+        }
+      ],
+      "properties": [
+        {
+          "name": "socl:source",
+          "value": "integraciones/zabbix/contraste.py"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "AGPL-3.0-only"
+          }
+        }
+      ]
+    }
+  ]
+}

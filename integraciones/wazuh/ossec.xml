@@ -1,0 +1,51 @@
+<ossec_config>
+  <global>
+    <jsonout_output>yes</jsonout_output>
+    <alerts_log>yes</alerts_log>
+    <logall>no</logall>
+    <logall_json>no</logall_json>
+    <email_notification>no</email_notification>
+    <update_check>no</update_check>
+  </global>
+  <alerts><log_alert_level>3</log_alert_level></alerts>
+  <rootcheck><disabled>yes</disabled></rootcheck>
+  <wodle name="syscollector"><disabled>yes</disabled></wodle>
+  <sca><enabled>no</enabled></sca>
+  <syscheck><disabled>yes</disabled></syscheck>
+  <vulnerability-detection><enabled>no</enabled></vulnerability-detection>
+  <indexer>
+    <enabled>yes</enabled>
+    <hosts><host>https://127.0.0.1:9200</host></hosts>
+    <ssl>
+      <certificate_authorities><ca>/var/ossec/etc/root-ca.pem</ca></certificate_authorities>
+      <certificate>/var/ossec/etc/manager.pem</certificate>
+      <key>/var/ossec/etc/manager-key.pem</key>
+    </ssl>
+  </indexer>
+  <active-response><disabled>yes</disabled></active-response>
+  <remote>
+    <connection>secure</connection>
+    <local_ip>127.0.0.1</local_ip>
+    <port>1514</port>
+    <protocol>tcp</protocol>
+  </remote>
+  <auth><disabled>yes</disabled></auth>
+  <cluster><disabled>yes</disabled></cluster>
+  <localfile>
+    <location>/var/lib/socl/entrada/wazuh.jsonl</location>
+    <log_format>json</log_format>
+    <only-future-events max-size="2MB">no</only-future-events>
+  </localfile>
+  <ruleset>
+    <decoder_dir>ruleset/decoders</decoder_dir>
+    <rule_include>ruleset/rules/0010-rules_config.xml</rule_include>
+    <rule_dir>etc/rules</rule_dir>
+    <rule_exclude>local_rules.xml</rule_exclude>
+  </ruleset>
+  <rule_test>
+    <enabled>yes</enabled>
+    <threads>1</threads>
+    <max_sessions>8</max_sessions>
+    <session_timeout>2m</session_timeout>
+  </rule_test>
+</ossec_config>

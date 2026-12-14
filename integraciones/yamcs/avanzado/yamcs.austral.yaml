@@ -1,0 +1,43 @@
+services:
+  - class: org.yamcs.archive.XtceTmRecorder
+  - class: org.yamcs.archive.ParameterRecorder
+  - class: org.yamcs.archive.CommandHistoryRecorder
+  - class: org.yamcs.archive.AlarmRecorder
+  - class: org.yamcs.archive.EventRecorder
+  - class: org.yamcs.archive.ReplayServer
+  - class: org.yamcs.plists.ParameterListService
+  - class: org.yamcs.ProcessorCreatorService
+    args:
+      name: realtime
+      type: realtime
+activities:
+  scriptExecution:
+    enableLocalRunner: false
+streamConfig:
+  tm: [tm_realtime]
+  param: [proc_param]
+  tc:
+    - name: tc_solicitud
+      processor: realtime
+  cmdHist: [cmdhist_realtime]
+  event: [events_realtime]
+  parameterAlarm: [alarms_realtime]
+  eventAlarm: [event_alarms_realtime]
+mdb:
+  - type: xtce
+    args:
+      file: etc/austral.xml
+dataLinks:
+  - name: telemetria
+    class: Telemetria
+    stream: tm_realtime
+    packetPreprocessorClassName: org.yamcs.tctm.GenericPacketPreprocessor
+    packetPreprocessorArgs:
+      timestampOffset: 10
+      seqCountOffset: 6
+      byteOrder: BIG_ENDIAN
+      errorDetection: CRC-16-CCIIT
+      timeEncoding: {type: FIXED, epoch: UNIX, size: 8, multiplier: 1}
+  - name: solicitud
+    class: Solicitud
+    stream: tc_solicitud

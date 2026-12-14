@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use SOC-L in teaching or research, cite the version and describe the simulated setting."
+title: "SOC-L Austral — Space Operations & Cybersecurity Lab"
+type: software
+authors:
+  - name: "SOC-L"
+version: "0.1.0-alpha"
+abstract: "Experimental laboratory for learning spacecraft operations and defensive analysis of a simulated ground segment."
+keywords:
+  - space operations
+  - telemetry
+  - education
+  - defensive security

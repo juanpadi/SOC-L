@@ -1,0 +1,11 @@
+serverId: socl_local
+secretKey: "@SECRET@"
+dataDir: data
+cacheDir: cache
+storageEngines: [rocksdb2]
+instances: [socl]
+services:
+  - class: org.yamcs.http.HttpServer
+    args:
+      address: "127.0.0.2"
+      port: 18090

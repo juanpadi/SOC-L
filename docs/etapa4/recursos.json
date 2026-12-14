@@ -1,0 +1,91 @@
+{
+  "utc": "2026-12-13T03:46:19.653826+00:00",
+  "interval_s": 30.77,
+  "logical_cores": 12,
+  "host_busy_pct": 31.72,
+  "memory": {
+    "total_gib": 31.59,
+    "available_gib": 11.818
+  },
+  "windows": {
+    "WSL": {
+      "memory_mib": 6325.4,
+      "cpu_pct": null
+    },
+    "puente": {
+      "memory_mib": 73.1,
+      "cpu_pct": 0.139
+    },
+    "Yamcs": {
+      "memory_mib": 254.7,
+      "cpu_pct": 0.313
+    },
+    "SOCL": {
+      "memory_mib": 123.8,
+      "cpu_pct": 0.089
+    }
+  },
+  "linux": {
+    "wazuh-indexer": {
+      "memory_mib": 1401.9,
+      "cpu_pct": 0.507
+    },
+    "wazuh-manager": {
+      "memory_mib": 221.9,
+      "cpu_pct": 0.158
+    },
+    "filebeat": {
+      "memory_mib": 10.2,
+      "cpu_pct": 0.002
+    },
+    "wazuh-dashboard": {
+      "memory_mib": 174.1,
+      "cpu_pct": 0.052
+    },
+    "zabbix-server": {
+      "memory_mib": 42.4,
+      "cpu_pct": 0.033
+    },
+    "zabbix-agent": {
+      "memory_mib": 5.2,
+      "cpu_pct": 0.013
+    },
+    "postgresql@16-main": {
+      "memory_mib": 97.9,
+      "cpu_pct": 0.064
+    },
+    "nginx": {
+      "memory_mib": 10.0,
+      "cpu_pct": 0.001
+    },
+    "php8.3-fpm": {
+      "memory_mib": 24.8,
+      "cpu_pct": 0.031
+    },
+    "socl-monitor": {
+      "memory_mib": 9.2,
+      "cpu_pct": 0.232
+    },
+    "socl-zabbix": {
+      "memory_mib": 7.2,
+      "cpu_pct": 0.004
+    }
+  },
+  "disk_gib": {
+    "/var/lib/wazuh-indexer": 0.003,
+    "/var/ossec": 1.289,
+    "/var/lib/postgresql": 0.202,
+    "/var/lib/filebeat": 0.0,
+    "vhdx": 8.23,
+    "yamcs": 0.047,
+    "free_g": 403.845
+  },
+  "samples": [
+    6,
+    12
+  ],
+  "tm": [
+    180,
+    180
+  ]
+}

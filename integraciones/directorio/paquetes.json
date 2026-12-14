@@ -1,0 +1,388 @@
+{
+  "packages": {
+    "bind9-dnsutils": {
+      "Filename": "pool/main/b/bind9/bind9-dnsutils_9.18.39-0ubuntu0.24.04.9_amd64.deb",
+      "Package": "bind9-dnsutils",
+      "SHA256": "edb46901460a673ebb73c8d6742a2c0243fee673dff70a53f6ade420ba260f09",
+      "Size": "155980",
+      "Version": "1:9.18.39-0ubuntu0.24.04.9"
+    },
+    "bind9-host": {
+      "Filename": "pool/main/b/bind9/bind9-host_9.18.39-0ubuntu0.24.04.9_amd64.deb",
+      "Package": "bind9-host",
+      "SHA256": "6230d7e1f6d7a5b356fc1dde8afb3e65574a760ffec4c51018dcfad79a1bc98e",
+      "Size": "50472",
+      "Version": "1:9.18.39-0ubuntu0.24.04.9"
+    },
+    "bind9-libs": {
+      "Filename": "pool/main/b/bind9/bind9-libs_9.18.39-0ubuntu0.24.04.9_amd64.deb",
+      "Package": "bind9-libs",
+      "SHA256": "8398995816db0090f7320717b6fade84f4c7ea353a04282fd4b29d1183b5b2b9",
+      "Size": "1263158",
+      "Version": "1:9.18.39-0ubuntu0.24.04.9"
+    },
+    "ca-certificates": {
+      "Filename": "pool/main/c/ca-certificates/ca-certificates_20261130ubuntu0.24.04.1_all.deb",
+      "Package": "ca-certificates",
+      "SHA256": "6feae1120bdccd6ed2c8895b965f83868e6d9bbe02ea95a37c1546ac86608364",
+      "Size": "131432",
+      "Version": "20261130ubuntu0.24.04.1"
+    },
+    "ca-certificates-java": {
+      "Filename": "pool/main/c/ca-certificates-java/ca-certificates-java_20240118ubuntu0.24.04.2_all.deb",
+      "Package": "ca-certificates-java",
+      "SHA256": "d5b079654ea92b35d7ea5a0fc05bd205f911a90dfa34b6e91e1b74c9278a0ef5",
+      "Size": "12386",
+      "Version": "20240118ubuntu0.24.04.2"
+    },
+    "dnsutils": {
+      "Filename": "pool/universe/b/bind9/dnsutils_9.18.39-0ubuntu0.24.04.9_all.deb",
+      "Package": "dnsutils",
+      "SHA256": "37e9293f35bdd8b75daf010726ab264b2e9b2f57c4629c647ac71153653f1626",
+      "Size": "3684",
+      "Version": "1:9.18.39-0ubuntu0.24.04.9"
+    },
+    "java-common": {
+      "Filename": "pool/main/j/java-common/java-common_0.75+exp1_all.deb",
+      "Package": "java-common",
+      "SHA256": "9029d787c97f9b9e9bb04e7a4fb92bfc12fbd10b5809aab8694a8735b85bc070",
+      "Size": "6798",
+      "Version": "0.75+exp1"
+    },
+    "krb5-locales": {
+      "Filename": "pool/main/k/krb5/krb5-locales_1.20.1-6ubuntu2.12_all.deb",
+      "Package": "krb5-locales",
+      "SHA256": "1dd36eba145950f00f64a894875150755b6e1720549f331704818a0d634f776c",
+      "Size": "16476",
+      "Version": "1.20.1-6ubuntu2.12"
+    },
+    "krb5-user": {
+      "Filename": "pool/universe/k/krb5/krb5-user_1.20.1-6ubuntu2.12_amd64.deb",
+      "Package": "krb5-user",
+      "SHA256": "60ab4059aa14c7eddd5c5214c55e580c4709cd1bb0bfe6b8efd435625f8ddf7a",
+      "Size": "108866",
+      "Version": "1.20.1-6ubuntu2.12"
+    },
+    "ldap-utils": {
+      "Filename": "pool/main/o/openldap/ldap-utils_2.6.10+dfsg-0ubuntu0.24.04.1_amd64.deb",
+      "Package": "ldap-utils",
+      "SHA256": "3544a55670ffbff4c6915f36bfec473ffd1859964e9d2a74818092472f8b47cc",
+      "Size": "152998",
+      "Version": "2.6.10+dfsg-0ubuntu0.24.04.1"
+    },
+    "libarchive13t64": {
+      "Filename": "pool/main/liba/libarchive/libarchive13t64_3.7.2-2ubuntu0.9_amd64.deb",
+      "Package": "libarchive13t64",
+      "SHA256": "b4e618d2237da9b00b88947113ebad8f93134f07f670a2df59cc5201c6c4307f",
+      "Size": "383406",
+      "Version": "3.7.2-2ubuntu0.9"
+    },
+    "libgpgme11t64": {
+      "Filename": "pool/main/g/gpgme1.0/libgpgme11t64_1.18.0-4.1ubuntu4.1_amd64.deb",
+      "Package": "libgpgme11t64",
+      "SHA256": "312e5c7c1fe2cbbd547548a4733093cbc47aed4bba67b886942f9847fe0dd458",
+      "Size": "135794",
+      "Version": "1.18.0-4.1ubuntu4.1"
+    },
+    "libgssapi-krb5-2": {
+      "Filename": "pool/main/k/krb5/libgssapi-krb5-2_1.20.1-6ubuntu2.12_amd64.deb",
+      "Package": "libgssapi-krb5-2",
+      "SHA256": "c55fd903e1906f38fc9ccf7ecc4f1f38c72a9a417ae2a4642cdcbfd53b3b7677",
+      "Size": "142820",
+      "Version": "1.20.1-6ubuntu2.12"
+    },
+    "libgssrpc4t64": {
+      "Filename": "pool/main/k/krb5/libgssrpc4t64_1.20.1-6ubuntu2.12_amd64.deb",
+      "Package": "libgssrpc4t64",
+      "SHA256": "08a7d6f58f4a31dc5049a37caf394172895224d677611300d781209ecf7d6fdf",
+      "Size": "57842",
+      "Version": "1.20.1-6ubuntu2.12"
+    },
+    "libk5crypto3": {
+      "Filename": "pool/main/k/krb5/libk5crypto3_1.20.1-6ubuntu2.12_amd64.deb",
+      "Package": "libk5crypto3",
+      "SHA256": "418e89e180a4869997c1e67c3a60c0288e47ff2c86da64a48acc6a2ae87a1622",
+      "Size": "81932",
+      "Version": "1.20.1-6ubuntu2.12"
+    },
+    "libkadm5clnt-mit12": {
+      "Filename": "pool/main/k/krb5/libkadm5clnt-mit12_1.20.1-6ubuntu2.12_amd64.deb",
+      "Package": "libkadm5clnt-mit12",
+      "SHA256": "ec76e695e365fff8e950966af4a8301f87f7665d9156195c70dd120a4c955ca4",
+      "Size": "40114",
+      "Version": "1.20.1-6ubuntu2.12"
+    },
+    "libkadm5srv-mit12": {
+      "Filename": "pool/main/k/krb5/libkadm5srv-mit12_1.20.1-6ubuntu2.12_amd64.deb",
+      "Package": "libkadm5srv-mit12",
+      "SHA256": "d52e74f8d6b9c72cba73962359378b8247769a88673dc81b75230dca0efe2663",
+      "Size": "53108",
+      "Version": "1.20.1-6ubuntu2.12"
+    },
+    "libkdb5-10t64": {
+      "Filename": "pool/main/k/krb5/libkdb5-10t64_1.20.1-6ubuntu2.12_amd64.deb",
+      "Package": "libkdb5-10t64",
+      "SHA256": "0b6bddf8fb6854d78b05dad98368c87a39b6eaf9d890edfddee0c4f1d67b0766",
+      "Size": "40422",
+      "Version": "1.20.1-6ubuntu2.12"
+    },
+    "libkrb5-3": {
+      "Filename": "pool/main/k/krb5/libkrb5-3_1.20.1-6ubuntu2.12_amd64.deb",
+      "Package": "libkrb5-3",
+      "SHA256": "54b88e9bb6a98d6f4792948d6d87a1fdcfbcfef2b98498b59d71208c3cdf2c66",
+      "Size": "347734",
+      "Version": "1.20.1-6ubuntu2.12"
+    },
+    "libkrb5support0": {
+      "Filename": "pool/main/k/krb5/libkrb5support0_1.20.1-6ubuntu2.12_amd64.deb",
+      "Package": "libkrb5support0",
+      "SHA256": "f13093e6ef78a4af392ae67106a329783b2703fa51b5b32d25f7ec335fc15f76",
+      "Size": "35984",
+      "Version": "1.20.1-6ubuntu2.12"
+    },
+    "libldb2": {
+      "Filename": "pool/main/s/samba/libldb2_2.8.0+samba4.19.5+dfsg-4ubuntu9.9_amd64.deb",
+      "Package": "libldb2",
+      "SHA256": "dd42752229a74e75f4a18f0b181c4728d01150d97de2110621fb9d81cb07b05d",
+      "Size": "188880",
+      "Version": "2:2.8.0+samba4.19.5+dfsg-4ubuntu9.9"
+    },
+    "liblmdb0": {
+      "Filename": "pool/main/l/lmdb/liblmdb0_0.9.31-1build1_amd64.deb",
+      "Package": "liblmdb0",
+      "SHA256": "3439a5b9fd358df1619f7dca2d611195f22a7d7d83a3a968428ac1440f713b4e",
+      "Size": "48066",
+      "Version": "0.9.31-1build1"
+    },
+    "libmaxminddb0": {
+      "Filename": "pool/main/libm/libmaxminddb/libmaxminddb0_1.9.1-1build1_amd64.deb",
+      "Package": "libmaxminddb0",
+      "SHA256": "7e0251548b110e498d9f695c2212b4241af611aec5f1d99c564e6abc7ec2df0b",
+      "Size": "24382",
+      "Version": "1.9.1-1build1"
+    },
+    "libncurses6": {
+      "Filename": "pool/main/n/ncurses/libncurses6_6.4+20240113-1ubuntu2.2_amd64.deb",
+      "Package": "libncurses6",
+      "SHA256": "59e8527dfd14473393960bfb7c69566f1ad9d576423421dcb8b8dcdbb3e7fca1",
+      "Size": "111902",
+      "Version": "6.4+20240113-1ubuntu2.2"
+    },
+    "libnspr4": {
+      "Filename": "pool/main/n/nspr/libnspr4_4.35-1.1build1_amd64.deb",
+      "Package": "libnspr4",
+      "SHA256": "e579e72d091f6c7a13f5a756c31065b15aae5b81840d61b069355aa2283c07b4",
+      "Size": "117398",
+      "Version": "2:4.35-1.1build1"
+    },
+    "libnss3": {
+      "Filename": "pool/main/n/nss/libnss3_3.98-1ubuntu0.3_amd64.deb",
+      "Package": "libnss3",
+      "SHA256": "e11fdf8c09a068d0f0c3fd90ed971253dfed7227cc20d3d487fd615d4771f1bb",
+      "Size": "1444912",
+      "Version": "2:3.98-1ubuntu0.3"
+    },
+    "libpcsclite1": {
+      "Filename": "pool/main/p/pcsc-lite/libpcsclite1_2.0.3-1build1_amd64.deb",
+      "Package": "libpcsclite1",
+      "SHA256": "703bacc9204a7ecc24486ac8c96d15d0b9e2c91c385388e132ad4fd8f56f035a",
+      "Size": "21432",
+      "Version": "2.0.3-1build1"
+    },
+    "libsmbclient0": {
+      "Filename": "pool/main/s/samba/libsmbclient0_4.19.5+dfsg-4ubuntu9.9_amd64.deb",
+      "Package": "libsmbclient0",
+      "SHA256": "c0f8e0fe971fd3151020e3530d5c037960c36dbda34da3771e29c36e214abeff",
+      "Size": "62402",
+      "Version": "2:4.19.5+dfsg-4ubuntu9.9"
+    },
+    "libssl3t64": {
+      "Filename": "pool/main/o/openssl/libssl3t64_3.0.13-0ubuntu3.18_amd64.deb",
+      "Package": "libssl3t64",
+      "SHA256": "c2c941886904b537c1ce781eb0f6a4ff212c57daa699a1c721863693422049b9",
+      "Size": "1944668",
+      "Version": "3.0.13-0ubuntu3.18"
+    },
+    "libtalloc2": {
+      "Filename": "pool/main/t/talloc/libtalloc2_2.4.2-1build2_amd64.deb",
+      "Package": "libtalloc2",
+      "SHA256": "c9728388084bdccdbcfb3e97358535431855f4ce57992c2a775534dc1bd4935f",
+      "Size": "27260",
+      "Version": "2.4.2-1build2"
+    },
+    "libtdb1": {
+      "Filename": "pool/main/t/tdb/libtdb1_1.4.10-1build1_amd64.deb",
+      "Package": "libtdb1",
+      "SHA256": "5b647b74d61b8bfe32f7bc03ffd22bac146a557df0724bd8e361b09f55237860",
+      "Size": "46772",
+      "Version": "1.4.10-1build1"
+    },
+    "libtevent0t64": {
+      "Filename": "pool/main/t/tevent/libtevent0t64_0.16.1-2build1_amd64.deb",
+      "Package": "libtevent0t64",
+      "SHA256": "42be6d518cb261943109e62065fd17437e13bffdaeb061d1985916456efce97a",
+      "Size": "42628",
+      "Version": "0.16.1-2build1"
+    },
+    "liburing2": {
+      "Filename": "pool/main/libu/liburing/liburing2_2.5-1build1_amd64.deb",
+      "Package": "liburing2",
+      "SHA256": "c2aef62accee92a06263c3ad4ef46132c13e409b54296c44792a20491830a7b0",
+      "Size": "21092",
+      "Version": "2.5-1build1"
+    },
+    "libuv1t64": {
+      "Filename": "pool/main/libu/libuv1/libuv1t64_1.48.0-1.1build1_amd64.deb",
+      "Package": "libuv1t64",
+      "SHA256": "72a1856b30af1e533494ab90742a2446f4491b15ddebcade6661a6e8d61b4359",
+      "Size": "97288",
+      "Version": "1.48.0-1.1build1"
+    },
+    "libwbclient0": {
+      "Filename": "pool/main/s/samba/libwbclient0_4.19.5+dfsg-4ubuntu9.9_amd64.deb",
+      "Package": "libwbclient0",
+      "SHA256": "92302f6453d72befb21f5d0753c0e7e1585433d7581117303db1cc9fb6b5ff98",
+      "Size": "72714",
+      "Version": "2:4.19.5+dfsg-4ubuntu9.9"
+    },
+    "openjdk-21-jre-headless": {
+      "Filename": "pool/main/o/openjdk-21/openjdk-21-jre-headless_21.0.13.1+2-1~24.04.1_amd64.deb",
+      "Package": "openjdk-21-jre-headless",
+      "SHA256": "18d6aabaf7232290322d53afff075e412d93832253dd9fc2c769d5579362e9ba",
+      "Size": "46674706",
+      "Version": "21.0.13.1+2-1~24.04.1"
+    },
+    "openssl": {
+      "Filename": "pool/main/o/openssl/openssl_3.0.13-0ubuntu3.18_amd64.deb",
+      "Package": "openssl",
+      "SHA256": "613feb6d98ad1d1b11738063dd075c4d1695295f4fe62e6b28ea020bedb534cd",
+      "Size": "1002200",
+      "Version": "3.0.13-0ubuntu3.18"
+    },
+    "python3-dnspython": {
+      "Filename": "pool/main/d/dnspython/python3-dnspython_2.6.1-1ubuntu1.1_all.deb",
+      "Package": "python3-dnspython",
+      "SHA256": "3d45080895ef383bf22c5f2a844c553ba01f52e67628bd595567bc2035540e30",
+      "Size": "163780",
+      "Version": "2.6.1-1ubuntu1.1"
+    },
+    "python3-ldb": {
+      "Filename": "pool/main/s/samba/python3-ldb_2.8.0+samba4.19.5+dfsg-4ubuntu9.9_amd64.deb",
+      "Package": "python3-ldb",
+      "SHA256": "0b4074c7c186afc2a83362948ee1f6940ec7d0483d3a9ffa3ff365f35885e48f",
+      "Size": "41812",
+      "Version": "2:2.8.0+samba4.19.5+dfsg-4ubuntu9.9"
+    },
+    "python3-markdown": {
+      "Filename": "pool/main/p/python-markdown/python3-markdown_3.5.2-1_all.deb",
+      "Package": "python3-markdown",
+      "SHA256": "abf3e1ef9e7ee1b412ef40e78eec8c5cac3d62731c0870eee1cfae5d49baa0ad",
+      "Size": "72008",
+      "Version": "3.5.2-1"
+    },
+    "python3-samba": {
+      "Filename": "pool/main/s/samba/python3-samba_4.19.5+dfsg-4ubuntu9.9_amd64.deb",
+      "Package": "python3-samba",
+      "SHA256": "42a4b0e248d1b395a6a4d4a18cb330bf152f8cffd58681e0bd72653137764e1c",
+      "Size": "2894314",
+      "Version": "2:4.19.5+dfsg-4ubuntu9.9"
+    },
+    "python3-talloc": {
+      "Filename": "pool/main/t/talloc/python3-talloc_2.4.2-1build2_amd64.deb",
+      "Package": "python3-talloc",
+      "SHA256": "336d5912c2eeb9f82b4f5bf1915359f8e4801a5c1d38759722347bda1462150c",
+      "Size": "12886",
+      "Version": "2.4.2-1build2"
+    },
+    "python3-tdb": {
+      "Filename": "pool/main/t/tdb/python3-tdb_1.4.10-1build1_amd64.deb",
+      "Package": "python3-tdb",
+      "SHA256": "b12f39e1c2fdb639586883f3990d9134857457977bf32620b632177783e10b4d",
+      "Size": "15270",
+      "Version": "1.4.10-1build1"
+    },
+    "samba": {
+      "Filename": "pool/main/s/samba/samba_4.19.5+dfsg-4ubuntu9.9_amd64.deb",
+      "Package": "samba",
+      "SHA256": "780f2237a538a1bc884ab728ef9686898dda4c312a80e3c3f39769adb1b8c88e",
+      "Size": "1004678",
+      "Version": "2:4.19.5+dfsg-4ubuntu9.9"
+    },
+    "samba-ad-dc": {
+      "Filename": "pool/universe/s/samba/samba-ad-dc_4.19.5+dfsg-4ubuntu9.9_all.deb",
+      "Package": "samba-ad-dc",
+      "SHA256": "230e989cdd82b2a6e2b268d244bd822de2eb9791b5f815756624db261ec4a75c",
+      "Size": "6920",
+      "Version": "2:4.19.5+dfsg-4ubuntu9.9"
+    },
+    "samba-ad-provision": {
+      "Filename": "pool/main/s/samba/samba-ad-provision_4.19.5+dfsg-4ubuntu9.9_all.deb",
+      "Package": "samba-ad-provision",
+      "SHA256": "114d6f1cce37394050e262942d6e56b4e41a3deb1a57a7a0392f6b2b9242969f",
+      "Size": "488618",
+      "Version": "2:4.19.5+dfsg-4ubuntu9.9"
+    },
+    "samba-common": {
+      "Filename": "pool/main/s/samba/samba-common_4.19.5+dfsg-4ubuntu9.9_all.deb",
+      "Package": "samba-common",
+      "SHA256": "d847be96b98dc7cd165e31ea4ea452c8e6fbcdf70421e51f6c94f527bdda0309",
+      "Size": "66160",
+      "Version": "2:4.19.5+dfsg-4ubuntu9.9"
+    },
+    "samba-common-bin": {
+      "Filename": "pool/main/s/samba/samba-common-bin_4.19.5+dfsg-4ubuntu9.9_amd64.deb",
+      "Package": "samba-common-bin",
+      "SHA256": "6d46fbdc31c744082a95a2802d05bd87c84ee7057321c2b1a84a98bed51d936a",
+      "Size": "1280438",
+      "Version": "2:4.19.5+dfsg-4ubuntu9.9"
+    },
+    "samba-dsdb-modules": {
+      "Filename": "pool/main/s/samba/samba-dsdb-modules_4.19.5+dfsg-4ubuntu9.9_amd64.deb",
+      "Package": "samba-dsdb-modules",
+      "SHA256": "2585caf2c399191ffc0d5bb252346e2c66ecbf4d1577a2abfd149d7017124074",
+      "Size": "318888",
+      "Version": "2:4.19.5+dfsg-4ubuntu9.9"
+    },
+    "samba-libs": {
+      "Filename": "pool/main/s/samba/samba-libs_4.19.5+dfsg-4ubuntu9.9_amd64.deb",
+      "Package": "samba-libs",
+      "SHA256": "7f36e3ddfd8bdd5c0e41f07bf43cbc743dcb56a923c09142ee909667fa1faef5",
+      "Size": "6018782",
+      "Version": "2:4.19.5+dfsg-4ubuntu9.9"
+    },
+    "samba-vfs-modules": {
+      "Filename": "pool/main/s/samba/samba-vfs-modules_4.19.5+dfsg-4ubuntu9.9_amd64.deb",
+      "Package": "samba-vfs-modules",
+      "SHA256": "36fc49ff08a2cb86b8421e51ede6a6148c79becd59070bf44570b9a9def5b140",
+      "Size": "416216",
+      "Version": "2:4.19.5+dfsg-4ubuntu9.9"
+    },
+    "smbclient": {
+      "Filename": "pool/main/s/samba/smbclient_4.19.5+dfsg-4ubuntu9.9_amd64.deb",
+      "Package": "smbclient",
+      "SHA256": "2479e8d689ed2f3c47380beff7779fd737e8eedac99063bc2138c2e432b98829",
+      "Size": "470532",
+      "Version": "2:4.19.5+dfsg-4ubuntu9.9"
+    },
+    "tdb-tools": {
+      "Filename": "pool/main/t/tdb/tdb-tools_1.4.10-1build1_amd64.deb",
+      "Package": "tdb-tools",
+      "SHA256": "28f4c1790387bcbd238f771be3c3667f88e1de8c66100bb269a71ec6abe9a872",
+      "Size": "25774",
+      "Version": "1.4.10-1build1"
+    },
+    "winbind": {
+      "Filename": "pool/main/s/samba/winbind_4.19.5+dfsg-4ubuntu9.9_amd64.deb",
+      "Package": "winbind",
+      "SHA256": "78479e20b12fc3df9e1b1fbacaeb89ecb250d2ce831ea43f5e03ba95b040edba",
+      "Size": "432260",
+      "Version": "2:4.19.5+dfsg-4ubuntu9.9"
+    }
+  },
+  "release": {
+    "noble": "Thu, 25 Apr 2024 15:10:33 UTC",
+    "noble-security": "Sat, 12 Dec 2026 23:46:34 UTC",
+    "noble-updates": "Sun, 13 Dec 2026  2:11:47 UTC"
+  },
+  "signing_key": "F6ECB3762474EDA9D21B7022871920D1991BC93C"
+}

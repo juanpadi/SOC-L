@@ -1,0 +1,24 @@
+name: Proponer una mejora o modelo / Improvement or model
+description: Describí qué decisión o aprendizaje se beneficia. Explain the learning goal.
+title: "[Propuesta] "
+body:
+  - type: textarea
+    id: caso
+    attributes:
+      label: Necesidad y destinatario / Need and audience
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Propuesta y alternativas / Proposal and alternatives
+      description: Para modelos incluí fuentes, licencia, unidades, marco de referencia, supuestos y límites.
+    validations:
+      required: true
+  - type: textarea
+    id: prueba
+    attributes:
+      label: Cómo comprobarla / Acceptance example
+      description: Usá datos sintéticos y explicá el impacto sobre ejercicios y telemetría existentes.
+    validations:
+      required: true

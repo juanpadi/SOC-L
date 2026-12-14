@@ -1,0 +1,42 @@
+services:
+  - class: org.yamcs.archive.XtceTmRecorder
+  - class: org.yamcs.archive.AlarmRecorder
+  - class: org.yamcs.archive.EventRecorder
+  - class: org.yamcs.archive.ReplayServer
+  - class: org.yamcs.ProcessorCreatorService
+    args:
+      name: realtime
+      type: realtime
+activities:
+  scriptExecution:
+    enableLocalRunner: false
+streamConfig:
+  tm: [tm_realtime]
+  event: [events_realtime]
+  parameterAlarm: [alarms_realtime]
+  eventAlarm: [event_alarms_realtime]
+mdb:
+  - type: xtce
+    args:
+      file: etc/socl.xml
+dataLinks:
+  - name: tm_socl
+    class: org.yamcs.tctm.FilePollingTmDataLink
+    stream: tm_realtime
+    incomingDir: entrada
+    deleteAfterImport: true
+    invalidPackets: DROP
+    packetInputStreamClassName: org.yamcs.tctm.CcsdsPacketInputStream
+    packetInputStreamArgs:
+      maxPacketLength: 76
+    packetPreprocessorClassName: org.yamcs.tctm.GenericPacketPreprocessor
+    packetPreprocessorArgs:
+      timestampOffset: 10
+      seqCountOffset: 6
+      byteOrder: BIG_ENDIAN
+      errorDetection: CRC-16-CCIIT
+      timeEncoding:
+        type: FIXED
+        epoch: UNIX
+        size: 8
+        multiplier: 1

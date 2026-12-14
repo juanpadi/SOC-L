@@ -1,0 +1,8 @@
+<ossec_config>
+  <localfile>
+    <!-- Ejemplo. Adaptar a la copia de lectura de este laboratorio. -->
+    <location>G:\SOC-L\.local\conectores\etapa3\wazuh.jsonl</location>
+    <log_format>json</log_format>
+    <only-future-events>yes</only-future-events>
+  </localfile>
+</ossec_config>

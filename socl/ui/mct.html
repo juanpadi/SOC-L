@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SOC-L · ÑANDÚ-1 · Open MCT</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/socl/ui/brand/austral-32.png?v=cb331799a478"
+    />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/socl/ui/brand/austral.svg?v=cb331799a478" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/socl/ui/brand/austral-180.png?v=cb331799a478" />
+    <link rel="stylesheet" href="/openmct/openmct.css" />
+    <link rel="stylesheet" href="/openmct/espressoTheme.css" data-theme="espresso" />
+    <style>
+      /* MERIDIANO */
+    </style>
+    <script defer src="/openmct/openmct.js"></script>
+    <script defer src="/static/mct.js"></script>
+  </head>
+  <body>
+    <template id="socl-toolbar">
+      <img class="socl-signature" src="/socl/ui/brand/socl.svg" alt="SOC-L" />
+      <span class="socl-mission"><span>Ingeniería</span><strong>ÑANDÚ-1</strong></span>
+      <a href="/" class="socl-back" aria-label="Volver a SOC-L" title="Volver a SOC-L">
+        <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M16 9H2M8 3 2 9l6 6" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        <span>Consola</span>
+      </a>
+    </template>
+    <main id="app">
+      <img class="socl-signature" src="/socl/ui/brand/socl.svg" alt="SOC-L" />
+      <p id="message" role="status">Cargando telemetría de ÑANDÚ-1…</p>
+      <a href="/">Volver a la consola SOC-L</a>
+    </main>
+  </body>
+</html>

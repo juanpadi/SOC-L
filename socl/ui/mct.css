@@ -1,0 +1,336 @@
+/* Meridiano sobre Espresso de Open MCT 4.3.1. Se mantienen los glifos nativos,
+   el lienzo de datos, las dimensiones de fila y los controles de los paneles. */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('plex-sans.woff2') format('woff2');
+  font-weight: 100 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/asset/mono.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+:root {
+  --graphite: #171b20;
+  --steel: #252b32;
+  --ivory: #e5e6df;
+  --amber: #e99640;
+  --orbital: #648db5;
+  --blue: #96badb;
+  --muted: #b5bfc7;
+  --rule: #46515a;
+  --edge: #7e8a94;
+  --sans: 'IBM Plex Sans', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  color-scheme: dark;
+}
+body {
+  background: var(--graphite);
+  color: var(--ivory);
+  font-family: var(--sans);
+}
+#app {
+  padding: 32px;
+  font: 15px/1.5 var(--sans);
+}
+#app a {
+  color: var(--amber);
+}
+#openmct-app :focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 1px;
+}
+
+/* Cabecera de misión. Las herramientas de búsqueda, indicadores y ventana
+   permanecen en sus respectivas columnas de la grilla de Open MCT. */
+.l-shell .l-shell__head {
+  min-height: 70px;
+  padding: 10px clamp(14px, 2vw, 44px);
+  gap: 8px;
+  background: var(--steel);
+  border-bottom: 1px solid var(--rule);
+}
+.l-shell .l-shell__create-button {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.socl-signature {
+  display: block;
+  width: 126px;
+}
+.socl-mission {
+  display: grid;
+  gap: 2px;
+  border-left: 1px solid var(--rule);
+  padding-left: 22px;
+  white-space: nowrap;
+}
+.socl-mission span {
+  font: 500 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.socl-mission strong {
+  font: 600 20px/1 var(--sans);
+}
+.l-shell .socl-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding-inline: 13px;
+  border: 1px solid var(--edge);
+  color: var(--ivory);
+  font: 500 14px var(--sans);
+  text-decoration: none;
+}
+.l-shell .socl-back:hover,
+.l-shell .socl-back:focus-visible {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.l-shell .c-gsearch .c-search {
+  height: 34px;
+  padding-inline: 9px;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--graphite);
+  color: var(--muted);
+}
+.l-shell .c-gsearch .c-search:focus-within {
+  border-color: var(--amber);
+}
+.l-shell .c-gsearch input[type='search'] {
+  font: 14px var(--sans);
+  color: var(--ivory);
+}
+.l-shell .c-gsearch input::placeholder {
+  color: var(--muted);
+  font-style: normal;
+}
+.l-shell .c-indicator__label {
+  font: 500 12px/1.3 var(--mono);
+  color: var(--ivory);
+  text-transform: none;
+}
+
+/* Los tiradores y los estados de selección siguen bajo control de Open MCT. */
+.l-shell .l-pane__handle:not(:hover) {
+  background: var(--rule);
+}
+.l-shell .l-pane__header:has(> .l-pane__label),
+.l-shell .l-shell__main-view-browse-bar {
+  min-height: 40px;
+  padding-inline: 10px;
+  border-left: 3px solid var(--orbital);
+  border-bottom: 1px solid var(--rule);
+  background: var(--steel);
+}
+.l-shell .l-shell__main-view-browse-bar {
+  border-left-color: var(--amber);
+}
+/* MCT posiciona el visor de forma absoluta, bajo la barra de navegación. */
+#openmct-app .l-shell__main-container:not(.--has-toolbar) {
+  top: 48px;
+}
+.l-shell .l-pane__header .l-pane__label,
+.l-shell .c-inspect-properties__header,
+.l-shell .c-inspector__tab-name {
+  font: 600 12px/1.3 var(--sans);
+  letter-spacing: 0.08em;
+  color: var(--ivory);
+}
+.l-shell .l-browse-bar__object-name {
+  color: var(--ivory);
+  font: 600 19px/1.15 var(--sans);
+}
+.l-shell .c-icon-button__label,
+.l-shell .c-tree__item__name {
+  font: 500 13px/1 var(--sans);
+}
+.l-shell .c-tree__item__name {
+  color: var(--ivory);
+  font-weight: 400;
+}
+.l-shell .c-tree__item {
+  border-radius: 0;
+}
+.l-shell .c-tree__item.is-navigated-object {
+  background: var(--steel);
+  box-shadow: inset 3px 0 var(--amber);
+}
+.l-shell .c-icon-button,
+.l-shell .c-icon-button.c-icon-button--major:not(:hover),
+.l-shell .l-shell__head__button,
+.l-shell .c-tree__item__type-icon,
+.l-shell .c-indicator--simple::before,
+.l-shell .c-recentobjects-listitem__type-icon,
+.l-shell .c-location__item {
+  color: var(--blue);
+}
+.l-shell .c-icon-button:not(:disabled):hover,
+.l-shell .l-shell__head__button:hover,
+.l-shell .c-tree__item:is(:hover, .is-navigated-object) .c-object-label__type-icon,
+.l-shell .c-tree__item:is(:hover, .is-navigated-object) .c-object-label__name {
+  color: var(--amber);
+}
+.l-shell .c-inspector__tab.is-current,
+.l-shell .c-inspect-properties__header {
+  border-radius: 0;
+  background: var(--steel);
+}
+.l-shell .c-inspector__tab.is-current {
+  clip-path: none;
+  border-bottom: 2px solid var(--amber);
+}
+.l-shell .c-inspector__selected.c-object-label {
+  font-family: var(--sans);
+}
+.l-shell .c-inspect-properties {
+  grid-template-columns: 43% 57%;
+}
+.l-shell .c-inspect-properties__header {
+  padding: 7px 8px;
+  color: var(--muted);
+}
+.l-shell .c-inspect-properties__label,
+.l-shell .c-inspect-properties__value {
+  padding-block: 7px;
+  border-color: var(--rule);
+  color: var(--ivory);
+  font-size: 13px;
+}
+.l-shell .c-inspect-properties__label {
+  color: var(--muted);
+}
+
+/* Tipos numéricos y marcos. Los colores de las series los asigna el gráfico. */
+.l-shell .gl-plot-tick,
+.l-shell .c-compact-tc__setting-value,
+.l-shell .c-telemetry-table td {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.l-shell .gl-plot-label,
+.l-shell .gl-plot-tick,
+.l-shell .plot-series-name {
+  color: var(--muted);
+}
+.l-shell .gl-plot-display-area {
+  border-color: var(--rule);
+  background-color: var(--graphite);
+}
+.l-shell .gl-plot-hash {
+  border-color: var(--rule);
+}
+.l-shell .c-telemetry-table__headers-w,
+.l-shell .c-telemetry-table__headers tr,
+.l-shell .c-telemetry-table__headers th {
+  background-color: var(--steel);
+  border-color: var(--rule);
+}
+.l-shell .c-telemetry-table__headers__label {
+  font: 600 12px var(--sans);
+  letter-spacing: 0.04em;
+}
+.l-shell .c-telemetry-table__body tr {
+  border-color: var(--rule);
+}
+.l-shell .c-telemetry-table__footer .c-button,
+.l-shell .c-plot .c-button:not(.is-active, .is-selected) {
+  color: var(--ivory);
+  border-radius: 0;
+  background: var(--steel);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+.l-shell .c-telemetry-table__footer .c-button:hover,
+.l-shell .c-plot .c-button:not(.is-active, .is-selected):hover {
+  color: var(--amber);
+  box-shadow: inset 0 0 0 1px var(--amber);
+}
+body .c-menu,
+.l-shell .c-gsearch__dropdown {
+  background: var(--steel);
+  color: var(--ivory);
+  border-radius: 0;
+}
+body .c-menu [role='menuitem']:hover {
+  background: var(--graphite);
+  color: var(--amber);
+}
+.l-shell .l-shell__time-conductor.c-compact-tc {
+  border-radius: 0;
+  padding-inline: 8px;
+  color: var(--blue);
+  background: var(--steel);
+  border-left: 3px solid var(--orbital);
+}
+.l-shell .l-shell__time-conductor.c-compact-tc.is-fixed-mode {
+  border-left-color: var(--amber);
+}
+.l-shell .l-shell__time-conductor.c-compact-tc:hover {
+  background: #303c48;
+}
+.l-shell .l-shell__time-conductor .c-compact-tc__setting-value::after {
+  background: none;
+}
+@media (max-width: 1120px) {
+  .l-shell .l-shell__create-button {
+    gap: 14px;
+  }
+  .socl-signature {
+    width: 100px;
+  }
+  .socl-mission {
+    padding-left: 14px;
+  }
+  .l-shell .socl-back {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 940px) {
+  .l-shell .l-shell__head {
+    min-height: 54px;
+    gap: 4px;
+    padding: 8px;
+  }
+  .l-shell .socl-back span,
+  .socl-mission {
+    display: none;
+  }
+  .l-shell .c-indicator__label {
+    font-size: 11px;
+  }
+}
+@media (max-width: 720px) {
+  .l-shell .l-shell__head {
+    grid-template-columns: minmax(0, 1fr) auto auto auto auto;
+  }
+  .l-shell .c-gsearch {
+    grid-area: 2 / 1 / 3 / 2;
+    min-width: 0;
+  }
+  .l-shell .l-shell__indicators {
+    grid-area: 2 / 2 / 3 / -1;
+  }
+  .l-shell .c-indicator__label {
+    font-size: 10px;
+  }
+  .l-shell .l-shell__main-view-browse-bar {
+    padding-inline: 3px;
+  }
+  .l-shell .l-browse-bar__object-name {
+    font-size: 15px;
+  }
+  .l-shell .l-browse-bar__end .c-icon-button__label {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+  }
+}

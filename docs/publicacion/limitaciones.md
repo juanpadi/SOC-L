@@ -1,0 +1,9 @@
+# Límites de la candidata
+
+- **Operación.** Simulación local y sintética. Las magnitudes representan un ejercicio con condiciones iniciales elegidas. Las ventanas, productos y modelos de falla no validan una misión real. Sin radiofrecuencia ni certificación.
+- **Plataforma.** El equipo de referencia usa Windows 11 Pro x64. Se requiere autorización y virtualización apropiada para WSL 2. Sigue pendiente la prueba en un segundo sistema limpio, incluido el aprovisionamiento inicial del centro profesional.
+- **Preparación.** El ZIP de fuentes requiere herramientas externas. `Preparar.cmd` usa Windows PowerShell 5.1, `tar.exe` y descargas autorizadas. Si una política bloquea este paso, consultá con el responsable las [versiones compatibles en PATH](instalacion.md). Cada instalación necesita su propio entorno Python.
+- **Datos.** Una vista de ingeniería puede recibir la misma fuente que la consola de operaciones. Los tiempos de misión, recepción y equipo tienen significados diferentes. La huella comprueba igualdad de bytes respecto de una referencia y requiere confiar en esa referencia.
+- **Seguridad.** El anfitrión y sus administradores son parte de la frontera de confianza. El aislamiento local y la protección ligada al usuario de Windows limitan portabilidad. La revocación central puede dejar sesiones locales vigentes. Consultá [identidades](../etapa9/identidad.md) y [riesgos residuales](seguridad.md).
+- **Distribución.** Sin binarios de plataformas, usuarios, máquinas ni copias incluidas. La narración sintética y las capturas de herramientas externas necesitan revisión de derechos antes de difundirlas. El titular aún debe aprobar licencia, canales privados, autoría y publicación.
+- **Validación.** Las pruebas locales, la revisión audiovisual y el autoestudio no miden comodidad con participantes ni equivalen a ejecución alojada de GitHub Actions.

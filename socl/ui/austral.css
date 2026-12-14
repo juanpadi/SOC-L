@@ -1,0 +1,252 @@
+@font-face {
+  font-family: Austral;
+  src: url(/puesto/plex-sans.woff2);
+  font-weight: 100 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Datos;
+  src: url(/puesto/mono.woff2);
+  font-weight: 100 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --base: #11181c;
+  --panel: #182226;
+  --raised: #202d32;
+  --rule: #40535b;
+  --field: #778c95;
+  --fine: #324349;
+  --ink: #e5e7df;
+  --dim: #b0c2c8;
+  --amber: #f2ab4c;
+  --cyan: #90d6dc;
+  --ok: #9bd9bb;
+  --bad: #ff9a82;
+  --on: #161d1f;
+  --mono: Datos, Consolas, monospace;
+  --sans: Austral, 'Segoe UI', sans-serif;
+  --cut: 13px;
+  --bg: var(--base);
+  --fg: var(--ink);
+  --muted: var(--dim);
+  --steel: var(--raised);
+  --line: var(--rule);
+  --orange: var(--amber);
+  --blue: var(--cyan);
+}
+:root[data-theme='turno'] {
+  --base: #161716;
+  --panel: #20201e;
+  --raised: #292926;
+  --rule: #57574b;
+  --fine: #414237;
+  --ink: #dedacf;
+  --dim: #bab7ac;
+  --cyan: #accfcd;
+  --amber: #efb373;
+}
+:root[data-theme='claro'] {
+  color-scheme: light;
+  --base: #e0e5e4;
+  --panel: #f6f7f2;
+  --raised: #e6edeb;
+  --ink: #18272b;
+  --dim: #354e53;
+  --rule: #799196;
+  --field: #657c81;
+  --fine: #acbcbc;
+  --amber: #894000;
+  --cyan: #075865;
+  --bad: #a52416;
+  --ok: #0e594a;
+  --on: #fff9ef;
+}
+:root[data-contrast='alto'] {
+  --ink: #fff;
+  --dim: #f1f4f3;
+  --rule: #99afb5;
+  --field: var(--rule);
+  --fine: #788f98;
+  --amber: #ffbb5a;
+  --cyan: #a7f0f5;
+}
+:root[data-theme='claro'][data-contrast='alto'] {
+  --ink: #080f11;
+  --dim: #1e2b30;
+  --rule: #43575b;
+  --fine: #697f85;
+  --amber: #693000;
+  --cyan: #083543;
+}
+:root[data-size='112'] {
+  font-size: 112.5%;
+}
+:root[data-size='125'] {
+  font-size: 125%;
+}
+:root[data-size='150'] {
+  font-size: 150%;
+}
+:root[data-size='200'] {
+  font-size: 200%;
+}
+[hidden] {
+  display: none !important;
+}
+* {
+  box-sizing: border-box;
+}
+.austral {
+  background: var(--base);
+  color: var(--ink);
+  font: 1rem/1.5 var(--sans);
+  margin: 0;
+}
+.austral :is(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  padding: 0.48rem 0.8rem;
+  border-radius: 0;
+  max-width: 100%;
+}
+.austral button,
+.austral summary {
+  cursor: pointer;
+}
+.austral button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+.austral a {
+  color: var(--cyan);
+  text-underline-offset: 3px;
+}
+.austral button:hover:not(:disabled) {
+  border-color: var(--amber);
+}
+.austral :is(h1, h2, h3) {
+  line-height: 1.14;
+  text-wrap: balance;
+}
+:focus-visible {
+  outline: 3px solid var(--cyan) !important;
+  outline-offset: 3px;
+}
+.austral-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  width: 1.38em;
+  height: 1.38em;
+  vertical-align: middle;
+  flex: none;
+}
+.ajuste {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  white-space: nowrap;
+  font: 0.875rem/1.3 var(--mono) !important;
+  color: var(--ink) !important;
+  min-height: 34px;
+}
+dialog.reading {
+  width: min(27rem, 100vw - 1rem);
+  max-width: calc(100vw - 1rem);
+  max-height: calc(100dvh - 1rem);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  scroll-padding-block: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  padding: clamp(12px, min(4vw, 3vh), 1.4rem);
+  border-top: 3px solid var(--amber);
+  font: 1rem/1.5 var(--sans);
+}
+dialog.reading::backdrop {
+  background: #060d11bd;
+}
+dialog.reading h2 {
+  margin: 0 0 0.6rem;
+  color: var(--ink);
+  font: 600 clamp(1.1rem, 6vw, 1.4rem)/1.2 var(--sans);
+  text-transform: none;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+dialog.reading label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+  margin: 0.6rem 0;
+  font: 1rem/1.25 var(--sans);
+  color: var(--ink);
+}
+dialog.reading select,
+dialog.reading button {
+  padding: 0.38rem clamp(6px, 2vw, 0.9rem);
+  border: 1px solid var(--rule);
+  background: var(--base);
+  color: var(--ink);
+  font: 1rem/1.45 var(--sans);
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+dialog.reading button {
+  background: var(--amber);
+  color: var(--on);
+  cursor: pointer;
+}
+/* Desplegables de varias líneas sin reemplazar el control de teclado nativo. */
+@supports (appearance: base-select) {
+  :is(#desk, #contenido, #central) select,
+  :is(#desk, #contenido, #central) select::picker(select) {
+    appearance: base-select;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-family: var(--sans);
+    line-height: 1.35;
+  }
+  :is(#desk, #contenido, #central) select::picker(select) {
+    color: var(--ink);
+    background: var(--raised);
+    border: 1px solid var(--dim);
+    max-width: calc(100vw - 20px);
+  }
+  :is(#desk, #contenido, #central) option {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 0.42em;
+  }
+  :is(#desk, #contenido, #central) option:is(:hover, :focus-visible) {
+    background: var(--amber);
+    color: var(--on);
+    outline-offset: -4px;
+    outline-color: var(--on) !important;
+  }
+}
+:is(#contenido, #desk, #central) :is(button, select, input, textarea):not(.interval) {
+  min-height: 24px;
+}
+:is(#contenido, #desk, #central, dialog.reading) :is(select, input:not([type='range']), textarea) {
+  border-color: var(--field);
+}
+:is(#contenido, #desk, #central, dialog.reading) :is(button, select, input, textarea):focus-visible {
+  scroll-margin-block: 0.65rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

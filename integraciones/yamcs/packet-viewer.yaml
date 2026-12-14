@@ -1,0 +1,18 @@
+# Yamcs Packet Viewer 5.14.2. La secuencia completa y la UTC son datos de usuario.
+packetPreprocessorClassName: org.yamcs.tctm.GenericPacketPreprocessor
+packetPreprocessorArgs:
+  timestampOffset: 10
+  seqCountOffset: 6
+  byteOrder: BIG_ENDIAN
+  errorDetection: CRC-16-CCIIT
+  timeEncoding:
+    type: FIXED
+    epoch: UNIX
+    size: 8
+    multiplier: 1
+fileFormats:
+  - name: SOCL
+    packetInputStreamClassName: org.yamcs.tctm.CcsdsPacketInputStream
+    packetInputStreamArgs:
+      maxPacketLength: 76
+    rootContainer: /SOCL/TM

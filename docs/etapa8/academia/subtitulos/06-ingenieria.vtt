@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Yamcs organiza los parámetros
+del ejercicio en curso.
+
+2
+00:00:06.000 --> 00:00:12.000
+Buscá EPS_SOC, la carga de batería
+expresada en porcentaje.
+
+3
+00:00:12.000 --> 00:00:18.000
+Elegí una muestra y anotá el valor
+junto con su hora de generación UTC.
+
+4
+00:00:18.000 --> 00:00:24.000
+Abrí Open MCT desde el mismo Hub.
+Elegí Estado de misión.
+
+5
+00:00:24.000 --> 00:00:30.000
+Incluí la hora anotada y unas muestras
+anteriores y posteriores.
+
+6
+00:00:30.000 --> 00:00:36.000
+Compará la misma medida sin confundir
+generación con recepción.
+
+7
+00:00:36.000 --> 00:00:42.000
+Un tramo sin muestras es un hueco.
+Evitá interpretarlo como un cero.
+
+8
+00:00:42.000 --> 00:00:48.000
+Ambos clientes comparten la recepción.
+Anotá el alcance de esta comparación.

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es-AR" data-variant="a">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#171b20" />
+    <title>SOC-L · ÑANDÚ-1</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/socl/ui/brand/austral-32.png?v=cb331799a478"
+    />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/socl/ui/brand/austral.svg?v=cb331799a478" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/socl/ui/brand/austral-180.png?v=cb331799a478" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/asset/topojson.js"></script>
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <main id="entry" hidden>
+      <div class="login-frame">
+        <div class="login-h">
+          <div class="identity">
+            <img class="signature" src="/socl/ui/brand/socl.svg" alt="SOC-L" />
+            <div>Space Operations<br />&amp; Cybersecurity Lab</div>
+          </div>
+          <span class="cap">Austral / Meridiano</span>
+        </div>
+        <div class="login-body">
+          <div class="cover-plate">
+            <div class="cap">Red de estaciones simuladas</div>
+            <canvas
+              id="atlas-cover"
+              role="img"
+              aria-label="Estaciones ficticias de Córdoba, Ushuaia y Canarias"
+            ></canvas>
+            <div class="station-list" id="network"></div>
+          </div>
+          <div class="login-panel">
+            <div class="cap">ÑANDÚ-1 / Simulación local</div>
+            <h1>Acceso a la consola</h1>
+            <div id="loginContext" role="status" aria-atomic="true">
+              <div class="login-scenario">Escenario <span class="mono" id="loginScenario">…</span></div>
+              <p id="loginHelp">Usá una cuenta local de este escenario.</p>
+            </div>
+            <p id="ssoMessage" role="alert" hidden></p>
+            <a id="keycloakLogin" class="btn primary" href="/auth/login" hidden>
+              Ingresar con Keycloak <i data-icon="arrow-right"></i>
+            </a>
+            <details id="emergency" open>
+              <summary hidden>Acceso local de emergencia</summary>
+              <form id="login">
+                <label for="username">Usuario</label>
+                <input
+                  name="name"
+                  required
+                  id="username"
+                  aria-describedby="loginContext"
+                  autocomplete="username"
+                  maxlength="32"
+                  spellcheck="false"
+                />
+                <label for="password">Contraseña</label>
+                <input
+                  type="password"
+                  name="password"
+                  id="password"
+                  autocomplete="current-password"
+                  maxlength="256"
+                  required
+                />
+                <div id="authError" role="alert"></div>
+                <button type="submit" class="primary">
+                  Iniciar sesión <i data-icon="arrow-right"></i>
+                </button>
+              </form>
+            </details>
+          </div>
+        </div>
+        <div class="login-f">
+          <span>SOC-L / Austral</span><span>Simulación local · Sin radiofrecuencia</span>
+        </div>
+      </div>
+    </main>
+    <div id="shell" hidden>
+      <a class="skip" href="#main">Saltar al contenido</a>
+      <header id="rack">
+        <a class="brand" href="#mision" aria-label="SOC-L · Misión"
+          ><img class="signature" src="/socl/ui/brand/socl.svg" alt="SOC-L"
+        /></a>
+        <div class="nameplate"><span class="cap">Simulación</span><b>ÑANDÚ-1</b></div>
+        <div class="statusSet">
+          <span id="mode"></span><span id="station"></span><span id="fresh"></span>
+        </div>
+        <div class="clock">
+          <span class="cap">UTC de misión</span>
+          <div id="time"></div>
+        </div>
+        <div class="user">
+          <span id="who"></span
+          ><button class="icon" id="logout" aria-label="Cerrar sesión" title="Cerrar sesión">
+            <i data-icon="log-out"></i>
+          </button>
+        </div>
+      </header>
+      <nav id="nav" aria-label="Vistas de misión"></nav>
+      <div id="clockbar">
+        <div class="clock-buttons">
+          <span id="rateText" title="Velocidad del reloj simulado"></span>
+          <div role="group" aria-label="Velocidad de simulación" id="controls"></div>
+          <div role="group" aria-label="Avance de misión" id="actions"></div>
+        </div>
+        <a href="/mct" class="mct" target="_blank" rel="noopener"
+          >Open MCT <i data-icon="arrow-up-right"></i
+        ></a>
+        <div id="exercise"></div>
+      </div>
+      <main id="main" tabindex="-1">
+        <div id="attention" class="sr" role="alert"></div>
+        <div id="warning"></div>
+        <div id="alarm"></div>
+        <div id="content"></div>
+      </main>
+      <footer id="foot">
+        <span class="back">SOC-L / Austral · Meridiano</span><span id="context"></span>
+      </footer>
+    </div>
+    <dialog id="confirm" aria-labelledby="confirmTitle" aria-describedby="explain">
+      <form method="dialog">
+        <div class="cap">ÑANDÚ-1 / Simulación local</div>
+        <h2 id="confirmTitle"></h2>
+        <p id="explain"></p>
+        <div>
+          <button value="cancel" autofocus>Cancelar</button
+          ><button class="primary" value="apply">Confirmar</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+    <noscript>Esta consola requiere JavaScript local.</noscript>
+  </body>
+</html>

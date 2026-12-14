@@ -1,0 +1,44 @@
+# Fronteras de confianza y seguridad del turno
+
+[Índice](README.md) · [Operador](operador.md) · [Administración de Tierra](tierra.md) · [Respaldo](respaldo.md)
+
+## Habilitación y segregación de funciones
+
+Para un alumno nuevo usá `.\Centro.cmd usuarios identidad` en una terminal privada, elegí **alta**, indicá un nombre personal y escribí únicamente `socl-turno` cuando pida grupos. El custodio debe haber ejecutado `.\scripts\Turno.cmd configurar` para registrar ese grupo y el cliente. Asigná la función antes de entregar la cuenta. El cambio de contraseña temporal y el segundo factor se completan en el proveedor según la [guía de identidad](../identidad/README.md). No registres la contraseña ni el alta del segundo factor como evidencia.
+
+La asignación de funciones de turno se protege con DPAPI para el usuario de Windows y se vincula al sujeto estable del proveedor. Para una práctica con aprobación independiente, reemplazá cada marcador por una cuenta individual **distinta**. Los comandos reemplazan todas las funciones anteriores de esa persona en el puesto avanzado.
+
+```powershell
+.\scripts\Turno.cmd asignar USUARIO_CONTROL controller planner station engineer
+.\scripts\Turno.cmd asignar USUARIO_DIRECCION director
+.\scripts\Turno.cmd asignar USUARIO_INSTRUCTOR instructor
+.\scripts\Turno.cmd asignar USUARIO_TIERRA ground
+.\scripts\Turno.cmd asignar USUARIO_ANALISIS analyst
+.\scripts\Turno.cmd asignar USUARIO_SEGURIDAD security
+```
+
+Los marcadores en mayúsculas no son nombres válidos. Usá los identificadores en minúsculas dados de alta en el proveedor. Revisá las funciones en cada perfil de navegador. La [tabla de permisos](../../socl/avanzado/reglas.py) se aplica en el servidor. El rol `security` habilita trabajo documental e importación, sin otorgar permisos de administración de Keycloak o Linux. El ingreso real de ingeniería de tierra y el de administración de aula son independientes y nominativos dentro del ámbito efímero.
+
+- **Predeterminado.** Una persona de `socl-operador` sin asignación específica combina Control, Planificación, Ingeniería de nave y Estaciones. Quien tenga `socl-observador` permanece en lectura. Dirección, Instructor, Administración de seguridad y Observación no se combinan con otras funciones. Para restringir a un operador a lectura dentro del turno, asignale `observer`. Para revocar el acceso, suspendé la identidad en Keycloak.
+- **Alcance del alta.** `socl-turno` es exclusivo. Se deniega sin función explícita, si se combina con otros grupos o si se usa para ingresar a la consola anterior. El grupo `socl-operador` conserva acceso a ambos puestos para cuentas de operación ya existentes. `socl-observador` conserva lectura. Si el grupo de origen cambia entre operación y turno, el permiso anterior no se reutiliza. Revisá la asignación, revocá sesiones y volvé a asignar después de comprobar la nueva función.
+- **Autorización.** Una orden crítica exige un sujeto de Dirección diferente del solicitante y de quien la libera. El servidor verifica también la revisión, el estado de la orden y las restricciones de vuelo. Seis órdenes requieren esa firma. Sin otra persona habilitada dejá la actividad pendiente o cancelala y documentá el motivo. Los cambios de rol no anulan por sí solos una orden ya liberada. Comprobá la cola tras una baja.
+- **Revocación.** Desde la administración de identidad, elegí revocar o suspender, verificá las sesiones y comprobá una nueva solicitud protegida. En cada petición se comprueba el token mediante introspección, se revisan grupo y asignación y, ante indisponibilidad o vencimiento, se invalida la sesión local. Para cambios urgentes de grupo revocá también las sesiones. El [alcance de SAML](../identidad/README.md#revocación-y-contingencias) de Wazuh y Zabbix sigue requiriendo verificación por aplicación.
+
+## Flujos y custodia
+
+| Frontera                            | Control aplicado                                                                                                                                                                                                               | Riesgo que queda                                                                                                                                                                                   |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Navegador → `127.0.0.7:8766`        | Escucha y Host fijos. API y Open MCT con sesión. Cambios por POST JSON con origen, CSRF y revisión. Cookie HttpOnly Strict y máximo local de 1 h.                                                                              | HTTP en loopback sólo es aceptable en una estación de confianza. La pestaña puede conservar datos ya vistos. El SDK de Open MCT requiere una excepción de ejecución dinámica limitada a `/mct6`.   |
+| Puesto → Keycloak `127.0.0.4:18082` | Cliente confidencial `socl-turno`, retorno exacto, código con PKCE S256, nonce y estado de un uso. Firma RS256, emisor, audiencia, vigencia y sujeto. Sin grant directo, flujo implícito ni cuenta de servicio.                | Configurar el cliente usa la administración existente desde la terminal. El personal con acceso al mismo perfil Windows controla también las asignaciones. El acceso web no dispone de ese menú.   |
+| Control → procesos de nave y enlace | Canales privados, mensajes JSON con HMAC, orden y límite de tamaño. Catálogo cerrado sin intérprete de órdenes externas. El único escritor confirma los cambios y recepciones en SQLite.                                       | Son procesos del mismo usuario. La autenticación local detecta inconsistencias y no ofrece aislamiento frente a quien controla el host.                                                            |
+| Control → ingeniería                | Copia acotada de recepciones. El lector nativo usa temporales privados, sin TC, enlaces ni acceso al escritor. Se contrasta el resultado antes de mostrarlo.                                                                   | Son diagnósticos de un intervalo. Un lector ocupado o una comparación divergente impide darlo por válido.                                                                                          |
+| Aula → expediente                   | Los ensayos automáticos y las prácticas publican índices distintos. Se contrasta el identificador, el archivo por sesión y la modalidad antes de admitir la referencia. Una importación duplicada o desactualizada se rechaza. | Coincidencia local sin atestación independiente. Un resultado fallido puede adjuntarse como evidencia de investigación. El alumno debe comprobar fecha y alcance.                                  |
+| Evidencia en G                      | `.local\etapa6\operacion` guarda la clave local y el archivo. Hay autenticación encadenada de eventos y huella del último estado. `accesos.jsonl` registra resultados de acceso y asignaciones con seudónimos.                 | El log de accesos es independiente y carece de firma externa. Un retroceso conjunto de estado y clave exige contrastar una revisión conocida. El contenido del guion es confidencial para el aula. |
+
+### Contingencia y reversión
+
+Si falla identidad, se deniegan las consultas protegidas nuevas. El reloj y las órdenes ya liberadas pueden continuar. Cuando se requiera detener el ejercicio, el custodio usa `.\scripts\Turno.cmd detener`. El siguiente inicio recupera en pausa. Ante inconsistencias preservá la carpeta y verificá una [copia independiente](respaldo.md) antes de decidir cómo restituirla. El puesto avanzado no acepta credenciales locales de emergencia del sistema anterior. Se conserva la [vía auditada de rescate por escenario](../identidad/README.md).
+
+Para retirar el puesto, detenelo, conservá su respaldo y verificá el centro anterior con `.\Centro.cmd estado`. La baja del cliente adicional, si se decide expresamente, se limita a `socl-turno` tras confirmar el retorno `http://127.0.0.7:8766/auth/callback`. El despliegue no requiere revocar a otras personas, desactivar MFA ni modificar los clientes previos. La protección DPAPI depende del perfil local. Coordiná un corte frío de identidad durante mantenimiento para conservar también el alta del cliente.
+
+Las [decisiones de diseño](arquitectura.md) toman como referencia NIST IR 8401 y SPARTA para separar acceso, detección y recuperación. La documentación de la [etapa 5](../etapa5/README.md) sigue siendo la base del análisis de riesgos. La presente ampliación no constituye una nueva auditoría de certificación.

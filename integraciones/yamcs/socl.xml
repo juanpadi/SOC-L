@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SpaceSystem xmlns="http://www.omg.org/spec/XTCE/20180204" name="SOCL"
+             shortDescription="ÑANDÚ-1 · Recepción sintética · Perfil SOCL 1">
+  <TelemetryMetaData>
+    <ParameterTypeSet>
+      <IntegerParameterType name="U1" signed="false" sizeInBits="32">
+        <IntegerDataEncoding sizeInBits="1" encoding="unsigned"/>
+      </IntegerParameterType>
+      <IntegerParameterType name="U2" signed="false" sizeInBits="32">
+        <IntegerDataEncoding sizeInBits="2" encoding="unsigned"/>
+      </IntegerParameterType>
+      <IntegerParameterType name="U3" signed="false" sizeInBits="32">
+        <IntegerDataEncoding sizeInBits="3" encoding="unsigned"/>
+      </IntegerParameterType>
+      <IntegerParameterType name="U6" signed="false" sizeInBits="32">
+        <IntegerDataEncoding sizeInBits="6" encoding="unsigned"/>
+      </IntegerParameterType>
+      <IntegerParameterType name="U8" signed="false" sizeInBits="32">
+        <IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+      </IntegerParameterType>
+      <IntegerParameterType name="U11" signed="false" sizeInBits="32">
+        <IntegerDataEncoding sizeInBits="11" encoding="unsigned"/>
+      </IntegerParameterType>
+      <IntegerParameterType name="U14" signed="false" sizeInBits="32">
+        <IntegerDataEncoding sizeInBits="14" encoding="unsigned"/>
+      </IntegerParameterType>
+      <IntegerParameterType name="U16" signed="false" sizeInBits="32">
+        <IntegerDataEncoding sizeInBits="16" encoding="unsigned"/>
+      </IntegerParameterType>
+      <IntegerParameterType name="U32" signed="false" sizeInBits="32">
+        <IntegerDataEncoding sizeInBits="32" encoding="unsigned"/>
+      </IntegerParameterType>
+      <IntegerParameterType name="UtcUnix" signed="false" sizeInBits="64">
+        <UnitSet><Unit>ms</Unit></UnitSet>
+        <IntegerDataEncoding sizeInBits="64" encoding="unsigned"/>
+      </IntegerParameterType>
+      <IntegerParameterType name="TiempoMision" signed="false" sizeInBits="32">
+        <UnitSet><Unit>s</Unit></UnitSet>
+        <IntegerDataEncoding sizeInBits="32" encoding="unsigned"/>
+      </IntegerParameterType>
+      <EnumeratedParameterType name="Estacion">
+        <IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <EnumerationList>
+          <Enumeration value="1" label="COR"/>
+          <Enumeration value="2" label="USH"/>
+          <Enumeration value="3" label="CAN"/>
+        </EnumerationList>
+      </EnumeratedParameterType>
+      <EnumeratedParameterType name="Modo">
+        <IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <EnumerationList>
+          <Enumeration value="0" label="NOMINAL"/>
+          <Enumeration value="1" label="SAFE"/>
+        </EnumerationList>
+      </EnumeratedParameterType>
+      <BooleanParameterType name="Indicador" oneStringValue="true" zeroStringValue="false">
+        <IntegerDataEncoding sizeInBits="1" encoding="unsigned"/>
+      </BooleanParameterType>
+      <FloatParameterType name="Potencia" sizeInBits="64">
+        <UnitSet><Unit>W</Unit></UnitSet>
+        <IntegerDataEncoding sizeInBits="32" encoding="twosComplement">
+          <DefaultCalibrator>
+            <PolynomialCalibrator>
+              <Term exponent="1" coefficient="1"/>
+            </PolynomialCalibrator>
+          </DefaultCalibrator>
+        </IntegerDataEncoding>
+      </FloatParameterType>
+      <FloatParameterType name="Reserva" sizeInBits="64">
+        <UnitSet><Unit>%</Unit></UnitSet>
+        <IntegerDataEncoding sizeInBits="32" encoding="twosComplement">
+          <DefaultCalibrator>
+            <PolynomialCalibrator>
+              <Term exponent="1" coefficient="0.0001"/>
+            </PolynomialCalibrator>
+          </DefaultCalibrator>
+        </IntegerDataEncoding>
+      </FloatParameterType>
+      <FloatParameterType name="Tension" sizeInBits="64">
+        <UnitSet><Unit>V</Unit></UnitSet>
+        <IntegerDataEncoding sizeInBits="32" encoding="twosComplement">
+          <DefaultCalibrator>
+            <PolynomialCalibrator>
+              <Term exponent="1" coefficient="0.0001"/>
+            </PolynomialCalibrator>
+          </DefaultCalibrator>
+        </IntegerDataEncoding>
+      </FloatParameterType>
+      <FloatParameterType name="Temperatura" sizeInBits="64">
+        <UnitSet><Unit>degC</Unit></UnitSet>
+        <IntegerDataEncoding sizeInBits="32" encoding="twosComplement">
+          <DefaultCalibrator>
+            <PolynomialCalibrator>
+              <Term exponent="1" coefficient="0.001"/>
+            </PolynomialCalibrator>
+          </DefaultCalibrator>
+        </IntegerDataEncoding>
+      </FloatParameterType>
+      <FloatParameterType name="Coordenada" sizeInBits="64">
+        <UnitSet><Unit>deg</Unit></UnitSet>
+        <IntegerDataEncoding sizeInBits="32" encoding="twosComplement">
+          <DefaultCalibrator>
+            <PolynomialCalibrator>
+              <Term exponent="1" coefficient="0.00001"/>
+            </PolynomialCalibrator>
+          </DefaultCalibrator>
+        </IntegerDataEncoding>
+      </FloatParameterType>
+      <FloatParameterType name="Altitud" sizeInBits="64">
+        <UnitSet><Unit>km</Unit></UnitSet>
+        <IntegerDataEncoding sizeInBits="32" encoding="twosComplement">
+          <DefaultCalibrator>
+            <PolynomialCalibrator>
+              <Term exponent="1" coefficient="0.00001"/>
+            </PolynomialCalibrator>
+          </DefaultCalibrator>
+        </IntegerDataEncoding>
+      </FloatParameterType>
+      <FloatParameterType name="Velocidad" sizeInBits="64">
+        <UnitSet><Unit>km/s</Unit></UnitSet>
+        <IntegerDataEncoding sizeInBits="32" encoding="twosComplement">
+          <DefaultCalibrator>
+            <PolynomialCalibrator>
+              <Term exponent="1" coefficient="0.00001"/>
+            </PolynomialCalibrator>
+          </DefaultCalibrator>
+        </IntegerDataEncoding>
+      </FloatParameterType>
+      <FloatParameterType name="Angulo" sizeInBits="64">
+        <UnitSet><Unit>deg</Unit></UnitSet>
+        <IntegerDataEncoding sizeInBits="32" encoding="twosComplement">
+          <DefaultCalibrator>
+            <PolynomialCalibrator>
+              <Term exponent="1" coefficient="0.0001"/>
+            </PolynomialCalibrator>
+          </DefaultCalibrator>
+        </IntegerDataEncoding>
+      </FloatParameterType>
+      <FloatParameterType name="Distancia" sizeInBits="64">
+        <UnitSet><Unit>km</Unit></UnitSet>
+        <IntegerDataEncoding sizeInBits="32" encoding="twosComplement">
+          <DefaultCalibrator>
+            <PolynomialCalibrator>
+              <Term exponent="1" coefficient="0.0001"/>
+            </PolynomialCalibrator>
+          </DefaultCalibrator>
+        </IntegerDataEncoding>
+      </FloatParameterType>
+    </ParameterTypeSet>
+    <ParameterSet>
+      <Parameter name="version" parameterTypeRef="U3" shortDescription="Paquete · Versión SPP 0"/>
+      <Parameter name="type" parameterTypeRef="U1" shortDescription="Paquete · Tipo 0 de telemetría"/>
+      <Parameter name="secondary" parameterTypeRef="U1" shortDescription="Paquete · Ausencia de cabecera secundaria"/>
+      <Parameter name="apid" parameterTypeRef="U11" shortDescription="Paquete · Identificador local 42"/>
+      <Parameter name="flags" parameterTypeRef="U2" shortDescription="Paquete · Muestra sin segmentar"/>
+      <Parameter name="count" parameterTypeRef="U14" shortDescription="Paquete · Secuencia módulo 16384"/>
+      <Parameter name="length" parameterTypeRef="U16" shortDescription="Paquete · Octetos de datos menos uno"/>
+      <Parameter name="seq" parameterTypeRef="U32" shortDescription="Tierra · Secuencia de recepción en el escenario"/>
+      <Parameter name="utc" parameterTypeRef="UtcUnix" shortDescription="Tierra · Hora simulada Unix en milisegundos"/>
+      <Parameter name="t" parameterTypeRef="TiempoMision" shortDescription="Tierra · Tiempo desde 2026-12-12T15:00:00Z"/>
+      <Parameter name="profile" parameterTypeRef="U8" shortDescription="Paquete · Revisión local 1"/>
+      <Parameter name="station" parameterTypeRef="Estacion" shortDescription="Tierra · Estación en contacto"/>
+      <Parameter name="mode" parameterTypeRef="Modo" shortDescription="Nave · Modo de operación"/>
+      <Parameter name="reserved" parameterTypeRef="U6" shortDescription="Paquete · Bits de reserva a cero"/>
+      <Parameter name="sunlit" parameterTypeRef="Indicador" shortDescription="Tierra · Iluminación orbital calculada y entregada a la nave"/>
+      <Parameter name="heater" parameterTypeRef="Indicador" shortDescription="Nave · Estado del calefactor"/>
+      <Parameter name="solar" parameterTypeRef="Potencia" shortDescription="Nave · Generación solar"/>
+      <Parameter name="load" parameterTypeRef="Potencia" shortDescription="Nave · Demanda eléctrica"/>
+      <Parameter name="battery" parameterTypeRef="Reserva" shortDescription="Nave · Carga disponible"/>
+      <Parameter name="voltage" parameterTypeRef="Tension" shortDescription="Nave · Tensión del bus"/>
+      <Parameter name="temp" parameterTypeRef="Temperatura" shortDescription="Nave · Temperatura del módulo térmico"/>
+      <Parameter name="lat" parameterTypeRef="Coordenada" shortDescription="Tierra · Latitud geodésica de la nave"/>
+      <Parameter name="lon" parameterTypeRef="Coordenada" shortDescription="Tierra · Longitud geodésica de la nave"/>
+      <Parameter name="alt_km" parameterTypeRef="Altitud" shortDescription="Tierra · Altitud sobre el elipsoide"/>
+      <Parameter name="speed_kms" parameterTypeRef="Velocidad" shortDescription="Tierra · Módulo de la velocidad orbital"/>
+      <Parameter name="el" parameterTypeRef="Angulo" shortDescription="Tierra · Elevación desde la estación"/>
+      <Parameter name="az" parameterTypeRef="Angulo" shortDescription="Tierra · Azimut desde la estación"/>
+      <Parameter name="range_km" parameterTypeRef="Distancia" shortDescription="Tierra · Distancia oblicua desde la estación"/>
+      <Parameter name="crc" parameterTypeRef="U16" shortDescription="Paquete · CRC local de aplicación"/>
+    </ParameterSet>
+    <ContainerSet>
+      <SequenceContainer name="TM" shortDescription="APID 42 · Paquete completo de 76 octetos">
+        <EntryList>
+          <ParameterRefEntry parameterRef="version">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>0</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="type">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>3</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="secondary">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>4</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="apid">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>5</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="flags">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>16</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="count">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>18</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="length">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>32</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="seq">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>48</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="utc">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>80</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="t">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>144</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="profile">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>176</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="station">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>184</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="mode">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>192</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="reserved">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>200</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="sunlit">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>206</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="heater">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>207</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="solar">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>208</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="load">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>240</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="battery">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>272</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="voltage">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>304</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="temp">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>336</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="lat">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>368</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="lon">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>400</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="alt_km">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>432</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="speed_kms">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>464</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="el">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>496</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="az">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>528</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="range_km">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>560</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+          <ParameterRefEntry parameterRef="crc">
+            <LocationInContainerInBits referenceLocation="containerStart">
+              <FixedValue>592</FixedValue>
+            </LocationInContainerInBits>
+          </ParameterRefEntry>
+        </EntryList>
+      </SequenceContainer>
+    </ContainerSet>
+  </TelemetryMetaData>
+</SpaceSystem>

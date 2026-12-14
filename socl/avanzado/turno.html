@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ÑANDÚ-1 · Meridiano · SOC-L Austral</title>
+    <link rel="stylesheet" href="/puesto/turno.css" />
+    <link rel="icon" href="/puesto/socl.svg" />
+    <script defer src="/asset/topojson.js"></script>
+    <link rel="stylesheet" href="/puesto/austral.css" />
+    <link rel="stylesheet" href="/puesto/vector.css" />
+    <script defer src="/puesto/austral.js"></script>
+    <script defer src="/puesto/vector.js"></script>
+    <script defer src="/puesto/turno.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Ir al contenido</a>
+    <div id="login" hidden>
+      <header>
+        <img src="/puesto/socl.svg" width="146" alt="SOC-L" /><span class="name"
+          >Space Operations<br />&amp; Cybersecurity Lab</span
+        ><span class="push cap">Austral / Meridiano</span>
+      </header>
+      <div class="login-grid">
+        <div class="earth">
+          <div class="cap">Red de estaciones simuladas</div>
+          <div id="loginmap"></div>
+          <div class="line stations">
+            <span><b>COR</b> Córdoba</span><span><b>USH</b> Ushuaia</span
+            ><span><b>CAN</b> Canarias</span>
+          </div>
+        </div>
+        <section>
+          <p class="cap amber">ÑANDÚ-1 / Simulación local</p>
+          <h1>Turno avanzado</h1>
+          <p>
+            Acceso individual al puesto de operaciones. Tu función determina qué actividades podés
+            autorizar.
+          </p>
+          <a class="primary" href="/auth/login" id="sso">Ingresar con Keycloak <span>→</span></a>
+          <p id="loginmsg" role="alert"></p>
+          <p class="muted">Autenticación multifactor · Cuenta de SOC-L</p>
+        </section>
+      </div>
+    </div>
+    <div id="desk" hidden>
+      <header id="mast">
+        <img src="/puesto/socl.svg" alt="SOC-L" width="112" /><span class="name"
+          >Sistema<br /><strong>Austral</strong></span
+        >
+        <div class="identity">
+          <strong>Meridiano</strong>ÑANDÚ-1 · <span class="cap">Observación terrestre</span>
+        </div>
+        <div class="push" id="who"></div>
+        <button class="ajuste" data-lectura aria-label="Preferencias de lectura">Aa</button
+        ><button data-act="logout">Salir</button>
+      </header>
+      <nav id="nav" aria-label="Puestos"></nav>
+      <div id="clockbar"></div>
+      <div id="pulse7" role="status" hidden></div>
+      <div id="notice" role="status" hidden></div>
+      <main id="main" tabindex="-1"></main>
+      <footer id="foot"></footer>
+    </div>
+    <noscript>Se necesita JavaScript local para operar el turno.</noscript>
+  </body>
+</html>

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="es-AR">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none';img-src data:; font-src data:; style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'"
+  /><title>SOC-L · Informe de aceptación</title>
+  <style>
+    @font-face {
+      font-family: Plex;
+      src: url(data:font/woff2;base64,FUENTE);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0 auto;
+      padding: 2rem clamp(12px, 4vw, 74px);
+      max-width: 1820px;
+      background: #11181c;
+      color: #e5e7df;
+      font:
+        17px/1.5 Plex,
+        Arial,
+        sans-serif;
+    }
+    header,
+    nav,
+    .line,
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header {
+      border-bottom: 2px solid #f2ab4c;
+      padding-bottom: 1.1rem;
+      letter-spacing: 0.09em;
+    }
+    header img {
+      width: 172px;
+    }
+    aside,
+    small,
+    p,
+    footer {
+      color: #b0c2c8;
+    }
+    small {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+    a {
+      color: #90d6dc;
+      text-underline-offset: 0.25em;
+    }
+    h1 {
+      font-size: clamp(30px, 3.6vw, 56px);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: 0.5em 0 0.2em;
+    }
+    p {
+      margin: 0.6rem 0 1.35rem;
+    }
+    h2 {
+      font-weight: 500;
+      letter-spacing: 0.015em;
+    }
+    button,
+    input {
+      background: #182226;
+      border: 1px solid #68818a;
+      color: #e5e7df;
+      font: inherit;
+      padding: 7px 14px;
+    }
+    button {
+      cursor: pointer;
+    }
+    button[aria-pressed='true'] {
+      background: #f2ab4c;
+      border-color: #f2ab4c;
+      color: #11181c;
+    }
+    button:hover {
+      border-color: #ffc35c;
+    }
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #90d6dc;
+      outline-offset: 3px;
+    }
+    nav {
+      margin: 1rem 0;
+    }
+    nav div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .frame {
+      display: grid;
+      place-items: center;
+      background: #182226;
+      border: 1px solid #40535b;
+    }
+    section img {
+      max-width: 100%;
+      max-height: 77vh;
+      object-fit: contain;
+    }
+    section p {
+      border-left: 2px solid #f2ab4c;
+      padding-left: 14px;
+      margin-top: 14px;
+    }
+    article {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      border: 1px solid #40535b;
+      background: #182226;
+      margin-top: 1.2rem;
+    }
+    aside {
+      border-left: 2px solid #90d6dc;
+      padding: 12px 18px;
+    }
+    strong {
+      display: block;
+      color: #e5e7df;
+      font-size: 1.35em;
+      font-weight: 500;
+    }
+    .table {
+      overflow: auto;
+      max-height: 75vh;
+      border: 1px solid #40535b;
+    }
+    table {
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      min-width: 1170px;
+      width: 100%;
+      text-align: left;
+    }
+    td,
+    th {
+      vertical-align: top;
+      border-bottom: 1px solid #40535b;
+      padding: 12px 10px;
+    }
+    th {
+      font-weight: 500;
+      color: #f5b35c;
+      background: #182226;
+    }
+    tr:nth-child(even) {
+      background: #151f23;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: #26353a;
+      z-index: 2;
+      color: #f2f4f2;
+    }
+    td:nth-child(2) {
+      color: #90d6dc;
+    }
+    footer {
+      padding-top: 1.4rem;
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+    footer code {
+      max-width: 100%;
+    }
+    output {
+      margin-left: 0.6rem;
+      color: #90d6dc;
+    }
+    @media print {
+      body {
+        color: #111;
+        background: white;
+      }
+      .table {
+        overflow: visible;
+        max-height: none;
+      }
+      table {
+        min-width: 0;
+        font-size: 9pt;
+      }
+      nav,
+      input,
+      output {
+        display: none;
+      }
+      th,
+      td,
+      p,
+      small,
+      footer,
+      aside,
+      strong,
+      td:nth-child(2) {
+        color: #111 !important;
+        background: #fff !important;
+      }
+    }
+    details {
+      border-block-start: 1px solid #40535b;
+      padding: 0.8rem 0;
+    }
+    summary {
+      cursor: pointer;
+      color: #90d6dc;
+    }
+    details img {
+      display: block;
+      max-width: 100%;
+      margin-top: 1rem;
+    }
+    summary:focus-visible {
+      outline: 2px solid #e99640;
+    }
+  </style>
+  <header>
+    <img alt="SOC-L" src="data:image/svg+xml;base64,MARCA" /><span
+      >AUSTRAL　/　ETAPA 09　·　14 DIC 2026</span
+    >
+  </header>
+  <h1>Informe de aceptación</h1>
+  <p>
+    Laboratorio local de operaciones espaciales y ciberseguridad. Rama
+    <code>etapa9/soc-l-austral</code> · revisión <code>REVISION</code>.
+  </p>
+  <article>
+    <aside><strong>PRUEBAS pruebas</strong>Regresión local documentada</aside>
+    <aside><strong>10 CYB y 3 IAM</strong>7 CYB integrados y 3 Essential</aside>
+    <aside><strong>14 vistas nativas</strong>Wazuh y Zabbix</aside>
+    <aside><strong>79 paquetes</strong>Reinicio verificado de Yamcs</aside>
+  </article>
+  <div class="line">
+    <h2>Comparación de pantallas</h2>
+    <a href="#requisitos">Ir a los 31 requisitos ↓</a>
+  </div>
+  <nav>
+    <div id="area">
+      <button>Inicio</button><button aria-pressed="true">Meridiano</button><button>Academia</button>
+    </div>
+    <div id="version">
+      <button>Antes</button><button>Prototipo</button><button aria-pressed="true">Integrado</button>
+    </div>
+  </nav>
+  GALERIA
+  <h2>Recuperación térmica</h2>
+  <p>
+    La TM 1071 registró 38 W de consumo del calefactor sin demanda de calor. En la TM 1092 el consumo
+    había bajado a 0 W y el balance eléctrico pasó de −4,75 a +13,22 W.
+  </p>
+  TERMICA
+  <h2>Guardia de investigación</h2>
+  <p>
+    En la TM 21, la presentación indicaba 21,96 °C. Los archivos de ingeniería registraban 48,83313 °C.
+    Después de la recuperación, la TM 43 registró 33,5198 °C y el calefactor dejó de consumir energía.
+  </p>
+  EVIDENCIAS
+  <h2>Disponibilidad de la estación</h2>
+  <p>
+    En CYB-02 se contrastó la pérdida de servicio con el enlace interno y se comprobó el retorno en
+    Zabbix. La secuencia del Hub conserva los tres registros del segundo 40. En CYB-08 se comprobó el
+    cambio desde Estaciones en Meridiano.
+  </p>
+  ESTACION
+  <h2>Alcance de la verificación</h2>
+  <p>
+    La preparación en frío de un entorno nuevo puede superar los tiempos objetivo. La matriz diferencia
+    preparación, inicio y cambio de práctica. WSL ofrece una consola de utilidades acotadas. La
+    administración completa requiere otro aislamiento. La instalación limpia se ensayó en otra
+    carpeta del mismo equipo. No se afirma portabilidad entre equipos. Las pruebas con participantes
+    quedaron fuera de este cierre técnico.
+  </p>
+  <nav><a href="NOMBREZIP.zip">Fuentes y documentación</a>LECCIONES</nav>
+  <div class="line" id="requisitos">
+    <h2>Matriz de requisitos</h2>
+    <label
+      >Filtrar <input type="search" placeholder="Ej. Keycloak" /><output aria-live="polite"
+        >31 de 31</output
+      ></label
+    >
+  </div>
+  <p>
+    Local indica un ensayo de la instalación. Real indica que se ejercitó el producto original con datos
+    sintéticos. Las rutas de evidencia se leen desde <code>docs/etapa9</code> dentro de la distribución.
+  </p>
+  <div class="table" tabindex="0" role="region" aria-label="Requisitos y evidencias">
+    <table>
+      <thead>
+        <tr>
+          <th>Requisito</th>
+          <th>Estado</th>
+          <th>Implementación</th>
+          <th>Prueba</th>
+          <th>Evidencia</th>
+          <th>Resultado</th>
+          <th>Límite</th>
+          <th>Pendiente</th>
+        </tr>
+      </thead>
+      <tbody>
+        FILAS
+      </tbody>
+    </table>
+  </div>
+  <footer><code>SHA-256　HUELLA</code><a href="#">Volver al inicio ↑</a></footer>
+  <script>
+    const all = (selector) => Array.from(document.querySelectorAll(selector));
+    function pick(id, change) {
+      const buttons = all('#' + id + ' button');
+      buttons.forEach((b, i) => {
+        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') || 'false');
+        b.onclick = () => {
+          buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          change(i);
+        };
+      });
+    }
+    pick('area', (i) => all('.ejemplo').forEach((el, j) => (el.hidden = i !== j)));
+    pick('version', (i) => all('.ejemplo img').forEach((el, j) => (el.hidden = j % 3 !== i)));
+    const clean = (v) =>
+      v
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+    document.querySelector('input').oninput = (e) => {
+      const q = clean(e.target.value);
+      const rows = all('tbody tr');
+      rows.forEach((r) => (r.hidden = !clean(r.textContent).includes(q)));
+      document.querySelector('output').textContent =
+        rows.filter((r) => !r.hidden).length + ' de ' + rows.length;
+    };
+  </script>
+</html>

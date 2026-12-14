@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.ico binary
+*.woff2 binary
+docs/ejecucion.txt export-ignore
+*.sh text eol=lf
+docs/etapa3/packet-viewer.png export-ignore
+scripts/tutorial10 export-ignore

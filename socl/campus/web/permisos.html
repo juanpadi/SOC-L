@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mis accesos · Austral</title>
+    <link rel="stylesheet" href="/puesto/austral.css" />
+    <link rel="stylesheet" href="/api/permisos/permisos.css" />
+    <script defer src="/puesto/austral.js"></script>
+    <script defer src="/api/permisos/permisos.js"></script>
+  </head>
+  <body class="austral">
+    <main>
+      <nav aria-label="Navegación de identidad">
+        <a href="/" class="brand"><img src="/puesto/socl.svg" alt="SOC-L" />Hub</a>
+        <a href="/api/permisos/vista">Mis accesos</a>
+        <a href="/api/permisos/directorio">Directorio</a>
+        <button class="ajuste" data-lectura>Lectura</button>
+        <button id="refresh">Actualizar</button>
+      </nav>
+      <header>
+        <small id="scope">Comprobando ámbito</small>
+        <h1>Mis accesos</h1>
+        <p id="role"></p>
+      </header>
+      <aside id="feedback" role="status" aria-live="polite">
+        <span id="message">Comprobando la sesión con Keycloak…</span>
+        <a id="login" href="/auth/login?mfa=1" hidden>Confirmar identidad</a>
+      </aside>
+      <div class="cards">
+        <article id="membership" hidden>
+          <h2>Permisos efectivos</h2>
+          <p>Compartí tu código con Administración de seguridad para solicitar otro puesto.</p>
+          <strong id="participant"></strong>
+          <dl id="permissions"></dl>
+          <p>
+            La consulta corresponde a esta práctica. Cada herramienta controla también sus permisos al
+            abrirla.
+          </p>
+        </article>
+        <article id="assign" hidden>
+          <section id="pending" hidden>
+            <h2>Solicitud del configurador</h2>
+            <p id="description"></p>
+            <p>Confirmá sólo si verificaste la identidad y los datos por otro medio.</p>
+            <button id="approve">Autorizar una vez</button>
+          </section>
+          <h2>Asignar puestos</h2>
+          <p>
+            Verificá el código con el participante. Cada cambio retira sus sesiones del Campus y requiere
+            un nuevo ingreso.
+          </p>
+          <form id="consulta">
+            <label for="Target">Código de participante</label>
+            <div class="buttons">
+              <input
+                id="Target"
+                type="text"
+                minlength="22"
+                maxlength="22"
+                pattern="u-[a-f0-9]{20}"
+                required
+                autocomplete="off"
+                placeholder="u-…"
+              />
+              <button class="primary" id="consult">Consultar</button>
+            </div>
+          </form>
+          <div id="entry" hidden>
+            <p id="detail"></p>
+            <fieldset id="roles"><legend>Puestos habilitados</legend></fieldset>
+            <div class="buttons">
+              <button id="assignRoles" class="primary">Aplicar selección</button>
+              <button id="withdraw">Revocar sesiones</button>
+              <button id="block">Suspender</button>
+            </div>
+          </div>
+          <p>
+            Observación es exclusiva. Dirección, Instrucción y Administración de seguridad requieren un
+            alta independiente.
+          </p>
+        </article>
+        <article id="personal" hidden>
+          <h2>Sesión personal</h2>
+          <p>
+            Keycloak conserva tu cuenta y tus factores entre prácticas. La sesión tiene un límite. Una
+            acción administrativa puede pedir que vuelvas a autenticarte.
+          </p>
+          <p>
+            Si perdiste el autenticador, pedí a la persona responsable que verifique tu identidad y
+            supervise la recuperación. No compartas claves ni códigos de un solo uso.
+          </p>
+          <a href="/auth/login?mfa=1">Volver a autenticarme</a>
+        </article>
+        <article id="aula" hidden>
+          <h2>Cuenta de ejercicio</h2>
+          <p>
+            Opera sobre una identidad sintética del aula. Contrastá el estado con la auditoría y las
+            alertas del gestor.
+          </p>
+          <div class="buttons" id="aula-actions"></div>
+        </article>
+        <article id="domain" hidden>
+          <h2>Estado del dominio</h2>
+          <p>
+            Samba AD y Keycloak en una red privada descartable. Entorno opcional de Cyber Range. El
+            dominio no incluye tu cuenta personal.
+          </p>
+          <dl id="health"></dl>
+          <div id="power" class="buttons"></div>
+          <p id="capacity"></p>
+        </article>
+        <article id="ops" hidden>
+          <h2>Identidad de laboratorio</h2>
+          <p>
+            Usuario <b>ensayo-persona</b> · Grupo <b>Aula-Consulta</b>. Compará la pertenencia con la
+            decisión de acceso al parte. Cada operación consulta los servicios del dominio.
+          </p>
+          <div id="directory-actions"></div>
+        </article>
+      </div>
+      <article id="result" hidden>
+        <h2>Constancia de la operación</h2>
+        <p id="receipt"></p>
+        <div id="values"></div>
+      </article>
+    </main>
+    <dialog id="confirm">
+      <h2>Confirmar intervención</h2>
+      <p id="request"></p>
+      <form method="dialog" class="buttons">
+        <button value="cancel" autofocus>Cancelar</button>
+        <button value="ok" class="primary">Confirmar</button>
+      </form>
+    </dialog>
+  </body>
+</html>

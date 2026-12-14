@@ -1,0 +1,137 @@
+{
+  "source": "SOCL-etapa4",
+  "sample_seq": 54,
+  "heartbeat": 1797133384,
+  "bytes": 1005,
+  "sha256": "8abcc6419b99beec8611637333186a1568086063c87c3345a0c0b7ca850a6476",
+  "before": {
+    "available": true,
+    "connected": true,
+    "received_at": 1797133387114,
+    "last_seq": 54,
+    "url": "http://127.0.0.3:18081/",
+    "error": null,
+    "version": "7.0.32",
+    "services": {
+      "postgresql@16-main": true,
+      "zabbix-server": true,
+      "zabbix-agent": true,
+      "php8.3-fpm": true,
+      "nginx": true,
+      "socl-zabbix": true
+    },
+    "observed_at": "2026-12-13T03:43:04.542Z"
+  },
+  "stopped": {
+    "available": false,
+    "connected": false,
+    "received_at": null,
+    "last_seq": null,
+    "url": "http://127.0.0.3:18081/",
+    "error": "Servicios de Zabbix detenidos",
+    "version": "7.0.32",
+    "services": {
+      "postgresql@16-main": false,
+      "zabbix-server": false,
+      "zabbix-agent": false,
+      "php8.3-fpm": false,
+      "nginx": false,
+      "socl-zabbix": false
+    }
+  },
+  "restart_s": 13.62,
+  "processes_changed": true,
+  "same_historical_value": true,
+  "after": {
+    "available": true,
+    "connected": true,
+    "received_at": 1797133405320,
+    "last_seq": 57,
+    "url": "http://127.0.0.3:18081/",
+    "error": null,
+    "version": "7.0.32",
+    "services": {
+      "postgresql@16-main": true,
+      "zabbix-server": true,
+      "zabbix-agent": true,
+      "php8.3-fpm": true,
+      "nginx": true,
+      "socl-zabbix": true
+    },
+    "observed_at": "2026-12-13T03:43:19.571Z"
+  },
+  "live": {
+    "host": "SOCL-etapa4",
+    "last_seq": 57,
+    "observed_at": "2026-12-13T03:43:19.571Z",
+    "items": 44,
+    "verified": 39,
+    "context": 4,
+    "mismatches": 0,
+    "infrastructure": {
+      "agent.ping": "1",
+      "system.cpu.util[,idle]": "97.092515",
+      "vm.memory.size[available]": "13614821376",
+      "vfs.fs.size[/,pfree]": "99.220975",
+      "proc.num[postgres]": "31",
+      "net.tcp.listen[10051]": "1",
+      "net.tcp.listen[18081]": "1",
+      "net.tcp.listen[55000]": "1",
+      "net.tcp.listen[18443]": "1",
+      "net.tcp.listen[9200]": "1",
+      "socl.yamcs": "1",
+      "socl.entrada": "1"
+    }
+  },
+  "native_checks": {
+    "host": "SOCL-test-c20da46783",
+    "campos": 39,
+    "los_prevista": true,
+    "verificados": [
+      {
+        "problema": "SOCL · Verificación de integridad fallida",
+        "recuperado": true
+      },
+      {
+        "problema": "SOCL · Revisar los procesos del simulador",
+        "recuperado": true
+      },
+      {
+        "problema": "SOCL · Sin instantánea válida de la misión",
+        "recuperado": true
+      },
+      {
+        "problema": "SOCL · Menos de 1 GiB disponible",
+        "recuperado": true
+      },
+      {
+        "problema": "SOCL · Revisar pérdida de contacto durante cobertura prevista",
+        "recuperado": true
+      },
+      {
+        "problema": "SOCL · Sin publicaciones durante 60 s",
+        "recuperado": true
+      }
+    ]
+  },
+  "packages": {
+    "nginx": "1.24.0-2ubuntu7.21",
+    "php8.3-fpm": "8.3.6-0ubuntu0.24.04.14",
+    "postgresql-16": "16.16-0ubuntu0.24.04.1",
+    "zabbix-agent": "1:7.0.32-2+ubuntu24.04",
+    "zabbix-frontend-php": "1:7.0.32-2+ubuntu24.04",
+    "zabbix-server-pgsql": "1:7.0.32-2+ubuntu24.04"
+  },
+  "viewer": {
+    "visible": ["SOCL-etapa4", "SOCL-infra"],
+    "editable": 0
+  },
+  "guest_listeners": ["127.0.0.1:10050", "127.0.0.1:10051", "127.0.0.1:18081"],
+  "browser": {
+    "login": "visor-socl",
+    "url": "http://127.0.0.3:18081/",
+    "landing": "SOCL-infra",
+    "api_jsonrpc_http_status": 403
+  },
+  "database_bytes": 75856919
+}

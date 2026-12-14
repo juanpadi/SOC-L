@@ -1,0 +1,5 @@
+revision_independiente:
+  state: enabled
+  minLevel: critical
+solicitudes:
+  state: enabled

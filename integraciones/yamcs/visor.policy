@@ -1,0 +1,29 @@
+// Política exclusiva del proceso de ensayo en Java 17.
+grant {
+    permission java.lang.RuntimePermission "setDefaultUncaughtExceptionHandler";
+    permission java.lang.RuntimePermission "getenv.TEMPORARILY_DISABLE_PROTOBUF_VERSION_CHECK";
+    permission java.lang.RuntimePermission "getenv.YAMCS_ETC_DIR";
+    permission java.lang.RuntimePermission "getenv.YAMCS_DATA_DIR";
+    permission java.lang.RuntimePermission "getenv.YAMCS_CACHE_DIR";
+    permission java.lang.RuntimePermission "getenv.NO_COLOR";
+    permission java.lang.RuntimePermission "getenv.YAMCS_NO_COLOR";
+    permission java.io.FilePermission "${socl.libs}${/}-", "read";
+    permission java.io.FilePermission "${user.dir}", "read";
+    permission java.io.FilePermission "${user.dir}${/}-", "read";
+    permission java.io.FilePermission "${user.dir}${/}cache", "write";
+    permission java.io.FilePermission "${user.dir}${/}cache${/}-", "write,delete";
+    permission java.io.FilePermission "${user.dir}${/}yamcs.jsonl", "write";
+    permission java.io.FilePermission "${user.dir}${/}packet-viewer.png", "write";
+    permission java.io.FilePermission "${java.home}${/}-", "read";
+    permission java.util.PropertyPermission "*", "read";
+    permission java.lang.RuntimePermission "getClassLoader";
+    permission java.lang.RuntimePermission "accessDeclaredMembers";
+    permission java.lang.RuntimePermission "getProtectionDomain";
+    permission java.lang.RuntimePermission "modifyThread";
+    permission java.lang.RuntimePermission "modifyThreadGroup";
+    permission java.lang.RuntimePermission "preferences";
+    permission java.lang.RuntimePermission "shutdownHooks";
+    permission java.lang.reflect.ReflectPermission "suppressAccessChecks";
+    permission java.awt.AWTPermission "showWindowWithoutWarningBanner";
+    permission java.util.logging.LoggingPermission "control";
+};

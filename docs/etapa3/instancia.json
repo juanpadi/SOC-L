@@ -1,0 +1,27 @@
+{
+  "command_definitions": 0,
+  "command_streams": 0,
+  "compiler_sha256": "97c566b120009c203a2fc8b291f4a9adbc171cf1ccb70f06f6b4e1828c00ce8e",
+  "data_links": 0,
+  "distribution_sha256": "4c4dcead50cef685aa1c4c2830f912cf3fbab0c6cf7bd57c603e2e57edb471f0",
+  "final_state": "OFFLINE",
+  "first_utc_ms": 1797087600000,
+  "global_services": 0,
+  "java_version": "17.0.8.1+1",
+  "jni_sha256": "182c6cc69c789e07b1c400e777ed07a9d53a9f20b12801e591ea76c88bc03048",
+  "last_utc_ms": 1797092828000,
+  "parameters_per_packet": 29,
+  "processors": 0,
+  "rows": 180,
+  "same_utc_as_previous": [
+    32,
+    63,
+    94
+  ],
+  "sha256_at_subscriber": "ea15fbdff0a6e694108851b11e08dccd9dfb0e2c8b700c50cc35573d8f1e652d",
+  "started_services": 0,
+  "state": "INITIALIZED",
+  "stream": "tm_lote",
+  "xtce_sha256": "5dc562cb144f1b77d5d1e60320e323f896e668dbe286c4527076dace39dd22b0",
+  "yamcs": "5.14.2"
+}

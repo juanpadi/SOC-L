@@ -1,0 +1,7 @@
+Consulta:
+  ReadParameter: ["/SOCL/.*"]
+  ReadPacket: ["/SOCL/TM"]
+  System: [GetMissionDatabase, ReadLinks, ReadAlarms, ReadEvents]
+Estado:
+  ReadPacket: ["/SOCL/TM"]
+  System: [ReadLinks]

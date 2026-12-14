@@ -1,0 +1,20 @@
+<group name="socl,simulacion,estado,">
+  <rule id="110715" level="9">
+    <if_sid>110710</if_sid>
+    <field name="kind" type="pcre2">^SOCL HEALTH$</field>
+    <field name="socl_signal" type="pcre2">^INTEGRITY_FAILED$</field>
+    <description>SOCL | Falló la validación de integridad del archivo. Muestra $(seq)</description>
+  </rule>
+  <rule id="110716" level="7">
+    <if_sid>110710</if_sid>
+    <field name="kind" type="pcre2">^SOCL HEALTH$</field>
+    <field name="socl_signal" type="pcre2">^PROCESS_DOWN$</field>
+    <description>SOCL | Proceso indispensable no disponible en el segmento simulado. Muestra $(seq)</description>
+  </rule>
+  <rule id="110717" level="5">
+    <if_sid>110710</if_sid>
+    <field name="kind" type="pcre2">^SOCL HEALTH$</field>
+    <field name="socl_signal" type="pcre2">^LINK_UNEXPECTED$</field>
+    <description>SOCL | Enlace interrumpido durante contacto previsto. Muestra $(seq)</description>
+  </rule>
+</group>

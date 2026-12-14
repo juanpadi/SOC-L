@@ -1,0 +1,102 @@
+{
+  "yamcs": "5.14.2",
+  "before": {
+    "pid": 14848,
+    "status": {
+      "available": true,
+      "connected": true,
+      "url": "http://127.0.0.2:18090",
+      "last_seq": 180,
+      "last_utc": 1797092828000,
+      "received_at": 1797132942267,
+      "error": null
+    },
+    "sha256": "ea15fbdff0a6e694108851b11e08dccd9dfb0e2c8b700c50cc35573d8f1e652d",
+    "count": 180
+  },
+  "after": {
+    "pid": 38852,
+    "status": {
+      "available": true,
+      "connected": true,
+      "url": "http://127.0.0.2:18090",
+      "last_seq": 180,
+      "last_utc": 1797092828000,
+      "received_at": 1797132942267,
+      "error": null
+    },
+    "sha256": "ea15fbdff0a6e694108851b11e08dccd9dfb0e2c8b700c50cc35573d8f1e652d",
+    "count": 180
+  },
+  "replay": {
+    "seq": {
+      "count": 180,
+      "sample_62": 62,
+      "last": 180
+    },
+    "temp": {
+      "count": 180,
+      "sample_62": 41.133,
+      "last": 29.669
+    },
+    "mode": {
+      "count": 180,
+      "sample_62": "SAFE",
+      "last": "NOMINAL"
+    }
+  },
+  "repeated_timestamps": 3,
+  "alarms": [
+    {
+      "name": "/SOCL/temp",
+      "utc": "2026-12-12T15:01:44Z",
+      "severity": "WARNING"
+    },
+    {
+      "name": "/SOCL/mode",
+      "utc": "2026-12-12T15:01:00Z",
+      "severity": "WARNING"
+    }
+  ],
+  "privileges": {
+    "consulta": {
+      "superuser": false,
+      "systemPrivileges": [
+        "GetMissionDatabase",
+        "ReadAlarms",
+        "ReadEvents",
+        "ReadLinks"
+      ],
+      "objectPrivileges": [
+        {
+          "type": "ReadPacket",
+          "objects": [
+            "/SOCL/TM"
+          ]
+        },
+        {
+          "type": "ReadParameter",
+          "objects": [
+            "/SOCL/.*"
+          ]
+        }
+      ]
+    },
+    "estado_socl": {
+      "superuser": false,
+      "systemPrivileges": [
+        "ReadLinks"
+      ],
+      "objectPrivileges": [
+        {
+          "type": "ReadPacket",
+          "objects": [
+            "/SOCL/TM"
+          ]
+        }
+      ]
+    }
+  },
+  "commands": 0,
+  "anonymous_http": 401
+}

@@ -1,0 +1,9 @@
+#kc-header-wrapper::before {
+  content: '';
+  display: inline-block;
+  width: 39px;
+  height: 36px;
+  margin-inline-end: 12px;
+  vertical-align: middle;
+  background: url('austral.svg') center / contain no-repeat;
+}

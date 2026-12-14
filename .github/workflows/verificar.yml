@@ -1,0 +1,95 @@
+name: Verificar SOC-L
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SOCL_NO_PAUSA: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+
+jobs:
+  windows:
+    name: Fuentes, Essential y distribución
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Preparar CPython y Node.js con las mismas huellas que el instalador
+        shell: pwsh
+        run: |
+          .\Preparar.cmd esencial
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "$PWD\.local\herramientas\python" >> $env:GITHUB_PATH
+          "$PWD\.local\herramientas\node" >> $env:GITHUB_PATH
+      - name: Historial, secretos y componentes
+        run: python -I -B -S scripts/auditar_publicacion.py --historia --sbom
+      - name: Sintaxis
+        run: python -I -B -S scripts/ci_publicacion.py sintaxis
+      - name: Documentación
+        run: python -I -B -S scripts/ci_publicacion.py documentos
+      - name: Requisitos e instalación limpia
+        shell: cmd
+        run: |
+          call Comprobar.cmd academia || exit /b 1
+          call Instalar.cmd interno || exit /b 1
+          call Comprobar.cmd esencial || exit /b 1
+      - name: Plan de aula sin aprovisionar ni iniciar servicios
+        shell: cmd
+        run: call scripts\Aprovisionar.cmd --plan
+      - name: Revisar Python y versiones instaladas
+        shell: cmd
+        run: |
+          call scripts\entorno.cmd local || exit /b 1
+          >.local\ruff.txt echo ruff==0.17.7 --hash=sha256:ce9915aa189ff1155a9c63b3fd65127735e7b1c7029cea164fed28e26088df3a
+          python -I -B -m pip install --require-hashes --no-deps --only-binary=:all: --target .local\lint -r .local\ruff.txt || exit /b 1
+          .local\lint\bin\ruff.exe check --no-cache . || exit /b 1
+          .venv\Scripts\python.exe -B -m scripts.inventario8 || exit /b 1
+          .local\herramientas\node\node.exe .local\herramientas\node\node_modules\npm\bin\npm-cli.js ls --all || exit /b 1
+      - name: Pruebas unitarias sin infraestructura de aula
+        shell: cmd
+        run: |
+          call scripts\entorno.cmd local || exit /b 1
+          .venv\Scripts\python.exe -B -m unittest -v tests.test_instalacion10 tests.test_aprovisionar tests.test_temporales tests.test_ci_publicacion10 tests.test_auditar_publicacion tests.test_distribucion tests.test_distribuir9 tests.test_core tests.test_flight tests.test_nave6 tests.test_tierra9_arranque
+      - name: Generar y verificar el ZIP de esta revisión
+        shell: cmd
+        run: |
+          call Distribuir.cmd || exit /b 1
+          call Distribuir.cmd || exit /b 1
+          .venv\Scripts\python.exe -B -m scripts.ci_publicacion paquete
+      - name: Verificar las fuentes extraídas en otra carpeta
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $paquete = 'SOC-L-fuentes-' + $env:GITHUB_SHA.Substring(0,12)
+          $carpeta = ".local\distribuciones\$paquete"
+          $destino = Join-Path $env:RUNNER_TEMP $paquete
+          $zip = Join-Path $carpeta "$paquete.zip"
+          $suma = (Get-Content "$carpeta\SHA256SUMS" -Raw).Split(' ')[0]
+          if ((Get-FileHash $zip).Hash -ne $suma) { throw "SHA-256 del adjunto" }
+          New-Item -Path $destino -ItemType Directory | Out-Null
+          & "$env:SystemRoot\System32\tar.exe" -xf $zip -C $destino --strip-components=1
+          if ($LASTEXITCODE -ne 0) { throw "Extracción" }
+          Set-Location -LiteralPath $destino
+          foreach ($item in '.git','.local','.venv','node_modules') {
+            if (Test-Path -LiteralPath $item) { throw "Estado local incluido" }
+          }
+          .\Comprobar.cmd instalar
+          if ($LASTEXITCODE -ne 0) { throw "Requisitos del ZIP" }
+          .\Instalar.cmd interno
+          if ($LASTEXITCODE -ne 0) { throw "Instalación del ZIP" }
+          .\Comprobar.cmd esencial
+          if ($LASTEXITCODE -ne 0) { throw "Essential" }
+      - name: Avisos OSV de versiones públicas
+        if: github.event.repository.private == false
+        env:
+          SOC_L_PUBLIC: 'true'
+        run: python -I -B -S scripts/ci_publicacion.py vulnerabilidades

@@ -1,0 +1,22 @@
+{
+  "packets": 180,
+  "fields": 3420,
+  "same_utc_pairs": [
+    [
+      31,
+      32
+    ],
+    [
+      62,
+      63
+    ],
+    [
+      93,
+      94
+    ]
+  ],
+  "max_abs_error": 2.2737367544323206e-13,
+  "viewer": "packet-viewer-5.14.2",
+  "packet_sha256": "ea15fbdff0a6e694108851b11e08dccd9dfb0e2c8b700c50cc35573d8f1e652d",
+  "xtce_sha256": "5dc562cb144f1b77d5d1e60320e323f896e668dbe286c4527076dace39dd22b0"
+}

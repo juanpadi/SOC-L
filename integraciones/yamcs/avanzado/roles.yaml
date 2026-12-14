@@ -1,0 +1,7 @@
+Lector:
+  ReadParameter: ["/Austral6/.*"]
+  ReadPacket: ["/Austral6/TM"]
+  CommandHistory: ["/Austral6/.*"]
+  System: [GetMissionDatabase, ReadLinks, ReadAlarms, ReadEvents, ReadCommandHistory]
+Emisor:
+  Command: ["/Austral6/.*"]

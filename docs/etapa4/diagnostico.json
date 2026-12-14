@@ -1,0 +1,43 @@
+{
+  "utc": "2026-12-13T03:52:52.442701+00:00",
+  "samples": [
+    2,
+    4
+  ],
+  "events": 32,
+  "skipped": 0,
+  "yamcs": {
+    "seq": 180,
+    "commands": 0,
+    "read_only": true,
+    "digest": "ea15fbdff0a6e694108851b11e08dccd9dfb0e2c8b700c50cc35573d8f1e652d"
+  },
+  "wazuh": {
+    "version": "4.14.11",
+    "last_seq": 25,
+    "received_at": 1797133196964,
+    "services": {
+      "wazuh-indexer": true,
+      "wazuh-manager": true,
+      "filebeat": true,
+      "wazuh-dashboard": true
+    },
+    "input_seq": 32,
+    "rule": "110712"
+  },
+  "zabbix": {
+    "version": "7.0.32",
+    "last_seq": 4,
+    "received_at": 1797133972046,
+    "services": {
+      "postgresql@16-main": true,
+      "zabbix-server": true,
+      "zabbix-agent": true,
+      "php8.3-fpm": true,
+      "nginx": true,
+      "socl-zabbix": true
+    },
+    "verified": 39,
+    "context": 4
+  }
+}

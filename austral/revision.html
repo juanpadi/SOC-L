@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SOCL Austral · Comparación de propuestas</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../socl/ui/brand/austral-32.png?v=cb331799a478"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      sizes="any"
+      href="../socl/ui/brand/austral.svg?v=cb331799a478"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="../socl/ui/brand/austral-180.png?v=cb331799a478"
+    />
+    <link rel="stylesheet" href="ui/revision.css" />
+    <script src="ui/revision.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="identity">
+          <img src="../socl/ui/brand/socl.svg" width="146" height="36" alt="SOCL" /><span
+            >Space Operations<br />&amp; Cybersecurity Lab</span
+          >
+        </div>
+        <span>ÑANDÚ-1 &nbsp; / &nbsp; Simulación local</span>
+      </header>
+      <section id="review" aria-labelledby="title">
+        <div class="top">
+          <div>
+            <p class="kicker">Revisión de diseño &nbsp; / &nbsp; 01</p>
+            <h1 id="title">Austral</h1>
+          </div>
+          <div class="selector">
+            <div class="options" role="group" aria-label="Pantalla a comparar">
+              <button data-view="mision" aria-pressed="true">Misión</button>
+              <button data-view="historial" aria-pressed="false">Historial</button>
+              <button data-view="acceso" aria-pressed="false">Acceso</button>
+            </div>
+            <p id="moment" aria-live="polite"></p>
+          </div>
+        </div>
+        <div id="choices"></div>
+        <div class="note">
+          <span>1600 × 1000 px</span
+          ><span>Seleccioná una captura para ampliarla y usá las flechas para comparar.</span>
+        </div>
+      </section>
+      <aside>
+        <h2>Probar la consola</h2>
+        <div>
+          <p id="start"></p>
+          <p>
+            Ingresá como <b>operador</b> con la contraseña temporal de la terminal. Las tres propuestas
+            comparten una misión de prueba. Cerrá sesión para volver al acceso.
+          </p>
+        </div>
+      </aside>
+      <noscript>Activá JavaScript para comparar las propuestas.</noscript>
+    </main>
+    <dialog aria-labelledby="caption" id="zoom">
+      <div class="toolbar">
+        <h2 id="caption" aria-live="polite"></h2>
+        <div class="options" role="group" aria-label="Pantalla ampliada">
+          <button data-view="mision">Misión</button><button data-view="historial">Historial</button
+          ><button data-view="acceso">Acceso</button>
+        </div>
+        <div class="options">
+          <button id="prev" aria-label="Propuesta anterior">←</button>
+          <button id="next" aria-label="Propuesta siguiente">→</button>
+          <button id="scale">Ver al 100 %</button>
+          <button id="close" autofocus>Cerrar</button>
+        </div>
+      </div>
+      <div id="imageBox" tabindex="0" role="region" aria-label="Captura de la consola">
+        <img alt="" id="large" />
+      </div>
+    </dialog>
+  </body>
+</html>

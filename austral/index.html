@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SOCL / Austral</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/socl/ui/brand/austral-32.png?v=cb331799a478"
+    />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/socl/ui/brand/austral.svg?v=cb331799a478" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/socl/ui/brand/austral-180.png?v=cb331799a478" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="/austral/ui/folio.css" />
+    <link rel="stylesheet" href="/austral/ui/vector.css" />
+    <script defer src="/asset/topojson.js"></script>
+    <script defer src="/static/app.js"></script>
+    <script defer src="/austral/ui/mount.js"></script>
+  </head>
+  <body>
+    <main id="entry" hidden></main>
+    <div id="shell" hidden>
+      <a class="skip" href="#main">Saltar al contenido</a>
+      <header id="rack"></header>
+      <nav id="nav" aria-label="Vistas de misión"></nav>
+      <div id="clockbar"></div>
+      <main id="main" tabindex="-1">
+        <div id="attention" class="sr" role="alert"></div>
+        <div id="warning"></div>
+        <div id="alarm"></div>
+        <div id="content"></div>
+      </main>
+      <footer id="foot"></footer>
+    </div>
+    <dialog id="confirm" aria-labelledby="confirmTitle" aria-describedby="explain">
+      <form method="dialog">
+        <div class="cap">ÑANDÚ-1 / Simulación local</div>
+        <h2 id="confirmTitle"></h2>
+        <p id="explain"></p>
+        <div>
+          <button value="cancel" autofocus>Cancelar</button
+          ><button class="primary" value="apply">Confirmar</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+    <noscript>Esta revisión necesita JavaScript local.</noscript>
+  </body>
+</html>

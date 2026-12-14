@@ -1,0 +1,950 @@
+{
+  "zabbix_export": {
+    "version": "7.0",
+    "template_groups": [
+      {
+        "uuid": "e4397405e9b24565b4e45c80d5a5b351",
+        "name": "Templates/SOCL"
+      }
+    ],
+    "templates": [
+      {
+        "uuid": "144aa59a3e8f4d89b53ded95fcc8f1dc",
+        "template": "SOCL local",
+        "name": "SOCL local",
+        "groups": [
+          {
+            "name": "Templates/SOCL"
+          }
+        ],
+        "items": [
+          {
+            "uuid": "717dc423b04c42e88cc6b8e354feeb4b",
+            "name": "Muestra local del simulador",
+            "type": "TRAP",
+            "key": "socl.snapshot",
+            "allowed_hosts": "127.0.0.1",
+            "delay": "0",
+            "history": "1d",
+            "trends": "0",
+            "value_type": "TEXT",
+            "triggers": [
+              {
+                "uuid": "71b13845dbc5453e9177badd8ff15363",
+                "name": "SOCL · Sin publicaciones durante 60 s",
+                "priority": "AVERAGE",
+                "expression": "nodata(/SOCL local/socl.snapshot,60s)=1",
+                "tags": [
+                  {
+                    "tag": "dominio",
+                    "value": "observacion"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "9fa42ac94aa844f48deea541ff7c46a1",
+            "name": "Origen seudónimo",
+            "type": "DEPENDENT",
+            "key": "socl.archive_id",
+            "delay": "0",
+            "history": "7d",
+            "trends": "0",
+            "value_type": "CHAR",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.archive_id"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "1eebbba7b03248179ebc69aba9619fcb",
+            "name": "Ejecución",
+            "type": "DEPENDENT",
+            "key": "socl.run_id",
+            "delay": "0",
+            "history": "7d",
+            "trends": "0",
+            "value_type": "CHAR",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.run_id"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "2189feda61694be99d81a6290ae631b9",
+            "name": "Secuencia de la muestra",
+            "type": "DEPENDENT",
+            "key": "socl.sample_seq",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.sample_seq"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "9a73cf2aa6b7497d95e6609c9350931a",
+            "name": "UTC simulada en milisegundos Unix",
+            "type": "DEPENDENT",
+            "key": "socl.mission_ms",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.mission_ms"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "7bfa98cfae5549db85d08de90358e12f",
+            "name": "Resultado de integridad conocido",
+            "type": "DEPENDENT",
+            "key": "socl.integrity_known",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.integrity_known"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "f3dcb68e8a6a4cf6a50d5e9dabb5d60e",
+            "name": "Última comprobación de integridad satisfactoria",
+            "type": "DEPENDENT",
+            "key": "socl.integrity_ok",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.integrity_ok"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "2f29428ddddd4fcaafdf521195b89da6",
+            "name": "Instantánea de misión válida",
+            "type": "DEPENDENT",
+            "key": "socl.snapshot_valid",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.snapshot_valid"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "f9ac58c465de4c91b5284f063c77836e",
+            "name": "Recuento por tipo completo",
+            "type": "DEPENDENT",
+            "key": "socl.counters_complete",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.counters_complete"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "22e48bc39cb74662b355ba82007b7072",
+            "name": "Servicio del reloj activo",
+            "type": "DEPENDENT",
+            "key": "socl.clock_alive",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.clock_alive"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "a522e5fca17d4430ae54fdc0690aeb9e",
+            "name": "Proceso de control activo",
+            "type": "DEPENDENT",
+            "key": "socl.control_alive",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.control_alive"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "8a684ec3e2174c7d8863f5252fe9c46f",
+            "name": "Proceso de nave activo",
+            "type": "DEPENDENT",
+            "key": "socl.nandu_alive",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.nandu_alive"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "344c80b375224e758a10217f90994c77",
+            "name": "Proceso de enlace activo",
+            "type": "DEPENDENT",
+            "key": "socl.enlace_alive",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.enlace_alive"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "edd025c98d2c4043a9a64e6d4d45658a",
+            "name": "Fallo del motor",
+            "type": "DEPENDENT",
+            "key": "socl.motor_fault",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.motor_fault"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "4e9ec3c45261490d973e8d9f9c11a4c5",
+            "name": "Contacto previsto",
+            "type": "DEPENDENT",
+            "key": "socl.link_expected",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.link_expected"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "bdfd15f9b7ad40319d3b9bbe58afa0c8",
+            "name": "Contacto actual",
+            "type": "DEPENDENT",
+            "key": "socl.link_up",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.link_up"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "53a9ea6a6aca484292e9b46f5eebab85",
+            "name": "Pérdida de contacto imprevista",
+            "type": "DEPENDENT",
+            "key": "socl.link_unexpected_loss",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.link_unexpected_loss"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "8e287c390d5f42d9ab1be34aa4b28b36",
+            "name": "Alarma operativa activa",
+            "type": "DEPENDENT",
+            "key": "socl.alarm_active",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.alarm_active"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "06eb46658a174c52bfe90aeb2a78aa22",
+            "name": "TM por segundo real",
+            "type": "DEPENDENT",
+            "key": "socl.tm_hz_real",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "FLOAT",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.tm_hz_real"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "82e1f206f9024fddb890de12d833c850",
+            "name": "TM por segundo de misión",
+            "type": "DEPENDENT",
+            "key": "socl.tm_hz_mission",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "FLOAT",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.tm_hz_mission"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "d88c31fb0eab4927b19e93837b0e93af",
+            "name": "Hora de publicación UTC",
+            "type": "DEPENDENT",
+            "key": "socl.heartbeat",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.heartbeat"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            },
+            "units": "unixtime"
+          },
+          {
+            "uuid": "55d24fe31b044647b4f24d70c09331c8",
+            "name": "Edad real de la verificación de integridad",
+            "type": "DEPENDENT",
+            "key": "socl.integrity_age_s",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.integrity_age_s"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            },
+            "units": "s"
+          },
+          {
+            "uuid": "53fff472d9ae4ea782fb5b54782815d2",
+            "name": "Edad real de la instantánea",
+            "type": "DEPENDENT",
+            "key": "socl.snapshot_age_s",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.snapshot_age_s"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            },
+            "units": "s"
+          },
+          {
+            "uuid": "df36449e7287414e8690b60020a2e445",
+            "name": "Demora real de la publicación",
+            "type": "DEPENDENT",
+            "key": "socl.export_lag_s",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.export_lag_s"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            },
+            "units": "s"
+          },
+          {
+            "uuid": "d165852c934d432b8b3b43468c2a2a9c",
+            "name": "Velocidad del ejercicio",
+            "type": "DEPENDENT",
+            "key": "socl.rate",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.rate"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "c08c37866d7f462a8b01c009048fedf7",
+            "name": "Edad de TM en segundos simulados",
+            "type": "DEPENDENT",
+            "key": "socl.tm_age_s",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.tm_age_s"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            },
+            "units": "s"
+          },
+          {
+            "uuid": "7d5d49b1b3984bc782cad8ab647b250c",
+            "name": "Tamaño lógico del archivo",
+            "type": "DEPENDENT",
+            "key": "socl.db_bytes",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.db_bytes"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            },
+            "units": "B"
+          },
+          {
+            "uuid": "ad69ec65b7bd40f68d1cbd4148f4121e",
+            "name": "Espacio libre en el volumen",
+            "type": "DEPENDENT",
+            "key": "socl.storage_free_bytes",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.storage_free_bytes"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            },
+            "units": "B"
+          },
+          {
+            "uuid": "79cdfc874c1e475e99e9268fa678dcad",
+            "name": "Eventos registrados",
+            "type": "DEPENDENT",
+            "key": "socl.events_total",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.events_total"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "2437e7aac39a4d8ca7350ecec10e31da",
+            "name": "TM recibida",
+            "type": "DEPENDENT",
+            "key": "socl.tm_total",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.tm_total"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "dee807558317443faa66b9af2210e61d",
+            "name": "TM recibida entre cortes",
+            "type": "DEPENDENT",
+            "key": "socl.tm_received_delta",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.tm_received_delta"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "6b98666feaed4eb385a6133ba5a2b035",
+            "name": "Accesos fallidos",
+            "type": "DEPENDENT",
+            "key": "socl.failed_logins_total",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.failed_logins_total"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "287e615ece9d4d9baa46ccbccadce3f2",
+            "name": "Rechazos",
+            "type": "DEPENDENT",
+            "key": "socl.rejections_total",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.rejections_total"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "c728fc719d3f44ca95b8ba8d3db4f05d",
+            "name": "Órdenes fallidas",
+            "type": "DEPENDENT",
+            "key": "socl.command_failures_total",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.command_failures_total"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "96d490090b58429c8acdb24c4c6919b8",
+            "name": "Fallos de comunicación entre procesos",
+            "type": "DEPENDENT",
+            "key": "socl.ipc_failures_total",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.ipc_failures_total"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "0c8fb160a89949fc89f0a2ae42b6c47c",
+            "name": "Eventos sin clasificar",
+            "type": "DEPENDENT",
+            "key": "socl.unknown_events_total",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.unknown_events_total"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "6024d744d9c64d2a986082cc694b458b",
+            "name": "Eventos pendientes",
+            "type": "DEPENDENT",
+            "key": "socl.events_pending",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.events_pending"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "6675b00da773479e9c73df9725621914",
+            "name": "Eventos omitidos",
+            "type": "DEPENDENT",
+            "key": "socl.events_missed_total",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.events_missed_total"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "6e06734be869407ead48dae8e73d2151",
+            "name": "Errores de publicación",
+            "type": "DEPENDENT",
+            "key": "socl.export_errors_total",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.export_errors_total"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "6310fa0fd4a8473a947e127cd829b013",
+            "name": "Pérdidas de contacto",
+            "type": "DEPENDENT",
+            "key": "socl.los_total",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.los_total"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "8f181177d4d5439aa2a0daf37ce90164",
+            "name": "Alarmas operativas",
+            "type": "DEPENDENT",
+            "key": "socl.alarms_total",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.alarms_total"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "14d79b7ba57f401ab623b0a96a91e9a9",
+            "name": "Errores de procesamiento",
+            "type": "DEPENDENT",
+            "key": "socl.processing_errors_total",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.processing_errors_total"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            }
+          },
+          {
+            "uuid": "4f320c64b95e4965918eebf1974a3e6f",
+            "name": "Intervalo real entre muestras",
+            "type": "DEPENDENT",
+            "key": "socl.real_interval_ms",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.real_interval_ms"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            },
+            "units": "ms"
+          },
+          {
+            "uuid": "e1b7d25377434841bcc8caa938ee0615",
+            "name": "Intervalo simulado entre muestras",
+            "type": "DEPENDENT",
+            "key": "socl.mission_interval_ms",
+            "delay": "0",
+            "history": "7d",
+            "trends": "30d",
+            "value_type": "UNSIGNED",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": ["$.values.mission_interval_ms"]
+              }
+            ],
+            "master_item": {
+              "key": "socl.snapshot"
+            },
+            "units": "ms"
+          }
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "uuid": "ccf21f4cedb743daad007165f7f7670c",
+        "name": "SOCL · Verificación de integridad fallida",
+        "priority": "HIGH",
+        "expression": "nodata(/SOCL local/socl.snapshot,60s)=0 and last(/SOCL local/socl.integrity_known)=1 and last(/SOCL local/socl.integrity_ok)=0",
+        "tags": [
+          {
+            "tag": "dominio",
+            "value": "integridad"
+          }
+        ]
+      },
+      {
+        "uuid": "e7d858e79aeb4004b3f435503ae43e34",
+        "name": "SOCL · Revisar los procesos del simulador",
+        "priority": "AVERAGE",
+        "expression": "nodata(/SOCL local/socl.snapshot,60s)=0 and count(/SOCL local/socl.sample_seq,#3)=3 and last(/SOCL local/socl.run_id)=last(/SOCL local/socl.run_id,#3) and (last(/SOCL local/socl.integrity_known)=0 or last(/SOCL local/socl.integrity_ok)=1) and (max(/SOCL local/socl.control_alive,#3)=0 or max(/SOCL local/socl.nandu_alive,#3)=0 or max(/SOCL local/socl.enlace_alive,#3)=0 or max(/SOCL local/socl.clock_alive,#3)=0 or min(/SOCL local/socl.motor_fault,#3)=1)",
+        "tags": [
+          {
+            "tag": "dominio",
+            "value": "infraestructura"
+          }
+        ]
+      },
+      {
+        "uuid": "5f90fe501bd34e07943a70742270852a",
+        "name": "SOCL · Sin instantánea válida de la misión",
+        "priority": "WARNING",
+        "expression": "nodata(/SOCL local/socl.snapshot,60s)=0 and count(/SOCL local/socl.sample_seq,#3)=3 and last(/SOCL local/socl.run_id)=last(/SOCL local/socl.run_id,#3) and max(/SOCL local/socl.snapshot_valid,#3)=0 and min(/SOCL local/socl.control_alive,#3)=1 and min(/SOCL local/socl.nandu_alive,#3)=1 and min(/SOCL local/socl.enlace_alive,#3)=1 and min(/SOCL local/socl.clock_alive,#3)=1 and max(/SOCL local/socl.motor_fault,#3)=0 and (last(/SOCL local/socl.integrity_known)=0 or last(/SOCL local/socl.integrity_ok)=1)",
+        "tags": [
+          {
+            "tag": "dominio",
+            "value": "observacion"
+          }
+        ]
+      },
+      {
+        "uuid": "94632038edce479bb7e9941a2b90790f",
+        "name": "SOCL · Menos de 1 GiB disponible",
+        "priority": "WARNING",
+        "expression": "nodata(/SOCL local/socl.snapshot,60s)=0 and count(/SOCL local/socl.sample_seq,#3)=3 and last(/SOCL local/socl.run_id)=last(/SOCL local/socl.run_id,#3) and min(/SOCL local/socl.snapshot_valid,#3)=1 and max(/SOCL local/socl.storage_free_bytes,#3)<1073741824",
+        "tags": [
+          {
+            "tag": "dominio",
+            "value": "infraestructura"
+          }
+        ]
+      },
+      {
+        "uuid": "19ce6f5d3e9c49f998662529d22befe4",
+        "name": "SOCL · Revisar pérdida de contacto durante cobertura prevista",
+        "priority": "WARNING",
+        "expression": "nodata(/SOCL local/socl.snapshot,60s)=0 and count(/SOCL local/socl.sample_seq,#3)=3 and last(/SOCL local/socl.run_id)=last(/SOCL local/socl.run_id,#3) and min(/SOCL local/socl.snapshot_valid,#3)=1 and min(/SOCL local/socl.control_alive,#3)=1 and min(/SOCL local/socl.nandu_alive,#3)=1 and min(/SOCL local/socl.enlace_alive,#3)=1 and min(/SOCL local/socl.clock_alive,#3)=1 and max(/SOCL local/socl.motor_fault,#3)=0 and (last(/SOCL local/socl.integrity_known)=0 or last(/SOCL local/socl.integrity_ok)=1) and min(/SOCL local/socl.link_expected,#3)=1 and max(/SOCL local/socl.link_up,#3)=0 and min(/SOCL local/socl.link_unexpected_loss,#3)=1",
+        "tags": [
+          {
+            "tag": "dominio",
+            "value": "mision"
+          }
+        ]
+      },
+      {
+        "uuid": "8357698e326d4350a3fec3124fc9fab4",
+        "name": "SOCL · Eventos pendientes de publicación durante más de 30 s",
+        "priority": "WARNING",
+        "expression": "nodata(/SOCL local/socl.snapshot,60s)=0 and count(/SOCL local/socl.sample_seq,#3)=3 and last(/SOCL local/socl.run_id)=last(/SOCL local/socl.run_id,#3) and min(/SOCL local/socl.snapshot_valid,#3)=1 and min(/SOCL local/socl.control_alive,#3)=1 and min(/SOCL local/socl.nandu_alive,#3)=1 and min(/SOCL local/socl.enlace_alive,#3)=1 and min(/SOCL local/socl.clock_alive,#3)=1 and max(/SOCL local/socl.motor_fault,#3)=0 and (last(/SOCL local/socl.integrity_known)=0 or last(/SOCL local/socl.integrity_ok)=1) and 0<min(/SOCL local/socl.events_pending,#3) and 30<min(/SOCL local/socl.export_lag_s,#3)",
+        "tags": [
+          {
+            "tag": "dominio",
+            "value": "observacion"
+          }
+        ]
+      }
+    ]
+  }
+}
