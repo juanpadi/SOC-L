@@ -1,43 +1,53 @@
-# SOC-L · Laboratorio de operaciones espaciales y ciberseguridad
+[← SOC-L Austral](README.md) · [English](docs/publicacion/english.md) · [Requisitos completos](docs/publicacion/instalacion.md)
 
-[English](README.md) · [Instalación](docs/publicacion/instalacion.md) · [Tutorial](docs/publicacion/tutorial.md) · [Preguntas frecuentes](docs/publicacion/faq.md)
+# Tu primer pase sobre Córdoba
 
-**¿Cómo comprobarías que una imagen llegó íntegra desde la órbita?** En SOC-L podés planificar un pase de ÑANDÚ-1, seguir la recepción y dejar evidencia para el relevo. Es un proyecto educativo experimental, gratuito e independiente para estudiantes, docentes y profesionales de operaciones espaciales, informática y defensa.
+**Objetivo** · Tomá una imagen con ÑANDÚ-1, descargala durante el contacto y verificá su integridad. Para este ejercicio alcanza con **Essential**. No hace falta una cuenta de GitHub, una máquina virtual ni un directorio corporativo.
 
-![Portada de Austral con Academia, Operaciones y Entrenamiento](docs/etapa9/capturas/inicio.png)
+## Verificar la descarga
 
-La nave, las estaciones y el enlace son simulados. Los programas y servicios consumen recursos y gestionan datos reales. Usá un equipo autorizado y aislado. No hay radiofrecuencia, certificación, validación para vuelo ni aval de los proveedores.
+1. En [v0.1.0-alpha](https://github.com/juanpadi/SOC-L/releases/tag/v0.1.0-alpha) descargá [las fuentes](https://github.com/juanpadi/SOC-L/releases/download/v0.1.0-alpha/SOC-L-fuentes-v0.1.0-alpha.zip) y [SHA256SUMS](https://github.com/juanpadi/SOC-L/releases/download/v0.1.0-alpha/SHA256SUMS). Conservá el nombre original del ZIP.
+2. Abrí PowerShell en la carpeta de descarga y ejecutá esta comprobación de integridad antes de extraer los archivos.
 
-SOC-L busca democratizar el acceso a las operaciones espaciales, la ingeniería del segmento terrestre y la ciberseguridad defensiva. La formación empieza con una nave sintética y permite avanzar hasta el análisis de incidentes en herramientas reales del aula.
+```powershell
+Get-FileHash .\SOC-L-fuentes-v0.1.0-alpha.zip -Algorithm SHA256
+```
 
-## Elegí tu recorrido
+Compará los 64 caracteres de **Hash** con la línea de `SHA256SUMS` que termina en el mismo nombre de archivo. Las mayúsculas no importan. Si difieren, detenete. Comprobá el origen de la descarga antes de ejecutar cualquier programa.
 
-| Recorrido | Qué vas a hacer | Qué necesitás |
+## Preparar el laboratorio
+
+Usá **Extraer todo**, elegí una carpeta local corta con permiso de escritura y abrí **Asistente.cmd** dentro de la carpeta extraída. Necesitás conexión para las descargas iniciales. Las herramientas portátiles quedan dentro de esa instalación.
+
+| Si querés… | Elegí | Próximo paso |
 | --- | --- | --- |
-| Academia | Estudiar veinte módulos y responder autoevaluaciones sin iniciar una guardia | Windows x64, navegador y Python 3.12 desde la versión 3.12.16 |
-| Essential | Planificar una toma, leer telemetría y verificar un PNG con Meridiano y NASA Open MCT | Para instalar sumá pip, npm y Node.js 26 desde la versión 26.15.0 |
-| Operations | Contrastar paquetes en Yamcs y revisar servicios en Zabbix con identidad federada | Aula preparada con virtualización, WSL 2, Java, Linux y Keycloak |
-| Cyber Range | Investigar una alerta controlada en Wazuh y preservar evidencias | Operations y estación de seguridad. Algunos casos usan directorio aislado |
+| Leer y practicar conceptos | Academia | Abrí la primera lección de Fundamentos. Podés volver a estudiar sin conexión. |
+| Operar la nave | Essential | Pulsá **Continuar**. Cuando termine la instalación elegí **Abrir SOC-L**. |
+| Preparar un aula con servicios reales | Operations o Cyber Range | Antes de instalar, revisá la [preparación del aula](docs/publicacion/aprovisionamiento.md) y sus [límites](docs/publicacion/limitaciones.md). |
 
-Se probó en Windows 11 Pro x64 con 12 procesadores lógicos y 31,6 GiB de RAM utilizables. La [guía](docs/publicacion/instalacion.md) detalla consumo, instalación, actualización y retiro. Falta verificar el aprovisionamiento completo desde cero en otro Windows.
+Para iniciar de nuevo abrí **SOC-L.cmd** en la misma carpeta. Evitá mover la instalación una vez preparada.
 
-## Tu primera observación
+## De la órbita al archivo
 
-La vía recomendada es **[Asistente.cmd](Asistente.cmd)**, desde una extracción nueva. Elegí Academia para estudiar o Essential para practicar. Operations y Cyber Range son experimentales. El [asistente de aula](docs/publicacion/aprovisionamiento.md) requiere un equipo autorizado. La prueba integral desde cero en otro Windows es **obligatoria antes de publicar**. El recorrido clásico de Essential sigue disponible.
+1. Entrá en **Entrenamiento → Essential → Primera observación → Guiada**. Pulsá **Iniciar práctica**, después **Abrir Hub** y **Abrir Meridiano**.
+2. Dejá el reloj en **Pausa**. En **Planificación** elegí **Secuencia · adquirir y descargar**. Usá producto `IMG01`, inicio `5` s, bajada `45` s y estación `AUTO`.
+3. Elegí **Validar y reservar**. Revisá la cola y liberá ambas órdenes mientras la estación tenga contacto. Reservar una orden la deja pendiente de liberación.
+4. Volvé a **Misión** y pulsá **+40 s**. Verificá que la imagen ocupe **48 MiB** a bordo. Pulsá **+40 s** otra vez y comprobá la entrega en tierra.
+5. Compará la huella SHA-256 del PNG recibido con la esperada. Registrá el resultado en **Expediente** y entregá la práctica desde **Evaluación**.
+6. Salí del Hub y elegí **Detener** desde la portada. Conservá la carpeta si querés volver al libro de misión.
 
-1. Usá el ZIP de fuentes y `SHA256SUMS` de la misma versión autorizada. En PowerShell ejecutá `Get-FileHash .\SOC-L-fuentes-*.zip -Algorithm SHA256` y compará la huella completa con una referencia de confianza. Extraé todo en una carpeta local nueva. Podés usarla sin Git.
-2. Hacé doble clic en **Preparar.cmd**. Elegí **1** para Academia (sólo Python) o **2** para Essential (Python y Node.js). Este paso usa Windows PowerShell 5.1 y `tar.exe`, descarga versiones fijas y verifica el SHA-256 antes de extraerlas. SOC-L prioriza esas copias locales sin cambiar la configuración de Windows. Si ya tenés herramientas compatibles en `PATH`, consultá la [guía](docs/publicacion/instalacion.md).
-3. Abrí **Comprobar.cmd**. Para estudiar, entrá en **SOC-L.cmd → Academia**. Para practicar, ejecutá **Instalar.cmd**, esperá los cinco pasos y volvé a abrir **Comprobar.cmd**. Confirmá que Essential figure instalado.
-4. Abrí **SOC-L.cmd → Entrenamiento → Essential → Primera observación → Guiada**. Iniciá la práctica, abrí el Hub y entrá en Meridiano con el reloj en pausa.
-5. Reservá adquisición en el segundo 5 y descarga en el 45. Liberá ambas órdenes. Avanzá 40 segundos para ver el producto a bordo y otros 40 para comprobar la entrega.
-6. Compará la huella del PNG. Registrá el resultado en **Expediente**, entregá en **Evaluación**, salí del Hub y detené la práctica desde la portada.
+![Planificación de la primera secuencia en Meridiano](docs/etapa9/capturas/planning.png)
 
-![Meridiano durante una práctica con tendencia térmica y alerta activa](docs/etapa9/capturas/meridiano.png)
+## Si el reloj sigue en pausa
 
-El [tutorial en nueve capítulos](docs/publicacion/tutorial.md) se distribuye por separado, con subtítulos en español e inglés. Consultá los adjuntos disponibles en [Versiones](https://github.com/juanpadi/SOC-L/releases). **El capítulo 7 revela la solución de un ejercicio.**
+En **Meridiano → Misión**, buscá la barra del reloj arriba a la derecha, debajo de las pestañas. **1×** reanuda el tiempo. **5×** y **30×** lo aceleran. Para avanzar por pasos usá **+5 s** o **+60 s**. **+40 s** aparece sólo en la introducción guiada.
 
-## Revisar y participar
+Todos los puestos tienen estos controles en **Guiada** e **Individual**. En **Con instructor**, **Turno completo** y **Evaluación**, el instructor conserva el control del reloj. Si podés avanzar pero no liberar órdenes, revisá tu puesto. La primera práctica de Essential incluye Control de nave.
 
-[Arquitectura](docs/publicacion/arquitectura.md) · [Limitaciones](docs/publicacion/limitaciones.md) · [Desarrollo](docs/publicacion/desarrollo.md) · [Amenazas](docs/publicacion/amenazas.md) · [Seguridad](SECURITY.md) · [Inventario](docs/publicacion/sbom.cdx.json) · [Archivo técnico](docs/historial.md)
+## Si algo falla
 
-Nos interesa tu revisión del modelo y de las actividades. Consultá [cómo contribuir](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). El código original se ofrece bajo [AGPL-3.0-only](LICENSE) y los [textos educativos originales identificados](docs/publicacion/licencia-propuesta.md) bajo CC BY 4.0. Se mantienen los [términos de terceros](THIRD_PARTY_NOTICES.md).
+- **El asistente se interrumpió.** Volvé a abrirlo con el mismo usuario, en la misma carpeta y con el mismo perfil. Usá **Comprobar.cmd** para revisar los requisitos.
+- **La práctica no arranca.** Comprobá si hay otra práctica activa antes de reintentar. No cierres procesos desconocidos para liberar puertos.
+- **Se detuvo la preparación de Wazuh.** Revisá la [guía del aula](docs/publicacion/aprovisionamiento.md). No desactives la comprobación de certificados ni compartas claves o capturas de MFA.
+
+[Preguntas frecuentes](docs/publicacion/faq.md) · [Tutorial subtitulado](docs/publicacion/tutorial.md) · [Informar un problema](https://github.com/juanpadi/SOC-L/issues/new/choose)

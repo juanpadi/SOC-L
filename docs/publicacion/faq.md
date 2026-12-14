@@ -2,7 +2,9 @@
 
 ## ¿Puedo empezar sin Git, Linux ni cuenta?
 
-Sí. Extraé el paquete verificado en una carpeta local con escritura. Hacé doble clic en **Preparar.cmd**, elegí **1** y abrí **Comprobar.cmd**. Cuando Academia figure lista, abrí **SOC-L.cmd → Academia**. Para hacer la primera misión, elegí **2** en **Preparar.cmd**, comprobá los requisitos, ejecutá **Instalar.cmd** y volvé a comprobar Essential antes de abrir **SOC-L.cmd**.
+Sí. Extraé el paquete verificado en una carpeta local con escritura. Abrí **Asistente.cmd**, elegí **Academia** o **Essential** y pulsá **Continuar**. Consultá la [guía de inicio](../../README.es.md).
+
+Como alternativa podés usar los lanzadores clásicos. Hacé doble clic en **Preparar.cmd**, elegí **1** y abrí **Comprobar.cmd**. Cuando Academia figure lista, abrí **SOC-L.cmd → Academia**. Para hacer la primera misión, elegí **2** en **Preparar.cmd**, comprobá los requisitos, ejecutá **Instalar.cmd** y volvé a comprobar Essential antes de abrir **SOC-L.cmd**.
 
 ## ¿Tengo que cambiar el Python de Windows o instalar Node.js para estudiar?
 

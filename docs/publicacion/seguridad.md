@@ -1,6 +1,6 @@
 # Auditoría previa a la publicación de SOC-L
 
-**Corte del 14 de diciembre de 2026 · 0.1.0-alpha.** El historial de desarrollo tiene información local y **debe permanecer privado**. El candidato requiere un repositorio independiente, una raíz nueva y un nuevo control sobre esa raíz. Este informe no autoriza publicar.
+**Corte del 14 de diciembre de 2026 · 0.1.0-alpha.** El historial de desarrollo tiene información local y **debe permanecer privado**. El repositorio de distribución tiene una raíz independiente y se audita por separado. Las cifras del origen no describen el historial publicado.
 
 ## Qué se revisó
 

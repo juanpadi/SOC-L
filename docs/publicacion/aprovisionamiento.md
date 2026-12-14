@@ -1,6 +1,6 @@
 # Asistente de instalación del aula
 
-**Estado experimental.** Se exige completar una [aceptación en Windows independiente](aceptacion.md) antes de publicar. La configuración de clase afecta al sistema local y requiere un responsable autorizado. No hace falta una terminal para seguir esta guía.
+**Estado experimental.** La [aceptación en Windows independiente](aceptacion.md) sigue pendiente. El primer ensayo en una VM requirió asistencia manual en la preparación de Wazuh. La configuración de clase afecta al sistema local y requiere un responsable autorizado. No hace falta una terminal para seguir esta guía.
 
 ## Antes de comenzar
 
@@ -29,6 +29,7 @@ Conservá la carpeta. Cerrá la ventana cuando esté en pausa y volvé a abrir *
 | Puerto ocupado | Revisá si otra sesión tuya sigue activa. Cerrá esa sesión desde el producto correspondiente. No detengas servicios ajenos. |
 | WSL sigue sin arrancar | Comprobá que Windows terminó el reinicio y que la VM tiene virtualización anidada. Si hay una directiva institucional, no la eludas. |
 | Descarga interrumpida | Restablecé la conexión y reintentá. Ante un error de huella no uses el archivo. |
+| Wazuh, paso 5 de 10 | El agente usa `curl.exe` de Windows, HTTPS y SHA-512. Revisá la fecha del equipo, la conectividad con `packages.wazuh.com` y los permisos del mismo usuario. No desactives TLS. La primera plantilla admite seis reintentos ante HTTP 503, separados por diez segundos. Esperá el resultado del asistente antes de reintentar. |
 | Alta MFA incompleta | Reanudá con la misma cuenta y verificá el factor en Keycloak. No crees una segunda identidad para el mismo puesto. |
 | Volumen ajeno, importación incompleta, respaldo inválido o hito alterado | Se bloquea el avance. No reasignes distribuciones ni reemplaces claves. Conservá los datos y volvé al punto de restauración vacío sólo si sos su custodio y está autorizado. |
 

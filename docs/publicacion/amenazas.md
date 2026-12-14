@@ -1,6 +1,6 @@
 # Modelo de amenazas de SOC-L
 
-**Ámbito de la candidata 0.1.0-alpha.** Laboratorio de formación en un puesto Windows administrado por su titular. La nave, la telemetría y los escenarios son sintéticos. Un perfil profesional puede ejecutar aplicaciones reales de terceros en el mismo equipo. No se contempla conectar la simulación a una estación de vuelo, un directorio corporativo o una red de producción.
+**Ámbito de la versión 0.1.0-alpha.** Laboratorio de formación en un puesto Windows administrado por su titular. La nave, la telemetría y los escenarios son sintéticos. Un perfil profesional puede ejecutar aplicaciones reales de terceros en el mismo equipo. No se contempla conectar la simulación a una estación de vuelo, un directorio corporativo o una red de producción.
 
 ## Flujos y límites de confianza
 

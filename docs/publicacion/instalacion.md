@@ -4,7 +4,7 @@ SOC-L es un laboratorio educativo experimental. **Empezá por Academia y Essenti
 
 ## 1. Obtener y comprobar las fuentes
 
-1. Desde la página oficial del proyecto en GitHub, cuando esté publicada, abrí **Releases**, elegí una versión y descargá el adjunto `SOC-L-fuentes-<revisión>.zip` y `SHA256SUMS`. Para la candidata usá los archivos entregados por la persona responsable. Verificá quién los distribuye. El ZIP automático de **Code** tiene otra estructura y otra huella.
+1. En [Releases](https://github.com/juanpadi/SOC-L/releases/tag/v0.1.0-alpha) descargá `SOC-L-fuentes-v0.1.0-alpha.zip` y `SHA256SUMS`. El nombre del ZIP identifica la versión. La carpeta interna identifica los primeros doce caracteres del commit de origen. Verificá quién los distribuye. El ZIP automático de **Code** tiene otra estructura y otra huella.
 2. Abrí PowerShell en la carpeta de descarga y ejecutá `Get-FileHash .\SOC-L-fuentes-*.zip -Algorithm SHA256`. Compará los 64 caracteres del archivo elegido con la referencia publicada por un canal de confianza. Si falta la referencia o difiere, no abras los programas. La huella local por sí sola no identifica al autor.
 3. Usá **Extraer todo** en una carpeta nueva, corta y con permiso de escritura de tu disco local. Conservá toda la estructura. Evitá carpetas de red, enlaces, uniones y sincronización compartida. No ejecutes el lanzador desde el visor del ZIP. El laboratorio guarda su entorno y sus datos bajo la carpeta elegida. No requiere una letra de unidad específica ni Git para estudiar o practicar.
 
@@ -61,7 +61,7 @@ Los modos de comprobación devuelven cero si se cumple el nivel solicitado. `.\C
 
 ## 4. Preparar los perfiles profesionales en un equipo autorizado
 
-**Aceptación pendiente y obligatoria antes de publicar.** No uses el equipo de una guardia, una distribución existente ni una cuenta corporativa. La práctica requiere un Windows limpio con virtualización. Si usás una VM, debe admitir virtualización anidada.
+**Aula experimental.** La [aceptación sin asistencia](aceptacion.md) está pendiente. No uses el equipo de una guardia, una distribución existente ni una cuenta corporativa. La práctica requiere un Windows limpio con virtualización. Si usás una VM, debe admitir virtualización anidada.
 
 1. Abrí **Asistente.cmd** y elegí **Cyber Range**. Dejá Samba AD sin marcar para el primer recorrido. El asistente prepara Essential, comprueba recursos y pide autorización antes de instalar el aula.
 2. Si falta WSL, aceptá su instalación únicamente en el equipo autorizado. Reiniciá cuando lo solicite y abrí el mismo asistente en la misma carpeta. La instalación de Windows utiliza los componentes de [WSL de Microsoft](https://learn.microsoft.com/es-es/windows/wsl/install). La distribución de la práctica es exclusiva.
@@ -96,4 +96,4 @@ Partí de una instantánea limpia de Windows autorizada, sin SOC-L, cachés, cue
 
 En el equipo de desarrollo se repitió la instalación de dependencias en directorios temporales con espacios y caracteres acentuados, perfil de archivos nuevo y cachés vacías. Uno de los pilotos tardó 19,188 s en el instalador. Se utilizaron los archivos necesarios para ese control y los ejecutables del equipo. No se ensayó un segundo Windows ni se midió aquí el aprovisionamiento profesional de cero.
 
-Para desarrollar, usá un checkout de confianza y los mismos pasos de Essential. `Probar.cmd` ejecuta la regresión. `Distribuir.cmd` requiere Git para producir el ZIP del commit y verificar sus archivos. Las pruebas con servicios reales requieren un entorno de aula preparado. El flujo de GitHub Actions verifica sintaxis, documentación pública, dependencias, secretos, pruebas ligeras y distribución. En el repositorio público consulta [OSV](https://google.github.io/osv.dev/post-v1-querybatch/) con nombres y versiones de paquetes bloqueados. Ese flujo se ejecutó para la revisión de partida. Consultá el resultado de tu revisión exacta. No aprovisiona perfiles profesionales.
+Para desarrollar, usá un checkout de confianza y los mismos pasos de Essential. `Probar.cmd` ejecuta la regresión. `Distribuir.cmd` requiere Git para producir el ZIP del commit y verificar sus archivos. Las pruebas con servicios reales requieren un entorno de aula preparado. El flujo de GitHub Actions verifica sintaxis, documentación pública, dependencias, secretos, pruebas ligeras y distribución. En el repositorio público consulta [OSV](https://google.github.io/osv.dev/post-v1-querybatch/) con nombres y versiones de paquetes bloqueados. Consultá [el flujo de verificación](https://github.com/juanpadi/SOC-L/actions/workflows/verificar.yml) para la revisión exacta. No aprovisiona perfiles profesionales.
