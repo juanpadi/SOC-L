@@ -66,7 +66,7 @@ jobs:
         shell: cmd
         run: |
           call scripts\entorno.cmd local || exit /b 1
-          .venv\Scripts\python.exe -B -m unittest -v tests.test_instalacion10 tests.test_aprovisionar tests.test_asistente tests.test_centro_aula tests.test_identidad_aula tests.test_temporales tests.test_ci_publicacion10 tests.test_auditar_publicacion tests.test_distribucion tests.test_distribuir9 tests.test_core tests.test_flight tests.test_nave6 tests.test_tierra9_arranque
+          .venv\Scripts\python.exe -B -m unittest -v tests.test_instalacion10 tests.test_aprovisionar tests.test_asistente tests.test_centro_aula tests.test_dependencias_yamcs tests.test_identidad_aula tests.test_temporales tests.test_ci_publicacion10 tests.test_auditar_publicacion tests.test_distribucion tests.test_distribuir9 tests.test_core tests.test_flight tests.test_nave6 tests.test_tierra9_arranque
       - name: Generar y verificar el ZIP de esta revisión
         shell: cmd
         run: |

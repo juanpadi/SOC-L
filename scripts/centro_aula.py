@@ -101,6 +101,7 @@ def initial_checks():
                 "custodia",
                 "campus/acceso",
                 "etapa7/yamcs-campus",
+                "etapa6/tierra",
                 "etapa8/directorio",
             )
         )
@@ -355,8 +356,16 @@ def execute(notificar, emergencia):
         lambda: command(CENTRO, "instalar", "puente"),
         "Revisá WSL 2, la virtualización y la descarga de Ubuntu.",
     )
-    for i, name in enumerate(("zabbix", "wazuh"), 3):
-        step(i, lambda name=name: command(CENTRO, "instalar", name), download)
+    step(3, lambda: command(CENTRO, "instalar", "zabbix"), download)
+
+    def wazuh():
+        from integraciones.tierra.entorno import agent
+
+        notificar("Preparando y verificando el agente de las prácticas de Cyber Range")
+        agent()
+        command(CENTRO, "instalar", "wazuh")
+
+    step(4, wazuh, download)
     step(5, lambda: command(CENTRO, "instalar", "identidad"), download)
 
     def configure():

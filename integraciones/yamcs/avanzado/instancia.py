@@ -264,7 +264,7 @@ def _reusable(classes, expected, fingerprint):
 
 def _classpath(home, java, env):
     files = set()
-    with ZipFile(io.BytesIO(ensayar.checked(ensayar.ARCHIVE, ensayar.SHA_ZIP))) as package:
+    with ZipFile(io.BytesIO(ensayar.runtime_file(ensayar.ARCHIVE.name))) as package:
         for info in package.infolist():
             path = Path(info.filename)
             if path.parent.as_posix() != "yamcs-5.14.2/lib" or path.name.startswith(
@@ -279,7 +279,7 @@ def _classpath(home, java, env):
                 files.add(item)
     check(set((home / "lib").iterdir()) == files, "Librerías inesperadas en Yamcs.")
     cp = os.pathsep.join(sorted("lib/" + p.name for p in files if p.suffix == ".jar"))
-    compiler = ensayar.checked(ensayar.TOOLS / "ecj.jar", ensayar.SHA_ECJ)
+    compiler = ensayar.runtime_file("ecj.jar")
     jar = safe(home / "ecj.jar")
     if not jar.exists() or jar.read_bytes() != compiler:
         write(jar, compiler)

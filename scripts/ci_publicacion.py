@@ -112,6 +112,8 @@ def distribution():
         "scripts/asistente.py",
         "scripts/plataforma_aula.py",
         "scripts/centro_aula.py",
+        "integraciones/yamcs/instancia/ensayar.py",
+        "integraciones/tierra/entorno.py",
         "scripts/identidad_aula.py",
         "docs/publicacion/licencia-propuesta.md",
         "docs/publicacion/derechos-medios.md",

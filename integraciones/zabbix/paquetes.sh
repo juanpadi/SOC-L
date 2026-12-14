@@ -12,7 +12,7 @@ policy=0
 [[ $policy == 101 ]] || { echo "Falta la política de arranque manual del laboratorio." >&2; exit 1; }
 
 apt=(apt-get -o DPkg::Lock::Timeout=240 -o Acquire::Retries=3 -o Acquire::Languages=none)
-deps=(python3-yaml python3-bcrypt curl openssl gnupg ca-certificates procps iproute2 tar
+deps=(python3-yaml python3-bcrypt curl openssl gnupg ca-certificates procps iproute2 tar ed diffutils
       lsb-release libcap2-bin postgresql-16 nginx-light php8.3-fpm php8.3-pgsql)
 "${apt[@]}" install -y --no-install-recommends "${deps[@]}"
 if ! dpkg-query -W -f='${Version}' zabbix-server-pgsql 2>/dev/null | grep -qE '(^|:)7\.0\.'; then

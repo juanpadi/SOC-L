@@ -36,6 +36,23 @@ def checked(path, digest):
     return data
 
 
+def runtime_file(name):
+    """Leer la dependencia verificada del aula. El formato de etapa 3 es sólo heredado."""
+    if name == ARCHIVE.name:
+        older, checksum = ARCHIVE, SHA_ZIP
+    elif name == "ecj.jar":
+        older, checksum = TOOLS / name, SHA_ECJ
+    else:
+        raise ValueError("Dependencia de Yamcs desconocida.")
+    current = LOCAL / "etapa4" / "yamcs" / "dependencias" / name
+    # No ocultar daños de la copia activa eligiendo otra instalación.
+    if os.path.lexists(current):
+        if current.resolve() != current or current.stat().st_nlink != 1:
+            raise ValueError("Dependencia de aula enlazada.")
+        return checked(current, checksum)
+    return checked(older, checksum)
+
+
 def prepare(folder, packet):
     for directory in ("classes", "lib", "etc", "cache", "data", "tmp", "home"):
         (folder / directory).mkdir()

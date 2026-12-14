@@ -37,10 +37,10 @@ def _prepare(work, data):
         (work / folder).mkdir()
     (work / "telemetria.bin").write_bytes(data)
     (work / "socl.xml").write_bytes(xmldb())
-    (work / "ecj.jar").write_bytes(ensayar.checked(ensayar.TOOLS / "ecj.jar", ensayar.SHA_ECJ))
+    (work / "ecj.jar").write_bytes(ensayar.runtime_file("ecj.jar"))
     shutil.copyfile(HERE / "Ingenieria.java", work / "Ingenieria.java")
     shutil.copyfile(ensayar.HERE / "local.policy", work / "local.policy")
-    with ZipFile(io.BytesIO(ensayar.checked(ensayar.ARCHIVE, ensayar.SHA_ZIP))) as package:
+    with ZipFile(io.BytesIO(ensayar.runtime_file(ensayar.ARCHIVE.name))) as package:
         for member in package.infolist():
             path = Path(member.filename)
             if path.parent.as_posix() != "yamcs-5.14.2/lib":

@@ -37,6 +37,7 @@ class PreparacionTests(unittest.TestCase):
         self.enterContext(patch.object(custodia, "protect", side_effect=lambda data, _: data))
         self.enterContext(patch.object(custodia, "recover", side_effect=lambda data, _: data))
         self.registered = self.enterContext(patch.object(aula, "registered", return_value=[]))
+        self.agent = self.enterContext(patch("integraciones.tierra.entorno.agent"))
         self.command = self.enterContext(patch.object(aula, "command"))
         self.secret = Mock(return_value=secrets.token_urlsafe(20))
         self.messages = []
@@ -101,6 +102,18 @@ class PreparacionTests(unittest.TestCase):
         self.prepare()
         self.assertEqual(self.command.call_args_list[0], call(aula.CENTRO, "instalar", "wazuh"))
         self.capture.assert_called_once()
+
+    def test_agente_comprobado_antes_de_instalar_wazuh(self):
+        self.dry()
+        self.agent.side_effect = ValueError("Huella incorrecta")
+        with self.assertRaisesRegex(aula.Pausa, "Wazuh"):
+            self.prepare()
+        self.assertEqual(aula.progress()[0], 4)
+        self.assertNotIn(call(aula.CENTRO, "instalar", "wazuh"), self.command.call_args_list)
+        self.agent.side_effect = None
+        self.prepare()
+        self.assertEqual(self.agent.call_count, 2)
+        self.assertEqual(aula.progress()[0], len(aula.STAGES))
 
     def test_rechaza_centro_anterior_y_misiones_ajenas(self):
         self.registered.return_value = [(self.local / "otro", 2)]
