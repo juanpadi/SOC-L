@@ -22,6 +22,8 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / ".local" / "distribuciones"
 TOP = {
+    "LICENSE",
+    "Asistente.cmd",
     ".gitattributes",
     ".gitignore",
     ".prettierrc.json",
@@ -69,6 +71,7 @@ TEXT = {
     ".sh",
 }
 FIXTURES = {
+    "docs/publicacion/CC-BY-4.0.txt",
     "scripts/preparar.ps1",
     "docs/publicacion/sbom.cdx.json",
     ".github/ISSUE_TEMPLATE/error.yml",

@@ -1,6 +1,15 @@
 # Contribuir a SOC-L · Contributing
 
-Bienvenidas las revisiones de estudiantes, docentes, operadores, investigadores y profesionales de la industria. Podés revisar una explicación o reproducir un resultado sin programar. Acordá el alcance antes de preparar un cambio grande. Las contribuciones de código requieren que el titular apruebe primero los términos de licencia.
+Bienvenidas las revisiones de estudiantes, docentes, operadores, investigadores y profesionales de la industria. Podés revisar una explicación o reproducir un resultado sin programar. Acordá el alcance antes de preparar un cambio grande. Los aportes deben cumplir el [código de conducta](CODE_OF_CONDUCT.md) y las condiciones de esta guía.
+
+## Condiciones de contribución
+
+Al presentar un cambio para incorporar a SOC-L confirmás que podés hacerlo y aceptás distribuir tu aporte original con la [licencia de su destino](docs/publicacion/licencia-propuesta.md). Conservás la titularidad sobre tu trabajo. No se exige una cesión de derechos.
+
+- El software, los adaptadores, scripts, configuraciones, pruebas, textos integrados y ejemplos de código corresponden a [AGPL-3.0-only](LICENSE).
+- La prosa docente autónoma identificada corresponde a [CC BY 4.0](docs/publicacion/CC-BY-4.0.txt). Identificá traducciones y adaptaciones. Mantené el crédito de origen y las modificaciones previas.
+- Para material ajeno, citá su origen, versión y términos, conservá avisos y explicá por qué se puede distribuir. Contribuí sólo si disponés de autorización suficiente. No retires avisos de terceros. Consultá [las atribuciones](THIRD_PARTY_NOTICES.md) y [las condiciones de imágenes y grabaciones](docs/publicacion/derechos-medios.md).
+- Evitá datos sensibles y publicaciones de vulnerabilidades en abierto. Usá el [canal de seguridad](SECURITY.md). La revisión de aportes es comunitaria, sin plazos ni soporte comercial garantizados.
 
 ## Informar un error
 
@@ -19,4 +28,4 @@ Usá la [plantilla de mejora](.github/ISSUE_TEMPLATE/mejora.yml). Explicá qué 
 3. Seguí la [guía de desarrollo](docs/publicacion/desarrollo.md). Para una vista incluí una captura sanitizada, prueba de teclado y zoom. Para datos registrá unidades y referencia temporal.
 4. Completá la [plantilla de revisión](.github/PULL_REQUEST_TEMPLATE.md). Separá resultados observados de pruebas pendientes. Identificá procedencia y permisos de todo material agregado.
 
-**English.** We welcome corrections, teaching feedback and reproducible model comparisons. Use the bug or idea form for ordinary issues once the repository is available. Include version, scenario, synthetic inputs, units, time basis and expected versus observed behavior. Keep private reports out of public issues. For code, wait for approved contribution terms, change one thing per branch, add a regression test and disclose untested environments. Use **Preparar.cmd** option **2** for local Python and Node.js, then follow the [development guide](docs/publicacion/desarrollo.md). Follow the [code of conduct](CODE_OF_CONDUCT.md).
+**English.** We welcome corrections, teaching feedback and reproducible model comparisons. Use the bug or idea form for ordinary issues once the repository is available. Include version, scenario, synthetic inputs, units, time basis and expected versus observed behavior. Keep private reports out of public issues. By submitting work for inclusion, you confirm that you have the rights to do so and agree to license original contributions under the [terms for their destination](docs/publicacion/licencia-propuesta.md). You retain copyright. Original software and code examples use AGPL-3.0-only. Identified standalone educational prose uses CC BY 4.0. Retain all third-party notices. Change one thing per branch, add a regression test and disclose untested environments. Use **Preparar.cmd** option **2** for local Python and Node.js, then follow the [development guide](docs/publicacion/desarrollo.md). Follow the [code of conduct](CODE_OF_CONDUCT.md).

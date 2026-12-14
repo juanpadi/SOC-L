@@ -58,6 +58,30 @@ def distros(running=False):
     return result.decode("utf-16-le" if b"\0" in result else "utf-8-sig").strip("\ufeff").split()
 
 
+def registered():
+    """Leer sólo el nombre, el volumen y la versión registrados para SOCL-Lab."""
+    import winreg
+
+    try:
+        key = winreg.OpenKey(
+            winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Lxss"
+        )
+    except FileNotFoundError:
+        return []
+    found = []
+    with key:
+        for index in range(winreg.QueryInfoKey(key)[0]):
+            with winreg.OpenKey(key, winreg.EnumKey(key, index)) as record:
+                try:
+                    name = winreg.QueryValueEx(record, "DistributionName")[0]
+                except FileNotFoundError:
+                    continue
+                if name.casefold() == DISTRO.casefold():
+                    path = winreg.QueryValueEx(record, "BasePath")[0].removeprefix("\\\\?\\")
+                    found.append((Path(path), winreg.QueryValueEx(record, "Version")[0]))
+    return found
+
+
 def check_guest():
     if DISTRO not in distros():
         raise ValueError("Falta el entorno SOCL-Lab.")
@@ -92,7 +116,9 @@ def prepare(archive, output):
 def install():
     paths()
     folder = BASE / "linux"
-    if DISTRO not in distros():
+    # En un Windows recién preparado, listar distribuciones puede fallar si no hay ninguna.
+    # El registro de este usuario permite distinguir una importación previa sin arrancarla.
+    if not registered():
         if os.path.lexists(folder):
             raise FileExistsError("Revisá el directorio Linux anterior. Se conserva sin cambios.")
         archive = BASE / IMAGE
@@ -110,7 +136,13 @@ def install():
             subprocess.run(
                 ["wsl.exe", "--import", DISTRO, folder, output, "--version", "2"], check=True
             )
-    if not (folder / "ext4.vhdx").is_file() or folder.resolve() != folder:
+    disk = folder / "ext4.vhdx"
+    if (
+        registered() != [(folder, 2)]
+        or not disk.is_file()
+        or disk.resolve() != disk
+        or disk.stat().st_nlink != 1
+    ):
         raise ValueError(
             "El disco de SOCL-Lab debe estar en la unidad del proyecto dentro del laboratorio."
         )

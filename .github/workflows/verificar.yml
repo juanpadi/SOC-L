@@ -4,6 +4,8 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '17 8 * * 1'
 
 permissions:
   contents: read
@@ -16,6 +18,7 @@ env:
 jobs:
   windows:
     name: Fuentes, Essential y distribución
+    if: github.event_name != 'schedule' || github.event.repository.private == false
     runs-on: windows-2025
     timeout-minutes: 25
     steps:
@@ -30,6 +33,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           "$PWD\.local\herramientas\python" >> $env:GITHUB_PATH
           "$PWD\.local\herramientas\node" >> $env:GITHUB_PATH
+      - name: Licencias redistribuidas
+        shell: pwsh
+        run: |
+          if ((Get-FileHash -LiteralPath LICENSE).Hash -ne '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0') { throw 'AGPL' }
+          if ((Get-FileHash -LiteralPath docs/publicacion/CC-BY-4.0.txt).Hash -ne '9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411') { throw 'CC BY' }
       - name: Historial, secretos y componentes
         run: python -I -B -S scripts/auditar_publicacion.py --historia --sbom
       - name: Sintaxis
@@ -58,7 +66,7 @@ jobs:
         shell: cmd
         run: |
           call scripts\entorno.cmd local || exit /b 1
-          .venv\Scripts\python.exe -B -m unittest -v tests.test_instalacion10 tests.test_aprovisionar tests.test_temporales tests.test_ci_publicacion10 tests.test_auditar_publicacion tests.test_distribucion tests.test_distribuir9 tests.test_core tests.test_flight tests.test_nave6 tests.test_tierra9_arranque
+          .venv\Scripts\python.exe -B -m unittest -v tests.test_instalacion10 tests.test_aprovisionar tests.test_asistente tests.test_centro_aula tests.test_identidad_aula tests.test_temporales tests.test_ci_publicacion10 tests.test_auditar_publicacion tests.test_distribucion tests.test_distribuir9 tests.test_core tests.test_flight tests.test_nave6 tests.test_tierra9_arranque
       - name: Generar y verificar el ZIP de esta revisión
         shell: cmd
         run: |

@@ -16,11 +16,16 @@ rem Conservar todas las directivas explicitas, incluidas las del proceso actual.
 if "%errorlevel%"=="10" set "politica=-ExecutionPolicy RemoteSigned"
 "%ps%" -NoLogo -NoProfile %politica% -File "%~dp0scripts\preparar.ps1" %modo%
 set "codigo=%errorlevel%"
+if "%codigo%"=="11" goto asistente
 if "%codigo%"=="0" goto fin
 if "%codigo%"=="3" goto fin
 echo Si Windows bloqueo el script por su origen o por directiva, consulta a administracion.
 echo Tambien podes usar las versiones admitidas en PATH. Consulta docs\publicacion\instalacion.md.
 goto fin
+
+:asistente
+call "%~dp0Asistente.cmd"
+exit /b %errorlevel%
 
 :uso
 echo Uso: Preparar.cmd [academia ^| esencial]

@@ -1,6 +1,6 @@
 # Desarrollo y verificación
 
-Trabajá en una carpeta local independiente de las prácticas, sin copiar perfiles, bases ni cachés. Para colaborar esperá los términos aprobados. El ZIP incluye fuentes. Para crear ramas y reconstruir el archivo de publicación necesitás un checkout de Git de la revisión exacta.
+Trabajá en una carpeta local independiente de las prácticas, sin copiar perfiles, bases ni cachés. Para colaborar revisá los [términos de contribución](../../CONTRIBUTING.md). El ZIP incluye fuentes. Para crear ramas y reconstruir el archivo de publicación necesitás un checkout de Git de la revisión exacta.
 
 ## Preparación en Windows
 

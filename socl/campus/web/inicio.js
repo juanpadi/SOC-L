@@ -104,7 +104,7 @@
    .join('')}</aside>
  <article class="lesson"><div class="kicker">${l.id} / ${esc(l.track)}</div><h1>${esc(l.title)}</h1>
  <p class="aim">${esc(l.purpose)}</p><p class="muted"><b>Antes de empezar</b> · ${esc(l.requires)}</p><h2>Conceptos</h2><p>${esc(l.theory)}</p>
- <details><summary>Glosario y referencias</summary><p>${esc(l.glossary)}</p><p>Lecturas opcionales que requieren conexión a Internet.</p>${l.sources
+ <details><summary>Glosario y referencias</summary><p>${esc(l.glossary)}</p><p>Lecturas opcionales que requieren conexión a Internet.</p><p><a target="_blank" rel="noopener noreferrer" href="https://github.com/juanpadi/SOC-L/releases">SOC-L Academy · Tutorial y materiales disponibles en versiones publicadas ↗</a></p>${l.sources
    .filter((x) => x.url.startsWith('https://'))
    .map(
      (x) =>

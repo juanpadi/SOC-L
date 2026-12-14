@@ -10,6 +10,7 @@ import time
 import urllib.request
 import zipfile
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from integraciones.yamcs.servidor import ECLIPSE, SHA_ECJ
 from socl.ubicacion import en_unidad_local
@@ -100,15 +101,42 @@ def _java():
 
 
 def _download(url, expected):
+    def verify(path):
+        with path.open("rb") as f:
+            if hashlib.file_digest(f, "sha256").hexdigest() != expected:
+                raise ValueError("Paquete de identidad sin verificar.")
+
     p = safe(BASE / url.split("/")[-1])
-    if not p.exists():
-        with urllib.request.urlopen(url, timeout=120) as source, p.open("xb") as f:
+    if p.exists():
+        verify(p)
+        return p
+    with TemporaryDirectory(dir=BASE) as stage:
+        part = safe(Path(stage) / "descarga")
+        with urllib.request.urlopen(url, timeout=120) as source, part.open("xb") as f:
             while data := source.read(1024 * 1024):
                 f.write(data)
-    with p.open("rb") as f:
-        if hashlib.file_digest(f, "sha256").hexdigest() != expected:
-            raise ValueError("Paquete de identidad sin verificar.")
+        verify(part)
+        part.rename(p)
     return p
+
+
+def _extract(archive, dest):
+    """Publicar sólo la raíz completa y verificada. Conservar instalaciones anteriores."""
+    root = safe(BASE / dest.relative_to(BASE).parts[0])
+    required = (JAR if dest == KC else dest).relative_to(BASE)
+    if root.exists():
+        if not safe(BASE / required).is_file():
+            raise ValueError("Instalación de identidad incompleta. Se conservó sin cambios.")
+        return
+    with TemporaryDirectory(dir=BASE) as stage, zipfile.ZipFile(archive) as z:
+        for info in z.infolist():
+            target = safe(Path(stage) / info.filename)
+            if not target.is_relative_to(Path(stage) / root.name) or ":" in info.filename:
+                raise ValueError("Contenido ajeno al componente de identidad.")
+        z.extractall(stage)
+        if not safe(Path(stage) / required).is_file():
+            raise ValueError("Paquete de identidad incompleto.")
+        (Path(stage) / root.name).rename(root)
 
 
 def _env():
@@ -129,11 +157,7 @@ def install():
     protect([BASE])
     for url, sha, dest in PACKAGES:
         archive = _download(url, sha)
-        if not safe(dest).exists():
-            with zipfile.ZipFile(archive) as z:
-                for info in z.infolist():
-                    safe(BASE / info.filename)
-                z.extractall(BASE)
+        _extract(archive, dest)
     for name in ("classes", "tmp"):
         safe(BASE / name).mkdir(exist_ok=True)
     ecj = _download(ECLIPSE, SHA_ECJ)

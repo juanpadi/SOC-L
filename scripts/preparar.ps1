@@ -109,7 +109,9 @@ try {
         Write-Host '  1   Academia   - Python'
         Write-Host '  2   Essential  - Python y Node.js con npm'
         Write-Host 'Las herramientas faltantes se descargan en .local. No se inicia el laboratorio.'
-        switch (Read-Host 'Elegi 1 o 2') {
+        Write-Host '  3   Asistente grafico - todos los perfiles, incluido el aula profesional'
+        switch (Read-Host 'Elegi 1, 2 o 3') {
+            '3' { exit 11 }
             '1' { $Modo = 'academia' }
             '2' { $Modo = 'esencial' }
             default { throw 'Opcion no valida. No se prepararon herramientas.' }

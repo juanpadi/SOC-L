@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use SOC-L in teaching or research, cite the version and describe the simulated setting."
 title: "SOC-L Austral — Space Operations & Cybersecurity Lab"
 type: software
+license: AGPL-3.0-only
 authors:
   - name: "SOC-L"
 version: "0.1.0-alpha"

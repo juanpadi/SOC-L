@@ -54,29 +54,21 @@ def verify(path, digest):
     return path
 
 
-def environment():
-    import winreg
-
+def owner():
     safe(BASE)
     folder = safe(linux.BASE / "linux")
     check(
         safe(folder / "ext4.vhdx").is_file(),
         "Falta el volumen de SOCL-Lab en la unidad del proyecto.",
     )
-    matches = []
-    with winreg.OpenKey(
-        winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Lxss"
-    ) as key:
-        for n in range(winreg.QueryInfoKey(key)[0]):
-            with winreg.OpenKey(key, winreg.EnumKey(key, n)) as record:
-                try:
-                    name = winreg.QueryValueEx(record, "DistributionName")[0]
-                except FileNotFoundError:
-                    continue
-                if name == linux.DISTRO:
-                    base = winreg.QueryValueEx(record, "BasePath")[0].removeprefix("\\\\?\\")
-                    matches.append((Path(base), winreg.QueryValueEx(record, "Version")[0]))
-    check(matches == [(folder, 2)], "SOCL-Lab debe corresponder al volumen WSL2 del proyecto.")
+    check(
+        linux.registered() == [(folder, 2)],
+        "SOCL-Lab debe corresponder al volumen WSL2 del proyecto.",
+    )
+
+
+def environment():
+    owner()
     check(linux.DISTRO in linux.distros(running=True), "Requiere SOCL-Lab activo.")
     verify(IMAGE, linux.HASH)
     verify(KC, PACKAGES[0][1])

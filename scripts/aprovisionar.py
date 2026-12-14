@@ -18,8 +18,8 @@ PLAN = """Operations y Cyber Range · Plan para una instalación nueva
 3. Registrar los clientes de identidad e iniciar el centro con el operador local.
 4. Revisar datos reales y autorizar por separado el corte para la copia cierre-01.
 5. Verificar la copia y el centro. Dejar activo sólo el proveedor para el alta manual.
-Usá una terminal privada sin grabación. Las cuentas personales y el segundo factor
-quedan a cargo del responsable y de cada participante."""
+6. Asistente.cmd guía la configuración de SSO, roles y segundo factor.
+Usá una sesión privada sin grabación. El directorio Samba AD es opcional."""
 
 
 class Blocked(Exception):

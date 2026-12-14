@@ -1,6 +1,6 @@
 # Tutorial integral · SOC-L Academy
 
-El material se entrega como carpeta **SOC-L-Tutorial**, separada del código. Abrí `Indice.md` para elegir capítulo o reproducí `SOC-L-Austral.mp4`. La transcripción completa está en `SOC-L-Austral.md`. Elegí español o inglés en el selector de subtítulos del reproductor. Si no reconoce las pistas internas, abrí el archivo `.es.srt` o `.en.srt` de igual nombre. También hay WebVTT para un aula virtual.
+El material se entrega como carpeta **SOC-L-Tutorial**, separada del código. Abrí `Indice.md` para elegir capítulo o reproducí `SOC-L-Austral.mp4`. La transcripción completa está en `SOC-L-Austral.md`. La edición de difusión prevista usa subtítulos en español e inglés, sin la pista de voz del máster privado. Consultá los [derechos y créditos](derechos-medios.md). Elegí el idioma en el reproductor. Si no reconoce las pistas internas, abrí el archivo `.es.srt` o `.en.srt` de igual nombre. También hay WebVTT para un aula virtual.
 
 | Capítulo | Uso en Academia | Al terminar |
 | --- | --- | --- |
@@ -18,4 +18,4 @@ El capítulo 2 cubre Academia y Essential. Las demostraciones de perfiles avanza
 
 **El capítulo 7 contiene la solución.** Quien dirige el taller debe ofrecer primero la práctica sin el video. Para las lecciones profesionales usá la copia de aula preparada por el custodio. Las credenciales y el enrolamiento del segundo factor quedan fuera de cámara.
 
-Para integrar en el aula distribuí el índice y su carpeta de capítulos juntos. El manifiesto audiovisual identifica rutas relativas, módulos y tiempos. El paquete se consume aparte. No modifica el progreso, no envía resultados a una plataforma y no agrega descargas a la portada. La eventual publicación requiere autorización.
+Para integrar en el aula distribuí el índice y su carpeta de capítulos juntos. El manifiesto audiovisual identifica rutas relativas, módulos y tiempos. El paquete se consume aparte. No modifica el progreso, no envía resultados a una plataforma y no agrega descargas a la portada. El material autorizado se ofrecerá por separado en [Versiones](https://github.com/juanpadi/SOC-L/releases) tras completar la aceptación y confirmar la publicación.

@@ -35,7 +35,14 @@ TEXT = set(
 .html .css .svg .license .xml .policy .properties .cff .in .vtt .srt .rst
 """.split()
 )
-SPECIAL = {".gitignore", ".gitattributes", ".editorconfig", ".prettierignore", "CODEOWNERS"}
+SPECIAL = {
+    "LICENSE",
+    ".gitignore",
+    ".gitattributes",
+    ".editorconfig",
+    ".prettierignore",
+    "CODEOWNERS",
+}
 FIXTURES = {"integraciones/wazuh/logtest.jsonl", "integraciones/wazuh/eventos-prueba.jsonl"}
 # Comparación por coincidencia exacta, no se excluyen pruebas ni directorios completos.
 # Token sintético de introspección, marcadores de pruebas y nombre de un bundle de JS.

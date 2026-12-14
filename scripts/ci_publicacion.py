@@ -12,6 +12,8 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 MANUALS = (
+    "LICENSE",
+    "docs/publicacion/CC-BY-4.0.txt",
     "README.md",
     "README.es.md",
     "CONTRIBUTING.md",
@@ -106,6 +108,13 @@ def distribution():
         "scripts/motores.cmd",
         "scripts/Aprovisionar.cmd",
         "scripts/aprovisionar.py",
+        "Asistente.cmd",
+        "scripts/asistente.py",
+        "scripts/plataforma_aula.py",
+        "scripts/centro_aula.py",
+        "scripts/identidad_aula.py",
+        "docs/publicacion/licencia-propuesta.md",
+        "docs/publicacion/derechos-medios.md",
         "docs/publicacion/aprovisionamiento.md",
         "scripts/requisitos.py",
         "scripts/instalador.py",
