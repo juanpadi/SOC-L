@@ -155,6 +155,12 @@ class Training:
                 revision = self.store.revision
             return super().execute(actor, roles, revision, data)
 
+    def _allows(self, state, roles, action):
+        course = state.get("course")
+        if action in ("step", "speed") and course and course["spec"]["mode"] in MODES[:2]:
+            return any(role in ROLES for role in roles)
+        return super()._allows(state, roles, action)
+
     def apply(self, roles, d):
         s = self.s
         c = s.get("course")

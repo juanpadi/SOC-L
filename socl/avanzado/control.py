@@ -586,10 +586,13 @@ class Control:
             ref=case["id"],
         )
 
+    def _allows(self, state, roles, action):
+        return action in AUTH and bool(AUTH[action].intersection(roles))
+
     def apply(self, roles, d):
         s = self.s
         action = self.action
-        if action not in AUTH or not set(roles) & AUTH[action]:
+        if not self._allows(s, roles, action):
             raise Forbidden("Función no autorizada para esta acción.")
         check(not s["closed"] or action in ("exercise", "grade", "handover"), "Ejercicio cerrado.")
         if action == "step":
@@ -774,7 +777,7 @@ class Control:
                 projection=projection(s, shadow, s["commands"], passes, geo=self.geo),
                 track=self.geo.track(s["t"] // 60 * 60),
                 events=[e for e in self.store.notes if instructor or not e["private"]][-160:],
-                permissions=[k for k, v in AUTH.items() if v.intersection(roles)],
+                permissions=[k for k in AUTH if self._allows(s, roles, k)],
                 roles=[ROLES[r] for r in roles],
                 total=self.store.total,
             )

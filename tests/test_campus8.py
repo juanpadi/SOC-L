@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from socl.avanzado.archivo import ROOT, Forbidden, Invalid
+from socl.avanzado.reglas import ROLES
 from socl.avanzado.web import create
 from socl.campus import sesion
 from socl.campus.portal import Portal
@@ -27,6 +28,30 @@ class Campus(unittest.TestCase):
 
     def act(self, action, actor="vuelo", roles=("controller",), **kw):
         self.ctrl.execute(actor, roles, self.ctrl.store.revision, dict(action=action, **kw))
+
+    def test_reloj_guiado_para_cada_rol(self):
+        self.check_clock("Guiada")
+
+    def test_reloj_individual_para_cada_rol(self):
+        self.check_clock("Individual")
+
+    def check_clock(self, mode):
+        self.ctrl.prepare(choose("Essential", "TERM", mode, 0, 0))
+        for role in ROLES:
+            with self.subTest(mode=mode, role=role):
+                permissions = self.ctrl.view([role])["permissions"]
+                self.assertTrue({"speed", "step"}.issubset(permissions))
+                self.assertEqual("order" in permissions, role == "controller")
+                before = self.ctrl.store.state["t"]
+                self.act("step", role, [role], seconds=5)
+                self.assertEqual(self.ctrl.store.state["t"], before + 5)
+                self.act("speed", role, [role], speed=5)
+                self.assertEqual(self.ctrl.store.state["speed"], 5)
+                self.act("speed", role, [role], speed=0)
+        with self.assertRaises(Forbidden):
+            self.act("order", "seguridad", ["security"])
+        with self.assertRaises(Forbidden):
+            self.act("step", "sin_rol", [], seconds=5)
 
     def test_roles_y_relojes(self):
         self.ctrl.prepare(choose("Operations", "TERM", "Evaluación", 60, 2))
