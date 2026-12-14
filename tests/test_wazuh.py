@@ -5,13 +5,54 @@ import re
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from integraciones.wazuh import control, ensayo
 from tests.temporales import TemporaryDirectory
 
 
 class Wazuh(unittest.TestCase):
+    def test_plantilla_espera_solo_ante_503_inicial(self):
+        with (
+            patch.object(Path, "read_text", return_value='{"settings":{}}'),
+            patch.object(control.ssl, "create_default_context"),
+            patch.object(control, "claves", return_value={"admin": "prueba"}),
+            patch.object(control.http.client, "HTTPSConnection") as conexion,
+            patch.object(control.time, "sleep") as esperar,
+            patch.object(control.indice, "pipeline", return_value={}),
+            patch.object(control.indice, "verificar") as verificar,
+        ):
+            cliente = conexion.return_value
+            cliente.getresponse.side_effect = [
+                Mock(status=503),
+                Mock(status=200, read=Mock(return_value=b"{}")),
+                Mock(status=503),
+            ]
+            with self.assertRaisesRegex(control.ServicioNoDisponible, "HTTP 503"):
+                control.preparar_indices()
+            esperar.assert_called_once_with(10)
+            verificar.assert_called_once_with(control.local, {})
+            primero, segundo, siguiente = cliente.request.call_args_list
+            self.assertEqual(primero.args, ("PUT", "/_template/wazuh"))
+            self.assertEqual(primero, segundo)
+            self.assertEqual(siguiente.args, ("PUT", control.indice.RUTA))
+
+    def test_plantilla_falla_si_persiste_el_503_o_se_rechaza_el_acceso(self):
+        for estado, intentos in ((503, 7), (401, 1), (403, 1)):
+            with (
+                self.subTest(estado=estado),
+                patch.object(Path, "read_text", return_value='{"settings":{}}'),
+                patch.object(control.ssl, "create_default_context"),
+                patch.object(control, "claves", return_value={"admin": "prueba"}),
+                patch.object(control.http.client, "HTTPSConnection") as conexion,
+                patch.object(control.time, "sleep") as esperar,
+            ):
+                conexion.return_value.getresponse.return_value.status = estado
+                with self.assertRaisesRegex(RuntimeError, f"HTTP {estado} en /_template/wazuh"):
+                    control.preparar_indices()
+                self.assertEqual(conexion.call_count, intentos)
+                self.assertEqual(esperar.call_count, intentos - 1)
+
     def test_casos_y_reglas(self):
         reglas = {}
         for nombre in ("reglas.xml", "reglas_salud.xml"):

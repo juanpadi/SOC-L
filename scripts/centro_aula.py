@@ -362,7 +362,15 @@ def execute(notificar, emergencia):
         from integraciones.tierra.entorno import agent
 
         notificar("Preparando y verificando el agente de las prácticas de Cyber Range")
-        agent()
+        try:
+            agent()
+        except (OSError, subprocess.SubprocessError, ValueError):
+            raise Pausa(
+                "No se pudo descargar o verificar el agente de Wazuh. Comprobá el acceso HTTPS "
+                "a packages.wazuh.com, la fecha de Windows y los permisos de la carpeta. "
+                "Reintentá con el mismo usuario. No desactives la verificación de certificados."
+            ) from None
+        notificar("Instalando Wazuh y esperando a que el indexador acepte las plantillas")
         command(CENTRO, "instalar", "wazuh")
 
     step(4, wazuh, download)

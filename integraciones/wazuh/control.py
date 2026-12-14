@@ -7,6 +7,7 @@ import json
 import ssl
 import subprocess
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -20,6 +21,10 @@ LECTOR = "socl_lector"
 ENTRADA = Path("/var/lib/socl/entrada/wazuh.jsonl")
 ALERTAS = "/wazuh-alerts-4.x-*"
 SERVICIOS = ("wazuh-indexer", "wazuh-manager", "filebeat", "wazuh-dashboard")
+
+
+class ServicioNoDisponible(RuntimeError):
+    """HTTP 503 de un servicio local autenticado por TLS."""
 
 
 def claves():
@@ -46,7 +51,8 @@ def local(ruta, metodo="GET", datos=None, usuario=LECTOR, puerto=9200, aceptar=(
         )
         respuesta = c.getresponse()
         if respuesta.status not in aceptar:
-            raise RuntimeError(
+            error = ServicioNoDisponible if respuesta.status == 503 else RuntimeError
+            raise error(
                 f"Servicio local {puerto}, HTTP {respuesta.status} en {ruta.split('?')[0]}."
             )
         if puerto != 9200:
@@ -58,7 +64,16 @@ def local(ruta, metodo="GET", datos=None, usuario=LECTOR, puerto=9200, aceptar=(
 def preparar_indices():
     plantilla = json.loads(Path("/var/cache/socl/wazuh/wazuh-template.json").read_text())
     plantilla["settings"]["index.number_of_shards"] = "1"
-    local("/_template/wazuh", "PUT", plantilla, "admin")
+    # Durante el arranque el índice puede responder antes de admitir plantillas.
+    # Sólo se repite este PUT idempotente, nunca el alta de políticas.
+    for restantes in range(6, -1, -1):
+        try:
+            local("/_template/wazuh", "PUT", plantilla, "admin")
+            break
+        except ServicioNoDisponible:
+            if not restantes:
+                raise
+            time.sleep(10)
     config = indice.pipeline(json.loads(indice.ORIGEN.read_text()))
     indice.verificar(local, config)
     local(indice.RUTA, "PUT", config, "admin")

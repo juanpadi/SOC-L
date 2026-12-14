@@ -2,12 +2,12 @@
 
 import hashlib
 import json
+import os
 import queue
 import secrets
 import shutil
 import subprocess
 import threading
-import urllib.request
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -49,10 +49,37 @@ def agent():
     if not deb.exists():
         partial = safe(folder / (AGENT + "." + secrets.token_hex(8) + ".part"))
         try:
-            with partial.open("xb") as dst, urllib.request.urlopen(URL, timeout=90) as req:
-                if req.url != URL:
-                    raise ValueError("Origen inesperado del agente de aula.")
-                shutil.copyfileobj(req, dst, 1 << 20)
+            # Schannel completa la cadena con el almacén de Windows. El propio proceso
+            # crea el archivo en la carpeta privada para que herede los permisos del aula.
+            curl = Path(os.environ["SystemRoot"]) / "System32" / "curl.exe"
+            with partial.open("xb") as dst:
+                subprocess.run(
+                    [
+                        curl,
+                        "-q",
+                        "--proto",
+                        "=https",
+                        "--fail",
+                        "--silent",
+                        "--show-error",
+                        "--location",
+                        "--max-redirs",
+                        "0",
+                        "--retry",
+                        "2",
+                        "--max-time",
+                        "120",
+                        "--max-filesize",
+                        "13673850",
+                        URL,
+                    ],
+                    stdin=subprocess.DEVNULL,
+                    stdout=dst,
+                    stderr=subprocess.DEVNULL,
+                    creationflags=subprocess.CREATE_NO_WINDOW,
+                    check=True,
+                    timeout=380,
+                )
             with partial.open("rb") as fp:
                 if hashlib.file_digest(fp, "sha512").hexdigest() != SHA:
                     raise ValueError("Agente no autenticado.")
